@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:net_player_next/variables/album_controller.dart';
 import 'package:net_player_next/variables/song_controller.dart';
 import 'package:net_player_next/views/components/album_item.dart';
 import 'package:net_player_next/views/components/empty.dart';
+import 'package:net_player_next/views/components/message.dart';
 import 'package:net_player_next/views/components/song_item.dart';
 import 'package:net_player_next/views/components/artist_item.dart';
 import 'package:net_player_next/views/components/view_head.dart';
@@ -21,14 +23,14 @@ class _SearchViewState extends State<SearchView> {
   TextEditingController controller=TextEditingController();
   final SongController songController=Get.find();
   final operations=Operations();
-  final Controller c = Get.find();
   String type='song';
 
   List<SongItemClass> songList=[];
-  List albumList=[];
+  List<AlbumItemClass> albumList=[];
   List artistList=[];
 
   String nowSearch='';
+  int searchRequest = 0;
 
   void changeType(String val){
     setState(() {
@@ -44,24 +46,29 @@ class _SearchViewState extends State<SearchView> {
   }
 
   Future<void> search(BuildContext context) async {
-    if(controller.text.isEmpty){
-      return;
-    }
-    setState(() {
-      nowSearch=controller.text;
-    });
-    Map data=await operations.getSearch(context, controller.text);
+    final query = controller.text;
+    if (query.isEmpty) return;
+    final request = ++searchRequest;
+    final data = await operations.getSearch(context, query);
+    if (!mounted || request != searchRequest) return;
+
     try {
-      final List songs=data['songs'];
+      final songs = (data['songs'] as List? ?? [])
+          .map((item) => SongItemClass.fromJson(item)..fromId = query)
+          .toList();
+      final albums = (data['albums'] as List? ?? [])
+          .map((item) => AlbumItemClass.fromJson(item))
+          .toList();
+      final artists = data['artists'] as List? ?? [];
       setState(() {
-        songList=songs.map((item)=>SongItemClass.fromJson(item)).toList();
-        for (var item in songList) {
-          item.fromId=controller.text;
-        }
-        albumList=data['albums'];
-        artistList=data['artists'];
+        nowSearch = query;
+        songList = songs;
+        albumList = albums;
+        artistList = artists;
       });
-    } catch (_) {}
+    } catch (_) {
+      if (context.mounted) showMessage(false, 'searchFail'.tr, context);
+    }
   }
 
   @override
@@ -70,6 +77,8 @@ class _SearchViewState extends State<SearchView> {
     controller.addListener((){
       if(controller.text.isEmpty){
         setState(() {
+          searchRequest++;
+          nowSearch='';
           songList=[];
           albumList=[];
           artistList=[];
@@ -79,14 +88,26 @@ class _SearchViewState extends State<SearchView> {
   }
 
   @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final count = switch (type) {
+      'song' => songList.length,
+      'album' => albumList.length,
+      _ => artistList.length,
+    };
     return Padding(
       padding: const EdgeInsets.all(15),
       child: Column(
         children: [
           SearchHeader(
             controller: controller, 
-            type: type, 
+            type: type,
+            count: count,
             changeType: (value) => changeType(value), 
             search: ()=>search(context),
           ),
@@ -95,51 +116,29 @@ class _SearchViewState extends State<SearchView> {
           const ArtistHeader(),
 
           Expanded(
-            child: type=='song' ? (() {
-              final filtered = songList.where((item) =>
-                controller.text.isEmpty ||
-                item.title.toLowerCase().contains(controller.text.toLowerCase()) ||
-                item.artist.toLowerCase().contains(controller.text.toLowerCase())
-              ).toList();
-              return filtered.isEmpty ? const Empty() : ListView.builder(
-                itemCount: songList.length,
-                itemBuilder: (BuildContext context, int index)=>Obx(()=>
-                  SongItem(
-                    index: index, 
-                    song: songList[index], 
-                    isplay: isPlay(index), 
-                    from: Pages.search, 
-                    list: songList,
-                  )
-                )
-              );
-            })() : type=='album' ? (() {
-              final filtered = albumList.where((item) =>
-                controller.text.isEmpty
-              ).toList();
-              return filtered.isEmpty ? const Empty() : ListView.builder(
-                itemCount: albumList.length,
-                itemBuilder: (BuildContext context, int index)=> AlbumItem(
-                  index: index, 
+            child: count == 0 ? const Empty() : ListView.builder(
+              itemCount: count,
+              itemBuilder: (context, index) => switch (type) {
+                'song' => Obx(() => SongItem(
+                  index: index,
+                  song: songList[index],
+                  isplay: isPlay(index),
+                  from: Pages.search,
+                  list: songList,
+                )),
+                'album' => AlbumItem(
+                  index: index,
                   clearSearch: () {},
-                  data: c.albums[index],
-                )
-              );
-            })() : (() {
-              final filtered = artistList.where((item) =>
-                controller.text.isEmpty ||
-                item['name'].toLowerCase().contains(controller.text.toLowerCase())
-              ).toList();
-              return filtered.isEmpty ? const Empty() : ListView.builder(
-                itemCount: artistList.length,
-                itemBuilder:  (BuildContext context, int index)=> ArtistItem(
-                  id: artistList[index]['id'], 
-                  name: artistList[index]['name'], 
-                  albumCount: artistList[index]['albumCount'], 
-                  index: index
-                )
-              );
-            })()
+                  data: albumList[index],
+                ),
+                _ => ArtistItem(
+                  id: artistList[index]['id'],
+                  name: artistList[index]['name'],
+                  albumCount: artistList[index]['albumCount'],
+                  index: index,
+                ),
+              },
+            ),
           )
         ],
       )

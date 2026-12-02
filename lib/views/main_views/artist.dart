@@ -94,7 +94,12 @@ class _ArtistViewState extends State<ArtistView> {
         children: [
           Obx(()=>
             c.pageId.value=='' ? ViewHeader(title: 'artists'.tr, subTitle: 'total'.tr+c.artists.length.toString()+'artistTotal'.tr, page: Pages.artist, refresh: ()=>refresh(context), controller: inputController,) : 
-            ViewHeader(title: "${'artist'.tr}: $artistName", subTitle: 'total'.tr+list.length.toString()+'albumTotal'.tr, page: Pages.artist)
+            ViewHeader(
+              title: "${'artist'.tr}: $artistName",
+              subTitle: 'total'.tr+list.length.toString()+'albumTotal'.tr,
+              page: Pages.artist,
+              controller: inputController,
+            )
           ),
           Obx(()=>
             c.pageId.value=='' ? const ArtistHeader() : const AlbumHeader(),

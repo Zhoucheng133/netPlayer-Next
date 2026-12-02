@@ -106,7 +106,12 @@ class _AlbumViewState extends State<AlbumView> {
         children: [
           Obx(() => 
             c.pageId.value=='' ? ViewHeader(title: 'albums'.tr, subTitle: 'total'.tr+c.albums.length.toString()+'albumTotal'.tr, page: Pages.album, refresh: ()=>refresh(context), controller: inputController,) :
-            ViewHeader(title: '${"album".tr}: $albumName', subTitle: 'total'.tr+list.length.toString()+'songTotal'.tr, page: Pages.album, refresh: ()=>(){},)
+            ViewHeader(
+              title: '${"album".tr}: $albumName',
+              subTitle: 'total'.tr+list.length.toString()+'songTotal'.tr,
+              page: Pages.album,
+              controller: inputController,
+            )
           ),
           Obx(()=>
             c.pageId.value=='' ? const AlbumHeader() : const SongHeader()

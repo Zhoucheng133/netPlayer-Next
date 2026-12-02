@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:net_player_next/variables/song_controller.dart';
 import 'package:net_player_next/views/components/album_item.dart';
@@ -80,7 +79,18 @@ class _LovedViewState extends State<LovedView> {
       padding: const EdgeInsets.all(15),
       child: Column(
         children: [
-          LovedHeader(controller: inputController, type: mode, changeType: (val)=>changeMode(val), refresh: ()=>refresh(context), locate: locateSong,),
+          Obx(() => LovedHeader(
+            controller: inputController,
+            type: mode,
+            count: switch (mode) {
+              'song' => songController.lovedSongs.length,
+              'album' => songController.lovedAlbums.length,
+              _ => songController.lovedArtists.length,
+            },
+            changeType: (val) => changeMode(val),
+            refresh: () => refresh(context),
+            locate: locateSong,
+          )),
           mode=='song' ? const SongHeader() : mode=='album' ? const AlbumHeader() : const ArtistHeader(),
           Expanded(
             child: Obx(()=>
