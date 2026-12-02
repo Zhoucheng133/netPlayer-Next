@@ -80,10 +80,9 @@ const Map<String, String> ruRU = {
   'albumId': 'ID альбома',
   'year': 'Год',
 
-  'total': 'Всего',
-  'albumTotal': ' альбомов',
-  'artistTotal': ' исполнителей',
-  'songTotal': ' треков',
+  'totalSongs': 'Треки: @count всего',
+  'totalAlbums': 'Альбомы: @count всего',
+  'totalArtists': 'Исполнители: @count всего',
 
   'noLyric': 'Текст не найден',
   'searchingLyric': 'Поиск текста...',

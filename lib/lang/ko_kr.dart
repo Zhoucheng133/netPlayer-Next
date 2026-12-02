@@ -80,10 +80,9 @@ const Map<String, String> koKR = {
   'albumId': '앨범 ID',
   'year': '연도',
 
-  'total': '총',
-  'albumTotal': '개의 앨범',
-  'artistTotal': '명의 아티스트',
-  'songTotal': '곡',
+  'totalSongs': '총 @count 곡',
+  'totalAlbums': '총 @count 개의 앨범',
+  'totalArtists': '총 @count 명의 아티스트',
 
   'noLyric': '가사를 찾을 수 없습니다',
   'searchingLyric': '가사 찾는 중...',

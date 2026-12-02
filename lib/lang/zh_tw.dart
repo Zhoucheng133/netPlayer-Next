@@ -80,10 +80,9 @@ const Map<String, String> zhTW = {
   'albumId': '專輯id',
   'year': '年份',
 
-  'total': '共 ',
-  'albumTotal': ' 張專輯',
-  'artistTotal': ' 位藝人',
-  'songTotal': ' 首歌',
+  'totalSongs': '共有 @count 首歌',
+  'totalAlbums': '共有 @count 張專輯',
+  'totalArtists': '共有 @count 位藝人',
 
   'noLyric': '找不到歌詞',
   'searchingLyric': '尋找歌詞中...',

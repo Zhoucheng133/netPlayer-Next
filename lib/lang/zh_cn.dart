@@ -80,10 +80,9 @@ const Map<String, String> zhCN = {
   'albumId': '专辑id',
   'year': '年份',
 
-  'total': '共 ',
-  'albumTotal': ' 张专辑',
-  'artistTotal': ' 位艺人',
-  'songTotal': ' 首歌',
+  'totalSongs': '共有 @count 首歌',
+  'totalAlbums': '共有 @count 张专辑',
+  'totalArtists': '共有 @count 位艺人',
 
   'noLyric': '没有找到歌词',
   'searchingLyric': '查找歌词中...',

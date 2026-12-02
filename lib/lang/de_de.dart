@@ -80,10 +80,9 @@ const Map<String, String> deDE = {
   'albumId': 'Album-ID',
   'year': 'Jahr',
 
-  'total': 'Gesamt',
-  'albumTotal': ' Alben',
-  'artistTotal': ' Künstler',
-  'songTotal': ' Lieder',
+  'totalSongs': 'Lieder: @count insgesamt',
+  'totalAlbums': 'Alben: @count insgesamt',
+  'totalArtists': 'Künstler: @count insgesamt',
 
   'noLyric': 'Kein Liedtext gefunden',
   'searchingLyric': 'Suche nach Liedtext...',

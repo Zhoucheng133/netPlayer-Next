@@ -168,7 +168,7 @@ class _PlayListViewState extends State<PlayListView> {
       padding: const EdgeInsets.all(15),
       child: Column(
         children: [
-          Obx(()=>ViewHeader(title: name, subTitle: 'total'.tr+length.toString()+'songTotal'.tr, page: Pages.playList, id: c.pageId.value, locate: locateSong, refresh: ()=>refresh(context), controller: inputController,),),
+          Obx(()=>ViewHeader(title: name, subTitle: 'totalSongs'.trParams({'count': length.toString()}), page: Pages.playList, id: c.pageId.value, locate: locateSong, refresh: ()=>refresh(context), controller: inputController,),),
           const SongHeader(),
           Expanded(
             child: Obx(()=>

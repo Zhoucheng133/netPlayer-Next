@@ -80,10 +80,9 @@ const Map<String, String> ptBR = {
   'albumId': 'ID do Álbum',
   'year': 'Ano',
 
-  'total': 'Total',
-  'albumTotal': ' álbuns',
-  'artistTotal': ' artistas',
-  'songTotal': ' músicas',
+  'totalSongs': 'Músicas: @count no total',
+  'totalAlbums': 'Álbuns: @count no total',
+  'totalArtists': 'Artistas: @count no total',
 
   'noLyric': 'Letra não encontrada',
   'searchingLyric': 'Procurando letra...',

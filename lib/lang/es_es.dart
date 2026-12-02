@@ -80,10 +80,9 @@ const Map<String, String> esES = {
   'albumId': 'ID de álbum',
   'year': 'Año',
 
-  'total': 'Total',
-  'albumTotal': ' álbumes',
-  'artistTotal': ' artistas',
-  'songTotal': ' canciones',
+  'totalSongs': 'Canciones: @count en total',
+  'totalAlbums': 'Álbumes: @count en total',
+  'totalArtists': 'Artistas: @count en total',
 
   'noLyric': 'Letra no encontrada',
   'searchingLyric': 'Buscando letra...',

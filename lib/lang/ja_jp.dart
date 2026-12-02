@@ -80,10 +80,9 @@ const Map<String, String> jaJP = {
   'albumId': 'アルバムID',
   'year': '年',
 
-  'total': '合計',
-  'albumTotal': ' 枚のアルバム',
-  'artistTotal': ' 人のアーティスト',
-  'songTotal': ' 曲',
+  'totalSongs': '合計 @count 曲',
+  'totalAlbums': '合計 @count 枚のアルバム',
+  'totalArtists': '合計 @count 人のアーティスト',
 
   'noLyric': '歌詞が見つかりません',
   'searchingLyric': '歌詞を検索中...',

@@ -77,7 +77,7 @@ class _AllViewState extends State<AllView> {
       padding: const EdgeInsets.all(15),
       child: Column(
         children: [
-          Obx(() => ViewHeader(title: 'allSongs'.tr, subTitle: 'total'.tr+songController.allSongs.length.toString()+'songTotal'.tr, page: Pages.all, locate: ()=>locateSong(), refresh: ()=>refresh(context), controller: inputController,),),
+          Obx(() => ViewHeader(title: 'allSongs'.tr, subTitle: 'totalSongs'.trParams({'count': songController.allSongs.length.toString()}), page: Pages.all, locate: ()=>locateSong(), refresh: ()=>refresh(context), controller: inputController,),),
           const SongHeader(),
           Expanded(
             child: Obx(()=>
