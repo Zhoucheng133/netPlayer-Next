@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:net_player_next/variables/color_controller.dart';
@@ -48,9 +46,7 @@ class ViewHeader extends StatelessWidget {
       return _HeaderLayout(
         title: title,
         subTitle: subTitle,
-        leading: isDetail
-            ? BackButton(onPressed: () => c.pageId.value = '')
-            : null,
+        onBack: isDetail ? () => c.pageId.value = '' : null,
         countNote: showWarning
             ? Tooltip(
                 message: 'overCountTip'.tr,
@@ -64,13 +60,17 @@ class ViewHeader extends StatelessWidget {
         titleAction: page == Pages.all
             ? Semantics(
                 toggled: c.fullRandom.value,
-                child: IconButton.filled(
+                child: c.fullRandom.value ? IconButton.filled(
                   tooltip: 'shuffleAllSongs'.tr,
                   onPressed: () => Operations().fullRandomPlaySwitcher(context),
-                  icon: Icon(
-                    c.fullRandom.value
-                        ? Icons.stop_rounded
-                        : Icons.shuffle_rounded,
+                  icon: const Icon(
+                    Icons.shuffle_rounded,
+                  ),
+                ) : IconButton.outlined(
+                  tooltip: 'shuffleAllSongs'.tr,
+                  onPressed: () => Operations().fullRandomPlaySwitcher(context),
+                  icon: const Icon(
+                    Icons.shuffle_rounded,
                   ),
                 ),
               )
@@ -99,16 +99,18 @@ class ViewHeader extends StatelessWidget {
 class _HeaderLayout extends StatelessWidget {
   final String title;
   final String subTitle;
-  final Widget? leading;
+  final VoidCallback? onBack;
   final Widget? titleAction;
+  final bool anchorActionToTitle;
   final Widget? countNote;
   final List<Widget> actions;
 
   const _HeaderLayout({
     required this.title,
     this.subTitle = '',
-    this.leading,
+    this.onBack,
     this.titleAction,
+    this.anchorActionToTitle = false,
     this.countNote,
     required this.actions,
   });
@@ -117,64 +119,72 @@ class _HeaderLayout extends StatelessWidget {
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final colors = Get.find<ColorController>();
-    final scaler = MediaQuery.textScalerOf(context);
-    final titleHeight = math.max(28.0, scaler.scale(20) * 1.4);
-    final subTitleHeight = math.max(18.0, scaler.scale(13) * 1.4);
+    final backSize = MediaQuery.textScalerOf(context).scale(20);
 
-    final heading = IntrinsicWidth(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          SizedBox(
-            height: titleHeight,
+    const accentWidth = 4.0;
+    const accentGap = 8.0;
+    const actionGap = 15.0;
+    final titleStyle = DefaultTextStyle.of(context).style.copyWith(
+      fontSize: 20,
+      fontWeight: FontWeight.bold,
+      color: dark ? Colors.white : Colors.black,
+    );
+
+    final heading = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            Obx(
+              () => Container(
+                width: accentWidth,
+                height: 20,
+                decoration: BoxDecoration(
+                  color: colors.baseColor.value,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(width: accentGap),
+            if (onBack != null) ...[
+              IconButton(
+                icon: const Icon(Icons.arrow_back_rounded),
+                onPressed: onBack,
+                style: IconButton.styleFrom(
+                  iconSize: backSize,
+                  minimumSize: Size.zero,
+                  fixedSize: Size.square(MediaQuery.textScalerOf(context).scale(28)),
+                ),
+              ),
+              const SizedBox(width: 5),
+            ],
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: titleStyle,
+              ),
+            ),
+          ],
+        ),
+        if (subTitle.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
             child: Row(
               children: [
-                Obx(
-                  () => Container(
-                    width: 4,
-                    height: 20,
-                    decoration: BoxDecoration(
-                      color: colors.baseColor.value,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
+                Flexible(
                   child: Text(
-                    title,
+                    subTitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: dark ? Colors.white : Colors.black,
+                      fontSize: 13,
+                      color: dark ? Colors.grey.shade400 : Colors.grey.shade700,
                     ),
                   ),
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 4),
-          SizedBox(
-            height: subTitleHeight,
-            child: Row(
-              children: [
-                if (subTitle.isNotEmpty)
-                  Flexible(
-                    child: Text(
-                      subTitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: dark
-                            ? Colors.grey.shade400
-                            : Colors.grey.shade700,
-                      ),
-                    ),
-                  ),
                 if (countNote != null) ...[
                   const SizedBox(width: 6),
                   countNote!,
@@ -182,10 +192,28 @@ class _HeaderLayout extends StatelessWidget {
               ],
             ),
           ),
-        ],
-      ),
+      ],
     );
 
+    // Anchor the category controls to the title while leaving space for the count below.
+    final Widget titleColumn;
+    if (anchorActionToTitle) {
+      final titleWidth = TextPainter.computeWidth(
+        text: TextSpan(text: title, style: titleStyle),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        locale: Localizations.localeOf(context),
+        maxLines: 1,
+      );
+      const categoryOffset = 72.0;
+      titleColumn = SizedBox(
+        width:
+            accentWidth + accentGap + titleWidth + categoryOffset - actionGap,
+        child: heading,
+      );
+    } else {
+      titleColumn = IntrinsicWidth(child: heading);
+    }
     return IconButtonTheme(
       data: IconButtonThemeData(
         style: IconButton.styleFrom(
@@ -199,13 +227,12 @@ class _HeaderLayout extends StatelessWidget {
       ),
       child: Row(
         children: [
-          if (leading != null) ...[leading!, const SizedBox(width: 10)],
           Expanded(
             child: Row(
               children: [
-                Flexible(child: heading),
+                Flexible(child: titleColumn),
                 if (titleAction != null) ...[
-                  const SizedBox(width: 10),
+                  const SizedBox(width: actionGap),
                   titleAction!,
                 ],
               ],
@@ -222,9 +249,12 @@ class _HeaderLayout extends StatelessWidget {
 }
 
 String _countSubtitle(String type, int count) {
-  final total = 'total'.tr.trimRight();
-  final unit = '${type}Total'.tr;
-  return '$total $count$unit';
+  final key = switch (type) {
+    'album' => 'totalAlbums',
+    'artist' => 'totalArtists',
+    _ => 'totalSongs',
+  };
+  return key.trParams({'count': count.toString()});
 }
 
 class SearchHeader extends StatelessWidget {
@@ -248,11 +278,12 @@ class SearchHeader extends StatelessWidget {
     return _HeaderLayout(
       title: 'search'.tr,
       subTitle: _countSubtitle(type, count),
-      titleAction: _HeaderTypeButtons(
+      titleAction: _CategoryButtons(
         type: type,
         changeType: changeType,
         searching: true,
       ),
+      anchorActionToTitle: true,
       actions: [
         _HeaderSearchField(controller: controller, onEditingComplete: search),
       ],
@@ -284,11 +315,16 @@ class LovedHeader extends StatelessWidget {
     return _HeaderLayout(
       title: 'loved'.tr,
       subTitle: _countSubtitle(type, count),
-      titleAction: _HeaderTypeButtons(type: type, changeType: changeType),
+      titleAction: _CategoryButtons(type: type, changeType: changeType),
+      anchorActionToTitle: true,
       actions: [
         _HeaderSearchField(controller: controller),
-        if (type == 'song')
-          Obx(
+        Visibility(
+          visible: type == 'song',
+          maintainSize: true,
+          maintainAnimation: true,
+          maintainState: true,
+          child: Obx(
             () => IconButton(
               tooltip: 'locate'.tr,
               onPressed: songController.nowPlay.value.playFrom == Pages.loved
@@ -297,6 +333,7 @@ class LovedHeader extends StatelessWidget {
               icon: const Icon(Icons.my_location_rounded),
             ),
           ),
+        ),
         IconButton(
           tooltip: 'refresh'.tr,
           onPressed: refresh,
@@ -307,12 +344,12 @@ class LovedHeader extends StatelessWidget {
   }
 }
 
-class _HeaderTypeButtons extends StatelessWidget {
+class _CategoryButtons extends StatelessWidget {
   final String type;
   final ValueChanged<String> changeType;
   final bool searching;
 
-  const _HeaderTypeButtons({
+  const _CategoryButtons({
     required this.type,
     required this.changeType,
     this.searching = false,
