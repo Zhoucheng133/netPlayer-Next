@@ -31,51 +31,60 @@ class _SideBarItemState extends State<SideBarItem> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 10, top: 5),
-      child: GestureDetector(
-        onTap: (){
-          c.page.value=Pages.values[widget.index];
-          c.pageId.value='';
-        },
-        child: MouseRegion(
-          onEnter: (_){
-            setState(() {
-              onHover=true;
-            });
-          },
-          onExit: (_){
-            setState(() {
-              onHover=false;
-            });
-          },
-          child: Obx(()=>
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              height: 35,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: c.page.value.index==widget.index ? colorController.color3() :  onHover ? colorController.color2() : colorController.color1(),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 10),
-                child: Row(
-                  children: [
-                    Icon(
-                      widget.icon,
-                      size: 16,
-                      color: colorController.darkMode.value ? Colors.white : Colors.black,
-                    ),
-                    const SizedBox(width: 5,),
-                    Text(
-                      widget.name,
-                      style: TextStyle(
-                        color: colorController.darkMode.value ? Colors.white : Colors.black,
+      child: Obx(
+        ()=> TweenAnimationBuilder(
+          tween: ColorTween(end: c.page.value.index==widget.index ? colorController.color3() :  onHover ? colorController.color2() : colorController.color1(),),
+          duration: const Duration(milliseconds: 200), 
+          builder: (_, value, __) {
+            return Material(
+              clipBehavior: Clip.antiAlias,
+              color: value,
+              borderRadius: BorderRadius.circular(10),
+              child: InkWell(
+                hoverColor: Colors.transparent,
+                focusColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap: (){
+                  c.page.value=Pages.values[widget.index];
+                  c.pageId.value='';
+                },
+                child: MouseRegion(
+                  onEnter: (_){
+                    setState(() {
+                      onHover=true;
+                    });
+                  },
+                  onExit: (_){
+                    setState(() {
+                      onHover=false;
+                    });
+                  },
+                  child: SizedBox(
+                    height: 35,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Row(
+                        children: [
+                          Icon(
+                            widget.icon,
+                            size: 16,
+                            color: colorController.darkMode.value ? Colors.white : Colors.black,
+                          ),
+                          const SizedBox(width: 5,),
+                          Text(
+                            widget.name,
+                            style: TextStyle(
+                              color: colorController.darkMode.value ? Colors.white : Colors.black,
+                            ),
+                          )
+                        ],
                       ),
-                    )
-                  ],
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
+            );
+          }
         ),
       ),
     );
@@ -708,59 +717,67 @@ class _PlayListItemState extends State<PlayListItem> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(top: 5),
-      child: GestureDetector(
-        onTap: (){
-          c.page.value=Pages.playList;
-          c.pageId.value=widget.id;
-        },
-        onSecondaryTapDown: (val) => showPlaylistMenu(context, val),
-        child: MouseRegion(
-          onEnter: (_){
-            setState(() {
-              onHover=true;
-            });
-          },
-          onExit: (_){
-            setState(() {
-              onHover=false;
-            });
-          },
-          child: Obx(()=>
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              height: 35,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(10),
-                color: c.page.value==Pages.playList && c.pageId.value==widget.id ? colorController.color3() :  onHover ? colorController.color2() : colorController.color1(),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 10),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.playlist_play_rounded,
-                      size: 16,
-                      color: colorController.darkMode.value ? Colors.white : Colors.black,
-                    ),
-                    const SizedBox(width: 5,),
-                    Expanded(
-                      child: AutoSizeText(
-                        widget.name,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: colorController.darkMode.value ? Colors.white : Colors.black,
-                        ),
-                        maxLines: 1,
-                        minFontSize: 12,
-                        maxFontSize: 14,
-                        overflow: TextOverflow.ellipsis,
+      child: Obx(
+        ()=> TweenAnimationBuilder(
+          tween: ColorTween(end: c.page.value==Pages.playList && c.pageId.value==widget.id ? colorController.color3() :  onHover ? colorController.color2() : colorController.color1()),
+          duration: const Duration(milliseconds: 200), 
+          builder: (_, value, __) {
+            return Material(
+              clipBehavior: Clip.antiAlias,
+              color: value,
+              borderRadius: BorderRadius.circular(10),
+              child: InkWell(
+                hoverColor: Colors.transparent,
+                focusColor: Colors.transparent,
+                highlightColor: Colors.transparent,
+                onTap: (){
+                  c.page.value=Pages.playList;
+                  c.pageId.value=widget.id;
+                },
+                child: MouseRegion(
+                  onEnter: (_){
+                    setState(() {
+                      onHover=true;
+                    });
+                  },
+                  onExit: (_){
+                    setState(() {
+                      onHover=false;
+                    });
+                  },
+                  child: SizedBox(
+                    height: 35,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.playlist_play_rounded,
+                            size: 16,
+                            color: colorController.darkMode.value ? Colors.white : Colors.black,
+                          ),
+                          const SizedBox(width: 5,),
+                          Expanded(
+                            child: AutoSizeText(
+                              widget.name,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: colorController.darkMode.value ? Colors.white : Colors.black,
+                              ),
+                              maxLines: 1,
+                              minFontSize: 12,
+                              maxFontSize: 14,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          )
+                        ],
                       ),
-                    )
-                  ],
+                    ),
+                  ),
                 ),
               ),
-            ),
-          )
+            );
+          }
         ),
       ),
     );
