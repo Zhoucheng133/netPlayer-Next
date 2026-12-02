@@ -5,6 +5,7 @@ const Map<String, String> ptBR = {
   'allSongs': 'Todas as Músicas',
   'search': 'Pesquisar',
   'playLists': 'Playlists',
+  'nowPlaying': 'Em reprodução',
   'settings': 'Configurações',
   'logout': 'Sair',
   'addPlayList': 'Adicionar Playlist',

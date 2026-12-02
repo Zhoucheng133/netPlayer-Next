@@ -5,6 +5,7 @@ const Map<String, String> jaJP = {
   'allSongs': 'すべての曲',
   'search': '検索',
   'playLists': 'プレイリスト',
+  'nowPlaying': '再生中',
   'settings': '設定',
   'logout': 'ログアウト',
   'addPlayList': 'プレイリストを追加',

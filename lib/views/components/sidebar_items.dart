@@ -4,18 +4,54 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:net_player_next/variables/color_controller.dart';
 import 'package:net_player_next/variables/playlist_controller.dart';
+import 'package:net_player_next/variables/song_controller.dart';
 import 'package:net_player_next/views/components/empty.dart';
 import 'package:net_player_next/views/components/message.dart';
 import 'package:net_player_next/views/functions/operations.dart';
 import 'package:net_player_next/variables/variables.dart';
 import 'package:skeletons_forked/skeletons_forked.dart';
 
+class _PlaybackSourceIcon extends StatelessWidget {
+  final Pages page;
+  final String? playlistId;
+  final IconData icon;
+
+  const _PlaybackSourceIcon({
+    required this.page,
+    required this.icon,
+    this.playlistId,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.find<Controller>();
+    final songs = Get.find<SongController>();
+    final colors = Theme.of(context).colorScheme;
+
+    return Obx(() {
+      final nowPlay = songs.nowPlay.value;
+      final source = nowPlay.playFrom == Pages.random ? Pages.all : nowPlay.playFrom;
+      final playingHere = controller.isPlay.value &&
+          nowPlay.id.isNotEmpty &&
+          source == page &&
+          (page != Pages.playList || nowPlay.fromId == playlistId);
+
+      return Icon(
+        playingHere ? Icons.equalizer_rounded : icon,
+        size: 16,
+        color: playingHere ? colors.primary : colors.onSurface,
+        semanticLabel: playingHere ? 'nowPlaying'.tr : null,
+      );
+    });
+  }
+}
+
 class SideBarItem extends StatefulWidget {
   final String name;
   final IconData icon;
-  final int index;
+  final Pages page;
 
-  const SideBarItem({super.key, required this.name, required this.icon, required this.index});
+  const SideBarItem({super.key, required this.name, required this.icon, required this.page});
 
   @override
   State<SideBarItem> createState() => _SideBarItemState();
@@ -33,7 +69,7 @@ class _SideBarItemState extends State<SideBarItem> {
       padding: const EdgeInsets.only(left: 10, top: 5),
       child: Obx(
         ()=> TweenAnimationBuilder(
-          tween: ColorTween(end: c.page.value.index==widget.index ? colorController.color3() :  onHover ? colorController.color2() : colorController.color1(),),
+          tween: ColorTween(end: c.page.value==widget.page ? colorController.color3() :  onHover ? colorController.color2() : colorController.color1(),),
           duration: const Duration(milliseconds: 200), 
           builder: (_, value, __) {
             return Material(
@@ -45,7 +81,7 @@ class _SideBarItemState extends State<SideBarItem> {
                 focusColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: (){
-                  c.page.value=Pages.values[widget.index];
+                  c.page.value=widget.page;
                   c.pageId.value='';
                 },
                 child: MouseRegion(
@@ -65,16 +101,16 @@ class _SideBarItemState extends State<SideBarItem> {
                       padding: const EdgeInsets.only(left: 10),
                       child: Row(
                         children: [
-                          Icon(
-                            widget.icon,
-                            size: 16,
-                            color: colorController.darkMode.value ? Colors.white : Colors.black,
-                          ),
+                          _PlaybackSourceIcon(page: widget.page, icon: widget.icon),
                           const SizedBox(width: 5,),
-                          Text(
-                            widget.name,
-                            style: TextStyle(
-                              color: colorController.darkMode.value ? Colors.white : Colors.black,
+                          Flexible(
+                            child: Text(
+                              widget.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: colorController.darkMode.value ? Colors.white : Colors.black,
+                              ),
                             ),
                           )
                         ],
@@ -91,116 +127,71 @@ class _SideBarItemState extends State<SideBarItem> {
   }
 }
 
-class PlayListLabel extends StatefulWidget {
+class PlayListLabel extends StatelessWidget {
   final VoidCallback addPlayListHandler;
+
   const PlayListLabel({super.key, required this.addPlayListHandler});
 
   @override
-  State<PlayListLabel> createState() => _PlayListLabelState();
-}
-
-class _PlayListLabelState extends State<PlayListLabel> {
-
-  final Controller c = Get.find();
-  final ColorController colorController=Get.find();
-
-  bool hoverRefresh=false;
-  bool hoverAdd=false;
-
-  @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 10, left: 20, right: 10),
-          child: Obx(()=>
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Text('playLists'.tr, style: TextStyle(
-                  fontSize: 14,
-                  color: colorController.darkMode.value ? Colors.white : Colors.black,
-                ),),
-                const SizedBox(width: 10,),
-                GestureDetector(
-                  onTap: (){
-                    Operations().getAllPlayLists(context, showOkFlash: true);
-                  },
-                  child: Tooltip(
-                    message: 'refresh'.tr,
-                    waitDuration: const Duration(seconds: 1),
-                    child: MouseRegion(
-                      onEnter: (_){
-                        setState(() {
-                          hoverRefresh=true;
-                        });
-                      },
-                      onExit: (_){
-                        setState(() {
-                          hoverRefresh=false;
-                        });
-                      },
-                      child: TweenAnimationBuilder(
-                        tween: ColorTween(end: hoverRefresh ? colorController.color6() : colorController.color5()), 
-                        duration: const Duration(milliseconds: 200), 
-                        builder: (_, value, __) => Icon(
-                          Icons.refresh_rounded,
-                          color: value,
-                          size: 17,
-                        )
-                      )
+    final colors = Get.find<ColorController>();
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 10, top: 8),
+      child: Obx(() {
+        final foreground = colors.darkMode.value ? Colors.white70 : Colors.black87;
+        final actionStyle = IconButton.styleFrom(
+          foregroundColor: foreground,
+          fixedSize: const Size.square(32),
+          minimumSize: Size.zero,
+          padding: EdgeInsets.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 10, end: 2),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 2,
+                children: [
+                  Text(
+                    'playLists'.tr,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: foreground,
                     ),
                   ),
-                ),
-                Expanded(child: Container()),
-                GestureDetector(
-                  onTap: (){
-                    widget.addPlayListHandler();
-                  },
-                  child: Tooltip(
-                    message: 'addPlayList'.tr,
-                    waitDuration: const Duration(seconds: 1),
-                    child: MouseRegion(
-                      onEnter: (_){
-                        setState(() {
-                          hoverAdd=true;
-                        });
-                      },
-                      onExit: (_){
-                        setState(() {
-                          hoverAdd=false;
-                        });
-                      },
-                      child: TweenAnimationBuilder(
-                        tween: ColorTween(end: hoverAdd ? colorController.color6() : colorController.color5()), 
-                        duration: const Duration(milliseconds: 200), 
-                        builder: (_, value, __) => Icon(
-                          Icons.add_rounded,
-                          color: value,
-                          size: 19,
-                        )
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        style: actionStyle,
+                        icon: const Icon(Icons.refresh_rounded, size: 18),
+                        tooltip: 'refresh'.tr,
+                        onPressed: () => Operations().getAllPlayLists(
+                          context,
+                          showOkFlash: true,
+                        ),
                       ),
-                    ),
+                      IconButton(
+                        style: actionStyle,
+                        icon: const Icon(Icons.add_rounded, size: 18),
+                        tooltip: 'addPlayList'.tr,
+                        onPressed: addPlayListHandler,
+                      ),
+                    ],
                   ),
-                )
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 5,),
-        Padding(
-          padding: const EdgeInsets.only(left: 10),
-          child: Obx(()=>
-            Container(
-              height: 2,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(2),
-                color: colorController.color3()
+                ],
               ),
             ),
-          )
-        )
-      ],
+            Divider(height: 6, thickness: 1, color: colors.color3()),
+          ],
+        );
+      }),
     );
   }
 }
@@ -769,10 +760,10 @@ class _PlayListItemState extends State<PlayListItem> {
                       padding: const EdgeInsets.only(left: 10),
                       child: Row(
                         children: [
-                          Icon(
-                            Icons.playlist_play_rounded,
-                            size: 16,
-                            color: colorController.darkMode.value ? Colors.white : Colors.black,
+                          _PlaybackSourceIcon(
+                            page: Pages.playList,
+                            playlistId: widget.id,
+                            icon: Icons.playlist_play_rounded,
                           ),
                           const SizedBox(width: 5,),
                           Expanded(

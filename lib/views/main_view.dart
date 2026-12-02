@@ -54,7 +54,7 @@ class _MainViewState extends State<MainView> {
   Future<void> initPrefs(BuildContext context) async {
     prefs = await SharedPreferences.getInstance();
     setState(() {
-      sidebarWidth=prefs.getDouble('sidebarWidth') ?? 150;
+      sidebarWidth=prefs.getDouble('sidebarWidth') ?? 160;
     });
     final savePlay=prefs.getBool('savePlay');
     if(savePlay!=false){

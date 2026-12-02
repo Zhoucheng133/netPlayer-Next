@@ -5,6 +5,7 @@ const Map<String, String> frFR = {
   'allSongs': 'Toutes les chansons',
   'search': 'Rechercher',
   'playLists': 'Listes de lecture',
+  'nowPlaying': 'Lecture en cours',
   'settings': 'Paramètres',
   'logout': 'Déconnexion',
   'addPlayList': 'Ajouter une liste',

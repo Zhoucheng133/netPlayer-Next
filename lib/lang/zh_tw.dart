@@ -5,6 +5,7 @@ const Map<String, String> zhTW = {
   'allSongs': '所有歌曲',
   'search': '搜尋',
   'playLists': '播放清單',
+  'nowPlaying': '正在播放',
   'settings': '設定',
   'logout': '登出',
   'addPlayList': '新增播放清單',

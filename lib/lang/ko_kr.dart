@@ -5,6 +5,7 @@ const Map<String, String> koKR = {
   'allSongs': '모든 곡',
   'search': '검색',
   'playLists': '재생목록',
+  'nowPlaying': '재생 중',
   'settings': '설정',
   'logout': '로그아웃',
   'addPlayList': '재생목록 추가',

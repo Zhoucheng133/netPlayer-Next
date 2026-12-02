@@ -5,6 +5,7 @@ const Map<String, String> deDE = {
   'allSongs': 'Alle Lieder',
   'search': 'Suchen',
   'playLists': 'Wiedergabelisten',
+  'nowPlaying': 'Wird gerade wiedergegeben',
   'settings': 'Einstellungen',
   'logout': 'Abmelden',
   'addPlayList': 'Wiedergabeliste hinzufügen',

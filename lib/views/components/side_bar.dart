@@ -98,11 +98,11 @@ class _SideBarState extends State<SideBar> {
       padding: const EdgeInsets.only(top: 10),
       child: Column(
         children: [
-          SideBarItem(name: 'albums'.tr, icon: Icons.album_rounded, index: 3,),
-          SideBarItem(name: 'artists'.tr, icon: Icons.mic_rounded, index: 2,),
-          SideBarItem(name: 'loved'.tr, icon: Icons.favorite_rounded, index: 1,),
-          SideBarItem(name: 'allSongs'.tr, icon: Icons.queue_music_rounded, index: 0,),
-          SideBarItem(name: 'search'.tr, icon: Icons.search_rounded, index: 5,),
+          SideBarItem(name: 'albums'.tr, icon: Icons.album_rounded, page: Pages.album),
+          SideBarItem(name: 'artists'.tr, icon: Icons.mic_rounded, page: Pages.artist),
+          SideBarItem(name: 'loved'.tr, icon: Icons.favorite_rounded, page: Pages.loved),
+          SideBarItem(name: 'allSongs'.tr, icon: Icons.queue_music_rounded, page: Pages.all),
+          SideBarItem(name: 'search'.tr, icon: Icons.search_rounded, page: Pages.search),
           PlayListLabel(addPlayListHandler: () => addPlayListHandler(context),),
           const PlayListPart(),
           AccountPart(logoutHandler: () => logoutHandler(),),

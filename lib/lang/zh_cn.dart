@@ -5,6 +5,7 @@ const Map<String, String> zhCN = {
   'allSongs': '所有歌曲',
   'search': '搜索',
   'playLists': '歌单',
+  'nowPlaying': '正在播放',
   'settings': '设置',
   'logout': '注销',
   'addPlayList': '添加歌单',

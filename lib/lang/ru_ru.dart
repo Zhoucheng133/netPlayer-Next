@@ -5,6 +5,7 @@ const Map<String, String> ruRU = {
   'allSongs': 'Все треки',
   'search': 'Поиск',
   'playLists': 'Плейлисты',
+  'nowPlaying': 'Сейчас воспроизводится',
   'settings': 'Настройки',
   'logout': 'Выйти',
   'addPlayList': 'Добавить плейлист',
