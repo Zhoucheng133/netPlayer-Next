@@ -228,84 +228,102 @@ class _AccountPartState extends State<AccountPart> {
       child: Row(
         children: [
           Expanded(
-            child: GestureDetector(
-              onTap: (){
-                c.page.value=Pages.settings;
-                c.pageId.value='';
-              },
-              child: Tooltip(
-                message: 'settings'.tr,
-                waitDuration: const Duration(seconds: 1),
-                child: MouseRegion(
-                  onEnter: (_){
-                    setState(() {
-                      hoverSetting=true;
-                    });
-                  },
-                  onExit: (_){
-                    setState(() {
-                      hoverSetting=false;
-                    });
-                  },
-                  child: Obx(()=>
-                    AnimatedContainer(
-                      height: 35,
-                      duration: const Duration(milliseconds: 200),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: c.page.value==Pages.settings ? colorController.color3() : hoverSetting ? colorController.color2() : colorController.color1(),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.settings_rounded,
-                          size: 16,
-                          color: colorController.darkMode.value ? Colors.white : Colors.black,
+            child: Obx(
+              ()=> TweenAnimationBuilder(
+                tween: ColorTween(end: c.page.value==Pages.settings ? colorController.color3() : hoverSetting ? colorController.color2() : colorController.color1(),),
+                duration: const Duration(milliseconds: 200),
+                builder: (_, value, __) {
+                  return Material(
+                    borderRadius: BorderRadius.circular(10),
+                    color: value,
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      hoverColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: (){
+                        c.page.value=Pages.settings;
+                        c.pageId.value='';
+                      },
+                      child: Tooltip(
+                        message: 'settings'.tr,
+                        waitDuration: const Duration(seconds: 1),
+                        child: MouseRegion(
+                          onEnter: (_){
+                            setState(() {
+                              hoverSetting=true;
+                            });
+                          },
+                          onExit: (_){
+                            setState(() {
+                              hoverSetting=false;
+                            });
+                          },
+                          child: SizedBox(
+                            height: 35,
+                            child: Center(
+                              child: Icon(
+                                Icons.settings_rounded,
+                                size: 16,
+                                color: colorController.darkMode.value ? Colors.white : Colors.black,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  )
-                ),
+                  );
+                }
               ),
             )
           ),
           const SizedBox(width: 10,),
           Expanded(
-            child: GestureDetector(
-              onTap: (){
-                widget.logoutHandler();
-              },
-              child: Tooltip(
-                message: 'logout'.tr,
-                waitDuration: const Duration(seconds: 1),
-                child: MouseRegion(
-                  onEnter: (_){
-                    setState(() {
-                      hoverLogout=true;
-                    });
-                  },
-                  onExit: (_){
-                    setState(() {
-                      hoverLogout=false;
-                    });
-                  },
-                  child: Obx(()=>
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      height: 35,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: hoverLogout ? colorController.color2() : colorController.color1(),
-                      ),
-                      child: Center(
-                        child: Icon(
-                          Icons.logout_rounded,
-                          size: 16,
-                          color: colorController.darkMode.value ? Colors.white : Colors.black,
+            child: Obx(
+              ()=> TweenAnimationBuilder(
+                tween: ColorTween(end: hoverLogout ? colorController.color2() : colorController.color1(),),
+                duration: const Duration(milliseconds: 200),
+                builder: (_, value, __) {
+                  return Material(
+                    borderRadius: BorderRadius.circular(10),
+                    color: value,
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      hoverColor: Colors.transparent,
+                      focusColor: Colors.transparent,
+                      highlightColor: Colors.transparent,
+                      onTap: (){
+                        widget.logoutHandler();
+                      },
+                      child: Tooltip(
+                        message: 'logout'.tr,
+                        waitDuration: const Duration(seconds: 1),
+                        child: MouseRegion(
+                          onEnter: (_){
+                            setState(() {
+                              hoverLogout=true;
+                            });
+                          },
+                          onExit: (_){
+                            setState(() {
+                              hoverLogout=false;
+                            });
+                          },
+                          child: SizedBox(
+                            height: 35,
+                            child: Center(
+                              child: Icon(
+                                Icons.logout_rounded,
+                                size: 16,
+                                color: colorController.darkMode.value ? Colors.white : Colors.black,
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
+                  );
+                }
               ),
             )
           )
