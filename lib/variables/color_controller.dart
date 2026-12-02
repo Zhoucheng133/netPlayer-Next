@@ -193,7 +193,7 @@ class ColorController extends GetxController {
     }
 
     HSLColor baseHSL = HSLColor.fromColor(baseColor.value);
-    return baseHSL.withLightness(0.958).toColor();
+    return baseHSL.withLightness(0.955).toColor();
   }
 
   Color color3(){
@@ -202,7 +202,7 @@ class ColorController extends GetxController {
     }
 
     HSLColor baseHSL = HSLColor.fromColor(baseColor.value);
-    return baseHSL.withLightness(0.935).toColor();
+    return baseHSL.withLightness(0.93).toColor();
   }
 
   Color color4(){
