@@ -29,6 +29,7 @@ class _PlayQueueState extends State<PlayQueue> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!controller.hasClients) return;
       final maxScroll = controller.position.maxScrollExtent;
       double targetOffset = (35 * songController.nowPlay.value.index - 35 * 4).toDouble();
       targetOffset = targetOffset.clamp(0.0, maxScroll);

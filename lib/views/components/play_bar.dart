@@ -1,14 +1,12 @@
 import 'dart:ffi';
 
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_popup/flutter_popup.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:net_player_next/variables/color_controller.dart';
 import 'package:net_player_next/views/components/empty_cover.dart';
 import 'package:net_player_next/variables/song_controller.dart';
 import 'package:net_player_next/views/components/play_queue.dart';
+import 'package:net_player_next/views/components/player_buttons.dart';
 import 'package:net_player_next/views/float_lyric/bridge.dart';
 import 'package:net_player_next/views/functions/operations.dart';
 import 'package:net_player_next/variables/variables.dart';
@@ -48,14 +46,6 @@ class _PlayBarState extends State<PlayBar> {
   }
 
   bool hoverPause=false;
-  bool hoverPre=false;
-  bool hoverSkip=false;
-  bool hoverLove=false;
-  bool hoverFloatLyric=false;
-  bool hoverLyric=false;
-  bool hoverVolume=false;
-  bool hoverMode=false;
-  bool hoverList=false;
 
   String convertDuration(int time){
     int min = time ~/ 60;
@@ -64,17 +54,38 @@ class _PlayBarState extends State<PlayBar> {
     return "$min:$formattedSec";
   }
 
-  bool isLoved(){
-    for (var val in songController.lovedSongs) {
-      if(val.id==songController.nowPlay.value.id){
-        return true;
-      }
-    }
-    return false;
-  }
-
   bool hoverCover=false;
   bool hoverSlider=false;
+
+  Widget _buildLyricButton(BuildContext context) {
+    final useLyricPage = c.playBarLyricButton.value;
+    final visible = useLyricPage ? c.showLyric.value : c.showFloatLyric.value;
+    final tooltip = useLyricPage
+        ? (visible ? 'hideLyric' : 'showLyric')
+        : (visible ? 'hideFloatLyric' : 'showFloatLyric');
+
+    return PlayerIconButton(
+      tooltip: tooltip.tr,
+      icon: Icon(visible ? Icons.lyrics_rounded : Icons.lyrics_outlined),
+      color: colorController.color5(),
+      onPressed: () async {
+        if (useLyricPage) {
+          operations.toggleLyric(context);
+          return;
+        }
+        final prefs = await SharedPreferences.getInstance();
+        if (!mounted) return;
+        final show = !c.showFloatLyric.value;
+        prefs.setBool('showFloatLyric', show);
+        if (show) {
+          FFIBridge.show();
+        } else {
+          FFIBridge.hideFloatLyric();
+          c.showFloatLyric.value = false;
+        }
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -199,57 +210,11 @@ class _PlayBarState extends State<PlayBar> {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 10,),
-                  if(songController.nowPlay.value.title.isNotEmpty) Center(
-                    child: GestureDetector(
-                      onTap: (){
-                        if(isLoved()){
-                          operations.deloveSong(context, songController.nowPlay.value.id);
-                        }else{
-                          operations.loveSong(context, songController.nowPlay.value.id);
-                        }
-                    
-                      },
-                      child: MouseRegion(
-                        onEnter: (_){
-                          setState(() {
-                            hoverLove=true;
-                          });
-                        },
-                        onExit: (_){
-                          setState(() {
-                            hoverLove=false;
-                          });
-                        },
-                        child: !isLoved() ? Tooltip(
-                          message: 'love'.tr,
-                          waitDuration: const Duration(seconds: 1),
-                          child: TweenAnimationBuilder(
-                            tween: ColorTween(end: hoverLove ? colorController.color6() : colorController.color5()),
-                            duration: const Duration(milliseconds: 200),
-                            builder: (_, value, __)=>Icon(
-                              Icons.favorite_border_outlined,
-                              size: 18,
-                              color: value,
-                            )
-                          ),
-                        ) : Tooltip(
-                          message: 'delove'.tr,
-                          waitDuration: const Duration(seconds: 1),
-                          child: TweenAnimationBuilder(
-                            tween: ColorTween(end: hoverLove ? Colors.red[700] : Colors.red),
-                            duration: const Duration(milliseconds: 200),
-                            builder: (_, value, __)=>Icon(
-                              Icons.favorite_rounded,
-                              size: 18,
-                              color: value,
-                            )
-                          ),
-                        )
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10,)
+                  if (songController.nowPlay.value.title.isNotEmpty) ...[
+                    const SizedBox(width: 3),
+                    const PlayerFavoriteButton(),
+                    const SizedBox(width: 3),
+                  ],
                 ],
               ),
             ),
@@ -268,36 +233,14 @@ class _PlayBarState extends State<PlayBar> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                GestureDetector(
-                                  onTap: (){
-                                    operations.skipPre();
-                                  },
-                                  child: Tooltip(
-                                    waitDuration: const Duration(seconds: 1),
-                                    message: 'skipPre'.tr,
-                                    child: MouseRegion(
-                                      onEnter: (_){
-                                        setState(() {
-                                          hoverPre=true;
-                                        });
-                                      },
-                                      onExit: (_){
-                                        setState(() {
-                                          hoverPre=false;
-                                        });
-                                      },
-                                      child: TweenAnimationBuilder(
-                                        tween: ColorTween(end: hoverPre ? colorController.color6() : colorController.color5()),
-                                        duration: const Duration(milliseconds: 200),
-                                        builder: (_, value, __) => Icon(
-                                          Icons.skip_previous_rounded,
-                                          color: value,
-                                        ),
-                                      )
-                                    ),
-                                  ),
+                                PlayerIconButton(
+                                  tooltip: 'skipPre'.tr,
+                                  icon: const Icon(Icons.skip_previous_rounded),
+                                  iconSize: 24,
+                                  color: colorController.color5(),
+                                  onPressed: operations.skipPre,
                                 ),
-                                const SizedBox(width: 15,),
+                                const SizedBox(width: 11),
                                 GestureDetector(
                                   onTap: () async {
                                     operations.toggleSong();
@@ -345,35 +288,13 @@ class _PlayBarState extends State<PlayBar> {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 15,),
-                                GestureDetector(
-                                  onTap: (){
-                                    operations.skipNext();
-                                  },
-                                  child: Tooltip(
-                                    waitDuration: const Duration(seconds: 1),
-                                    message: 'skipNext'.tr,
-                                    child: MouseRegion(
-                                      onEnter: (_){
-                                        setState(() {
-                                          hoverSkip=true;
-                                        });
-                                      },
-                                      onExit: (_){
-                                        setState(() {
-                                          hoverSkip=false;
-                                        });
-                                      },
-                                      child: TweenAnimationBuilder(
-                                        tween: ColorTween(end: hoverSkip ? colorController.color6() : colorController.color5()),
-                                        duration: const Duration(milliseconds: 200),
-                                        builder: (_, value, __) => Icon(
-                                          Icons.skip_next_rounded,
-                                          color: value,
-                                        ),
-                                      )
-                                    ),
-                                  ),
+                                const SizedBox(width: 11),
+                                PlayerIconButton(
+                                  tooltip: 'skipNext'.tr,
+                                  icon: const Icon(Icons.skip_next_rounded),
+                                  iconSize: 24,
+                                  color: colorController.color5(),
+                                  onPressed: operations.skipNext,
                                 ),
                               ],
                             ),
@@ -457,334 +378,25 @@ class _PlayBarState extends State<PlayBar> {
             SizedBox(
               width: 230,
               child: Padding(
-                padding: const EdgeInsets.only(left: 30, right: 25),
+                padding: const EdgeInsets.only(left: 5),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
-                  mainAxisSize: MainAxisSize.max,
-                  spacing: 25.0,
+                  spacing: 18,
                   children: [
-                    Expanded(
-                      child: Center(
-                        child: GestureDetector(
-                          onTap: () async {
-                            if(c.playBarLyricButton.value){
-                              operations.toggleLyric(context);
-                              return;
-                            }
-                            final prefs = await SharedPreferences.getInstance();
-                            if(!mounted) return;
-                            if(c.showFloatLyric.value){
-                              prefs.setBool("showFloatLyric", false);
-                              FFIBridge.hideFloatLyric();
-                              c.showFloatLyric.value=false;
-                            }else{
-                              prefs.setBool("showFloatLyric", true);
-                              FFIBridge.show();
-                            }
-                          },
-                          child: Tooltip(
-                            message: c.playBarLyricButton.value 
-                              ? (c.showLyric.value ? "hideLyric".tr : "showLyric".tr)
-                              : (c.showFloatLyric.value ? "hideFloatLyric".tr : "showFloatLyric".tr),
-                            waitDuration: const Duration(seconds: 1),
-                            child: MouseRegion(
-                              onEnter: (_){
-                                setState(() {
-                                  hoverFloatLyric=true;
-                                });
-                              },
-                              onExit: (_){
-                                setState(() {
-                                  hoverFloatLyric=false;
-                                });
-                              },
-                              child: (c.playBarLyricButton.value ? c.showLyric.value : c.showFloatLyric.value) ?  TweenAnimationBuilder(
-                                tween: ColorTween(end: hoverFloatLyric ? colorController.color6() : colorController.color5()),
-                                duration: const Duration(milliseconds: 200),
-                                builder: (_, value, __)=>Icon(
-                                  Icons.lyrics_rounded,
-                                  size: 18,
-                                  color: value,
-                                )
-                              ) : TweenAnimationBuilder(
-                                tween: ColorTween(end: hoverFloatLyric ? colorController.color6() : colorController.color5()),
-                                duration: const Duration(milliseconds: 200),
-                                builder: (_, value, __)=>Icon(
-                                  Icons.lyrics_outlined,
-                                  size: 18,
-                                  color: value,
-                                )
-                              )
-                            ),
-                          ),
-                        ),
-                      )
-                    ),
-                    Expanded(
-                      child: Center(
-                        child: Obx(()=>
-                          CustomPopup(
-                            arrowColor: colorController.darkMode.value ? colorController.color3() : Colors.white,
-                            backgroundColor: colorController.darkMode.value ? colorController.color3() : Colors.white,
-                            content: Listener(
-                              onPointerSignal: (event) {
-                                if (event is PointerScrollEvent) {
-                                  c.volume.value = (c.volume.value + (event.scrollDelta.dy * 0.1)).clamp(0, 100).toInt();
-                                  c.handler.customAction('setVolume', {'volume': c.volume.value});
-                                  operations.saveVolume();
-                                }
-                              },
-                              child: SizedBox(
-                                height: 25,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(left: 5),
-                                  child: Obx(()=>
-                                    Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        SizedBox(
-                                          width: 15,
-                                          child: Center(
-                                            child: GestureDetector(
-                                              onTap: () {
-                                                if (c.volume.value > 0) {
-                                                  c.lastVolume = c.volume.value;
-                                                  c.volume.value=0;
-                                                } else {
-                                                  c.volume.value=c.lastVolume;
-                                                }
-                                                c.handler.customAction('setVolume', {'volume': c.volume.value});
-                                                operations.saveVolume();
-                                              },
-                                              child: Tooltip(
-                                                message: c.volume.value == 0 ? 'unmute'.tr : 'mute'.tr,
-                                                child: FaIcon(
-                                                  c.volume.value > 50 ? FontAwesomeIcons.volumeHigh : c.volume.value==0 ? FontAwesomeIcons.volumeXmark : FontAwesomeIcons.volumeLow,
-                                                  size: 14,
-                                                  color: colorController.color5(),
-                                                ),
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 8,),
-                                        SizedBox(
-                                          width: 80,
-                                          child: SliderTheme(
-                                            data: SliderThemeData(
-                                              thumbColor: colorController.color6(),
-                                              overlayColor: Colors.transparent,
-                                              overlayShape: const RoundSliderOverlayShape(overlayRadius: 0.0),
-                                              trackHeight: 2,
-                                              thumbShape: const RoundSliderThumbShape(
-                                                enabledThumbRadius: 5,
-                                                elevation: 0,
-                                                pressedElevation: 0,
-                                              ),
-                                              activeTrackColor: colorController.color5(),
-                                              inactiveTrackColor: colorController.color4(),
-                                            ),
-                                            child: Slider(
-                                              value: c.volume.value/100,
-                                              onChanged: (val){
-                                                c.volume.value=(val*100).toInt();
-                                                c.handler.customAction('setVolume', {'volume': c.volume.value});
-                                              },
-                                              onChangeEnd: (_){
-                                                operations.saveVolume();
-                                              },
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 5,),
-                                        SizedBox(
-                                          width: 35,
-                                          child: Align(
-                                            alignment: Alignment.centerLeft,
-                                            child: Text(
-                                              "${c.volume.value}%",
-                                              style: const TextStyle(
-                                                fontSize: 12
-                                              ),
-                                            ),
-                                          )
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            child: Tooltip(
-                              waitDuration: const Duration(seconds: 1),
-                              message: 'adjustVolume'.tr,
-                              child: MouseRegion(
-                                onEnter: (_){
-                                  setState(() {
-                                    hoverVolume=true;
-                                  });
-                                },
-                                onExit: (_){
-                                  setState(() {
-                                    hoverVolume=false;
-                                  });
-                                },
-                                child: TweenAnimationBuilder(
-                                  tween: ColorTween(end: hoverVolume ? colorController.color6() : colorController.color5()),
-                                  duration: const Duration(milliseconds: 200),
-                                  builder: (_, value, __) => Obx(()=>
-                                    FaIcon(
-                                      c.volume.value > 50 ? FontAwesomeIcons.volumeHigh : c.volume.value==0 ? FontAwesomeIcons.volumeXmark : FontAwesomeIcons.volumeLow,
-                                      size: 14,
-                                      color: value,
-                                    )
-                                  )
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
+                    _buildLyricButton(context),
+                    const PlayerVolumeButton(),
+                    const PlayerModeButton(),
+                    PlayerPopupButton(
+                      tooltip: 'playqueue'.tr,
+                      icon: const Icon(Icons.playlist_play_rounded),
+                      iconSize: 24,
+                      contentPadding: EdgeInsets.zero,
+                      content: const SizedBox(
+                        height: 400,
+                        width: 300,
+                        child: PlayQueue(),
                       ),
                     ),
-                    Expanded(
-                      child: Center(
-                        child: PopupMenuButton(
-                          color: colorController.darkMode.value ? colorController.color3() : Colors.white,
-                          tooltip: "",
-                          enabled: !c.fullRandom.value,
-                          splashRadius: 0,
-                          onSelected: (val) async {
-                            c.playMode.value=val;
-                            final SharedPreferences prefs = await SharedPreferences.getInstance();
-                            await prefs.setString('playMode', val);
-                          },
-                          itemBuilder: (BuildContext context)=>[
-                            PopupMenuItem(
-                              value: "list",
-                              height: 35,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  const Icon(
-                                    Icons.repeat_rounded,
-                                    size: 18,
-                                  ),
-                                  const SizedBox(width: 5,),
-                                  Text("loop".tr)
-                                ],
-                              ),
-                            ),
-                            PopupMenuItem(
-                              value: "repeat",
-                              height: 35,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  const Icon(
-                                    Icons.repeat_one_rounded,
-                                    size: 18,
-                                  ),
-                                  const SizedBox(width: 5,),
-                                  Text("single".tr)
-                                ],
-                              ),
-                            ),
-                            PopupMenuItem(
-                              value: "random",
-                              height: 35,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  const Icon(
-                                    Icons.shuffle_rounded,
-                                    size: 18,
-                                  ),
-                                  const SizedBox(width: 5,),
-                                  Text("shuffle".tr)
-                                ],
-                              ),
-                            )
-                          ],
-                          child: Container(
-                            color: colorController.color1(),
-                            child: Tooltip(
-                              waitDuration: const Duration(seconds: 1),
-                              message: c.fullRandom.value ? 'nowFullShuffle'.tr : 'playMode'.tr,
-                              child: MouseRegion(
-                                cursor: c.fullRandom.value ? SystemMouseCursors.forbidden : SystemMouseCursors.basic,
-                                onEnter: (_){
-                                  setState(() {
-                                    hoverMode=true;
-                                  });
-                                },
-                                onExit: (_){
-                                  setState(() {
-                                    hoverMode=false;
-                                  });
-                                },
-                                child: TweenAnimationBuilder(
-                                  tween: ColorTween(end: hoverMode ? colorController.color6() : colorController.color5()),
-                                  duration: const Duration(milliseconds: 200),
-                                  builder: (_, value, __)=>c.fullRandom.value ? Icon(
-                                    Icons.shuffle,
-                                    size: 18,
-                                    color: Colors.grey[300],
-                                  ) : c.playMode.value=='list' ?  Icon(
-                                    Icons.repeat_rounded,
-                                    size: 18,
-                                    color: value,
-                                  ) : c.playMode.value=='repeat' ?
-                                  Icon(
-                                    Icons.repeat_one_rounded,
-                                    size: 18,
-                                    color: value
-                                  ) : Icon(
-                                    Icons.shuffle_rounded,
-                                    size: 18,
-                                    color: value,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          )
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: CustomPopup(
-                        arrowColor: colorController.darkMode.value ? colorController.color3() : Colors.white,
-                        backgroundColor: colorController.darkMode.value ? colorController.color3() : Colors.white,
-                        contentPadding: EdgeInsets.zero,
-                        content: const SizedBox(
-                          height: 400,
-                          width: 300,
-                          child: PlayQueue(),
-                        ),
-                        child: MouseRegion(
-                          onEnter: (_)=>setState(() {
-                            hoverList=true;
-                          }),
-                          onExit: (_)=>setState(() {
-                            hoverList=false;
-                          }),
-                          child:  Tooltip(
-                            message: "playqueue".tr,
-                            child: TweenAnimationBuilder(
-                              tween: ColorTween(end: hoverList ? colorController.color6() : colorController.color5()),
-                              duration: const Duration(milliseconds: 200),
-                              builder: (_, value, __) => Icon(
-                                Icons.playlist_play_rounded,
-                                color: value,
-                              )
-                            ),
-                          ),
-                        ),
-                      )
-                    )
                   ],
                 ),
               ),
