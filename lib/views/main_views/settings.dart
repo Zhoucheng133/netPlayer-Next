@@ -346,34 +346,15 @@ class _SettingsViewState extends State<SettingsView> {
                 SettingItem(
                   label: 'playBarLyricButton'.tr, 
                   item: Obx(()=>
-                    DropdownButtonHideUnderline(
-                      child: DropdownButton<bool>(
-                        focusColor: Colors.transparent,
-                        borderRadius: BorderRadius.circular(10),
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        value: c.playBarLyricButton.value,
-                        dropdownColor: colorController.darkMode.value ? colorController.selectedColor() : Colors.white,
-                        style: TextStyle(
-                          color: colorController.darkMode.value ? Colors.white : Colors.black,
-                          fontSize: 14,
-                        ),
-                        items: [
-                          DropdownMenuItem<bool>(
-                            value: false,
-                            child: Text('floatLyric'.tr),
-                          ),
-                          DropdownMenuItem<bool>(
-                            value: true,
-                            child: Text('showLyric'.tr),
-                          ),
-                        ],
-                        onChanged: (value) async {
-                          if (value == null) return;
-                          c.playBarLyricButton.value = value;
-                          final prefs = await SharedPreferences.getInstance();
-                          prefs.setBool("playBarLyricButton", value);
-                        },
-                      ),
+                    _ChoiceMenu<bool>(
+                      value: c.playBarLyricButton.value,
+                      choices: const [false, true],
+                      label: (value) => value ? 'showLyric'.tr : 'floatLyric'.tr,
+                      onSelected: (value) async {
+                        c.playBarLyricButton.value = value;
+                        final prefs = await SharedPreferences.getInstance();
+                        prefs.setBool("playBarLyricButton", value);
+                      },
                     ),
                   ),
                 ),
@@ -489,27 +470,17 @@ class _SettingsViewState extends State<SettingsView> {
                 SettingItem(
                   label: 'lang'.tr, 
                   gap: 10.0,
-                  item: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Obx(()=>
-                        Text(
-                          'selfLang'.tr,
-                          style: TextStyle(
-                            color: colorController.darkMode.value ? Colors.white : Colors.black
-                          ),
-                        )
-                      ),
-                      const SizedBox(width: 10,),
-                      PlayerTextButton(
-                        onPressed: (){
-                          operations.selectLanguage(context);
-                        },
-                        child: Text('change'.tr),
-                      )
-                    ],
-                  )
+                  item: Obx(()=>
+                    _ChoiceMenu<String>(
+                      value: c.lang.value.name,
+                      choices: supportedLocales.map((item) => item.name).toList(),
+                      label: (name) => name,
+                      onSelected: (name) {
+                        final index = supportedLocales.indexWhere((item) => item.name == name);
+                        if (index >= 0) c.changeLanguage(index);
+                      },
+                    ),
+                  ),
                 ),
                 Platform.isMacOS ? SettingItem(
                   label: 'cache'.tr, 
@@ -598,6 +569,48 @@ class _SettingsViewState extends State<SettingsView> {
           ),
         ],
       )
+    );
+  }
+}
+
+class _ChoiceMenu<T> extends StatelessWidget {
+  const _ChoiceMenu({
+    required this.value,
+    required this.choices,
+    required this.label,
+    required this.onSelected,
+  });
+
+  final T value;
+  final List<T> choices;
+  final String Function(T) label;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: .65)),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<T>(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          isDense: true,
+          borderRadius: BorderRadius.circular(12),
+          icon: const Icon(Icons.expand_more_rounded, size: 19),
+          style: Theme.of(context).textTheme.bodyMedium,
+          value: value,
+          items: [
+            for (final item in choices)
+              DropdownMenuItem<T>(value: item, child: Text(label(item))),
+          ],
+          onChanged: (item) {
+            if (item != null) onSelected(item);
+          },
+        ),
+      ),
     );
   }
 }
