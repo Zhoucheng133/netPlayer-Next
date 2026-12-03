@@ -550,14 +550,14 @@ class _LyricViewState extends State<LyricView> {
                                   color: colorController.accentColor(),
                                   tooltip: 'fontSize'.tr,
                                   content: SizedBox(
-                                    height: 25,
+                                    height: 30,
                                     width: 100,
                                     child: Row(
                                       children: [
                                         PlayerIconButton(
                                           icon: const Icon(Icons.remove_rounded),
                                           tooltip: "${'fontSize'.tr} −",
-                                          size: 25,
+                                          size: 30,
                                           iconSize: 24,
                                           color: IconTheme.of(context).color,
                                           onPressed: () => c.lyricText.value--,
@@ -568,7 +568,7 @@ class _LyricViewState extends State<LyricView> {
                                         PlayerIconButton(
                                           icon: const Icon(Icons.add_rounded),
                                           tooltip: "${'fontSize'.tr} +",
-                                          size: 25,
+                                          size: 30,
                                           iconSize: 24,
                                           color: IconTheme.of(context).color,
                                           onPressed: () => c.lyricText.value++,
