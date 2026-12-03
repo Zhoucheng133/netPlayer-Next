@@ -148,6 +148,7 @@ const Map<String, String> koKR = {
   'getAlbumInfoFail': '앨범 정보를 가져오지 못했습니다',
   'getArtistInfoFail': '아티스트 정보를 가져오지 못했습니다',
   'searchFail': '검색 실패',
+  'basicSettings': '기본 설정',
   'about': '정보',
 
   'add': '추가',

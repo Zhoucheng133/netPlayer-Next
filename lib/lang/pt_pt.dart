@@ -148,6 +148,7 @@ const Map<String, String> ptPT = {
   'getAlbumInfoFail': 'Falha ao obter as informações do álbum',
   'getArtistInfoFail': 'Falha ao obter as informações do artista',
   'searchFail': 'A pesquisa falhou',
+  'basicSettings': 'Definições básicas',
   'about': 'Sobre',
 
   'add': 'Adicionar',

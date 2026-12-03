@@ -148,6 +148,7 @@ const Map<String, String> ruRU = {
   'getAlbumInfoFail': 'Не удалось получить информацию об альбоме',
   'getArtistInfoFail': 'Не удалось получить информацию об исполнителе',
   'searchFail': 'Поиск не удался',
+  'basicSettings': 'Основные настройки',
   'about': 'О программе',
 
   'add': 'Добавить',

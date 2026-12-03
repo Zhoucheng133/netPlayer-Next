@@ -148,6 +148,7 @@ const Map<String, String> enUS = {
   'getAlbumInfoFail': 'Failed to get album info',
   'getArtistInfoFail': 'Failed to get artist info',
   'searchFail': 'Search failed',
+  'basicSettings': 'Basic Settings',
   'about': 'About',
 
   'add': 'Add',

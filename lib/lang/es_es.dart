@@ -148,6 +148,7 @@ const Map<String, String> esES = {
   'getAlbumInfoFail': 'Error al obtener información del álbum',
   'getArtistInfoFail': 'Error al obtener información del artista',
   'searchFail': 'Búsqueda fallida',
+  'basicSettings': 'Ajustes básicos',
   'about': 'Acerca de',
 
   'add': 'Añadir',

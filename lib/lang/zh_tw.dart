@@ -148,6 +148,7 @@ const Map<String, String> zhTW = {
   'getAlbumInfoFail': '取得專輯資訊失敗',
   'getArtistInfoFail': '取得藝人資訊失敗',
   'searchFail': '搜尋失敗',
+  'basicSettings': '基本設定',
   'about': '關於',
 
   'add': '新增',

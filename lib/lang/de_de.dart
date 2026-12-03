@@ -148,6 +148,7 @@ const Map<String, String> deDE = {
   'getAlbumInfoFail': 'Fehler beim Abrufen der Albuminfos',
   'getArtistInfoFail': 'Fehler beim Abrufen der Künstlerinfos',
   'searchFail': 'Suche fehlgeschlagen',
+  'basicSettings': 'Grundeinstellungen',
   'about': 'Über',
 
   'add': 'Hinzufügen',

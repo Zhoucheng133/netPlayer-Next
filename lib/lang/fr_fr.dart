@@ -148,6 +148,7 @@ const Map<String, String> frFR = {
   'getAlbumInfoFail': "Échec de la récupération des infos de l'album",
   'getArtistInfoFail': "Échec de la récupération des infos de l'artiste",
   'searchFail': 'Échec de la recherche',
+  'basicSettings': 'Paramètres de base',
   'about': 'À propos',
 
   'add': 'Ajouter',

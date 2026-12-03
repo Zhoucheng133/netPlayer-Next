@@ -148,6 +148,7 @@ const Map<String, String> zhCN = {
   'getAlbumInfoFail': '获取专辑信息失败',
   'getArtistInfoFail': '获取艺人信息失败',
   'searchFail': '搜索失败',
+  'basicSettings': '基本设置',
   'about': '关于',
 
   'add': '添加',

@@ -148,6 +148,7 @@ const Map<String, String> jaJP = {
   'getAlbumInfoFail': 'アルバム情報の取得に失敗しました',
   'getArtistInfoFail': 'アーティスト情報の取得に失敗しました',
   'searchFail': '検索に失敗しました',
+  'basicSettings': '基本設定',
   'about': '情報',
 
   'add': '追加',
