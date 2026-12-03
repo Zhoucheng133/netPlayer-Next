@@ -23,7 +23,7 @@ List<LanguageType> get supportedLocales => [
   LanguageType("Français", const Locale("fr", "FR")),
   LanguageType("日本語", const Locale("ja", "JP")),
   LanguageType("한국어", const Locale("ko", "KR")),
-  LanguageType("Português (Brasil)", const Locale("pt", "BR")),
+  LanguageType("Português", const Locale("pt", "PT")),
   LanguageType("Русский", const Locale("ru", "RU")),
 ];
 

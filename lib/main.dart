@@ -12,7 +12,7 @@ import 'package:net_player_next/lang/es_es.dart';
 import 'package:net_player_next/lang/fr_fr.dart';
 import 'package:net_player_next/lang/ja_jp.dart';
 import 'package:net_player_next/lang/ko_kr.dart';
-import 'package:net_player_next/lang/pt_br.dart';
+import 'package:net_player_next/lang/pt_pt.dart';
 import 'package:net_player_next/lang/ru_ru.dart';
 import 'package:net_player_next/lang/zh_cn.dart';
 import 'package:net_player_next/lang/zh_tw.dart';
@@ -93,7 +93,7 @@ class MainTranslations extends Translations {
     'fr_FR': frFR,
     'ja_JP': jaJP,
     'ko_KR': koKR,
-    'pt_BR': ptBR,
+    'pt_PT': ptPT,
     'ru_RU': ruRU,
   };
 }

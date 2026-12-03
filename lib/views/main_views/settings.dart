@@ -476,8 +476,23 @@ class _SettingsViewState extends State<SettingsView> {
                       choices: supportedLocales.map((item) => item.name).toList(),
                       label: (name) => name,
                       onSelected: (name) {
+                        if (name == c.lang.value.name) return;
                         final index = supportedLocales.indexWhere((item) => item.name == name);
-                        if (index >= 0) c.changeLanguage(index);
+                        if (index < 0) return;
+                        c.changeLanguage(index);
+                        showDialog(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: Text('restartTitle'.tr),
+                            content: Text('restartToApply'.tr),
+                            actions: [
+                              ElevatedButton(
+                                onPressed: () => Navigator.pop(context),
+                                child: Text('ok'.tr),
+                              ),
+                            ],
+                          ),
+                        );
                       },
                     ),
                   ),
