@@ -62,6 +62,12 @@ class ViewHeader extends StatelessWidget {
             ? Semantics(
                 toggled: c.fullRandom.value,
                 child: c.fullRandom.value ? IconButton.filled(
+                  padding: EdgeInsets.zero,
+                  alignment: Alignment.center,
+                  constraints: const BoxConstraints.tightFor(
+                    width: 32,
+                    height: 32,
+                  ),
                   tooltip: 'shuffleAllSongs'.tr,
                   onPressed: () => Operations().fullRandomPlaySwitcher(context),
                   style: IconButton.styleFrom(
@@ -72,6 +78,12 @@ class ViewHeader extends StatelessWidget {
                     Icons.shuffle_rounded,
                   ),
                 ) : IconButton.outlined(
+                  padding: EdgeInsets.zero,
+                  alignment: Alignment.center,
+                  constraints: const BoxConstraints.tightFor(
+                    width: 32,
+                    height: 32,
+                  ),
                   tooltip: 'shuffleAllSongs'.tr,
                   onPressed: () => Operations().fullRandomPlaySwitcher(context),
                   icon: const Icon(
