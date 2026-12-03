@@ -301,7 +301,6 @@ class _SettingsViewState extends State<SettingsView> {
         ),
         SettingItem(
           label: 'removeMissing'.tr,
-          showDivider: false,
           item: Obx(
             () => Transform.scale(
               scale: 0.7,
@@ -327,6 +326,7 @@ class _SettingsViewState extends State<SettingsView> {
         if(Platform.isMacOS) SettingItem(
           label: 'cache'.tr,
           gap: 10.0,
+          showDivider: false,
           item: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
