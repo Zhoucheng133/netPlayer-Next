@@ -53,6 +53,46 @@ class PlayerIconButton extends StatelessWidget {
   }
 }
 
+class PlayerTextButton extends StatelessWidget {
+  const PlayerTextButton({
+    super.key,
+    required this.child,
+    required this.onPressed,
+    this.color,
+    this.padding = const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+    this.minimumSize = const Size(0, 0),
+    this.textStyle,
+  });
+
+  final Widget child;
+  final VoidCallback? onPressed;
+  final Color? color;
+  final EdgeInsetsGeometry padding;
+  final Size minimumSize;
+  final TextStyle? textStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Get.find<ColorController>();
+    return Obx(() {
+      final buttonColor = colors.baseColor.value;
+      return TextButton(
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          foregroundColor: buttonColor,
+          disabledForegroundColor: buttonColor,
+          overlayColor: buttonColor.withAlpha(20),
+          padding: padding,
+          minimumSize: minimumSize,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          textStyle: textStyle ?? Theme.of(context).textTheme.bodyMedium,
+        ),
+        child: child,
+      );
+    });
+  }
+}
+
 class PlayerFavoriteButton extends StatelessWidget {
   const PlayerFavoriteButton({super.key, this.size = 32});
 

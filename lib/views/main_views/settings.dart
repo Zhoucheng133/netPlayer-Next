@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:net_player_next/variables/color_controller.dart';
 import 'package:net_player_next/views/components/message.dart';
+import 'package:net_player_next/views/components/player_buttons.dart';
 import 'package:net_player_next/views/components/setting_item.dart';
 import 'package:net_player_next/views/components/view_head.dart';
 import 'package:net_player_next/views/float_lyric/bridge.dart';
@@ -29,17 +30,7 @@ class _SettingsViewState extends State<SettingsView> {
   
   final Controller c = Get.find();
   final ColorController colorController=Get.find();
-  bool hoverURL=false;
-  bool hoverAbout=false;
-  bool hoverWs=false;
   bool refreshing=false;
-  bool hoverLang=false;
-  bool hoverClear=false;
-  bool hoverReloadCache=false;
-  bool hoverTheme=false;
-  bool hoverDark=false;
-  bool hoverRefresh=false;
-  bool hoverFloatLyric=false;
 
   late SharedPreferences prefs;
 
@@ -392,31 +383,10 @@ class _SettingsViewState extends State<SettingsView> {
                   item: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      GestureDetector(
-                        onTap: ()=>showLyricSettings(context),
-                        child: MouseRegion(
-                          onEnter: (_){
-                            setState(() {
-                              hoverFloatLyric=true;
-                            });
-                          },
-                          onExit: (_){
-                            setState(() {
-                              hoverFloatLyric=false;
-                            });
-                          },
-                          child: Obx(()=>
-                            AnimatedDefaultTextStyle(
-                              style: TextStyle(
-                                color: hoverFloatLyric ? colorController.baseColor.value : colorController.baseColor.value
-                              ), 
-                              duration: const Duration(milliseconds: 200),
-                              child: Text('settings'.tr)
-                            ),
-                          ),
-                        ),
+                      PlayerTextButton(
+                        onPressed: ()=>showLyricSettings(context),
+                        child: Text('settings'.tr),
                       ),
-                      const SizedBox(width: 10,),
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Obx(()=>
@@ -449,33 +419,12 @@ class _SettingsViewState extends State<SettingsView> {
                   item: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      GestureDetector(
-                        onTap: (){
+                      PlayerTextButton(
+                        onPressed: (){
                           wsSetting(context);
                         },
-                        child: MouseRegion(
-                          onEnter: (_){
-                            setState(() {
-                              hoverWs=true;
-                            });
-                          },
-                          onExit: (_){
-                            setState(() {
-                              hoverWs=false;
-                            });
-                          },
-                          child: Obx(()=>
-                            AnimatedDefaultTextStyle(
-                              style: TextStyle(
-                                color: hoverWs ? colorController.baseColor.value : colorController.baseColor.value
-                              ), 
-                              duration: const Duration(milliseconds: 200),
-                              child: Text('settings'.tr)
-                            ),
-                          ),
-                        ),
+                        child: Text('settings'.tr),
                       ),
-                      const SizedBox(width: 10,),
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Obx(()=>
@@ -502,28 +451,10 @@ class _SettingsViewState extends State<SettingsView> {
                   item: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      GestureDetector(
-                        onTap: ()=>colorController.darkModePanel(context),
-                        child: MouseRegion(
-                          onEnter: (_){
-                            setState(() {
-                              hoverDark=true;
-                            });
-                          },
-                          onExit: (_){
-                            setState(() {
-                              hoverDark=false;
-                            });
-                          },
-                          child: Obx(()=>
-                            AnimatedDefaultTextStyle(
-                              style: TextStyle(
-                                color: hoverDark ? colorController.baseColor.value : colorController.baseColor.value
-                              ), 
-                              duration: const Duration(milliseconds: 200),
-                              child: Text(colorController.autoDark.value ? "auto".tr : colorController.darkMode.value ? "on".tr : "off".tr,)
-                            ),
-                          ),
+                      Obx(()=>
+                        PlayerTextButton(
+                          onPressed: ()=>colorController.darkModePanel(context),
+                          child: Text(colorController.autoDark.value ? "auto".tr : colorController.darkMode.value ? "on".tr : "off".tr),
                         ),
                       )
                     ],
@@ -544,30 +475,10 @@ class _SettingsViewState extends State<SettingsView> {
                           color: colorController.baseColor.value,
                         )
                       ),
-                      const SizedBox(width: 20,),
-                      GestureDetector(
-                        onTap: ()=>colorController.colorPickerPanel(context),
-                        child: MouseRegion(
-                          onEnter: (_){
-                            setState(() {
-                              hoverTheme=true;
-                            });
-                          },
-                          onExit: (_){
-                            setState(() {
-                              hoverTheme=false;
-                            });
-                          },
-                          child: Obx(()=>
-                            AnimatedDefaultTextStyle(
-                              style: TextStyle(
-                                color: hoverTheme ? colorController.baseColor.value : colorController.baseColor.value
-                              ), 
-                              duration: const Duration(milliseconds: 200),
-                              child: Text('change'.tr)
-                            ),
-                          ),
-                        ),
+                      const SizedBox(width: 10,),
+                      PlayerTextButton(
+                        onPressed: ()=>colorController.colorPickerPanel(context),
+                        child: Text('change'.tr),
                       )
                     ],
                   )
@@ -587,32 +498,12 @@ class _SettingsViewState extends State<SettingsView> {
                           ),
                         )
                       ),
-                      const SizedBox(width: 20,),
-                      GestureDetector(
-                        onTap: (){
+                      const SizedBox(width: 10,),
+                      PlayerTextButton(
+                        onPressed: (){
                           operations.selectLanguage(context);
                         },
-                        child: MouseRegion(
-                          onEnter: (_){
-                            setState(() {
-                              hoverLang=true;
-                            });
-                          },
-                          onExit: (_){
-                            setState(() {
-                              hoverLang=false;
-                            });
-                          },
-                          child: Obx(()=>
-                            AnimatedDefaultTextStyle(
-                              style: TextStyle(
-                                color: hoverLang ? colorController.baseColor.value : colorController.baseColor.value
-                              ), 
-                              duration: const Duration(milliseconds: 200),
-                              child: Text('change'.tr)
-                            ),
-                          ),
-                        ),
+                        child: Text('change'.tr),
                       )
                     ],
                   )
@@ -633,59 +524,22 @@ class _SettingsViewState extends State<SettingsView> {
                       ),
                       const SizedBox(width: 5,),
                       Obx(()=>
-                        TweenAnimationBuilder(
-                          tween: ColorTween(end: hoverReloadCache ? colorController.baseColor.value : colorController.baseColor.value),
-                          duration: const Duration(milliseconds: 200), 
-                          builder: (_, value, __) => GestureDetector(
-                            onTap: ()=>getCacheSize(),
-                            child: MouseRegion(
-                              onEnter: (_){
-                                setState(() {
-                                  hoverReloadCache=true;
-                                });
-                              },
-                              onExit: (_){
-                                setState(() {
-                                  hoverReloadCache=false;
-                                });
-                              },
-                              child: Icon(
-                                Icons.refresh_rounded,
-                                color: value,
-                                size: 20,
-                              ),
-                            ),
-                          )
+                        PlayerIconButton(
+                          icon: const Icon(Icons.refresh_rounded),
+                          tooltip: 'refresh'.tr,
+                          size: 32,
+                          iconSize: 20,
+                          color: colorController.baseColor.value,
+                          onPressed: ()=>getCacheSize(),
                         ),
                       ),
-                      const SizedBox(width: 10,),
-                      GestureDetector(
-                        onTap: () async {
+                      PlayerTextButton(
+                        onPressed: () async {
                           if(await operations.clearCache(context)){
                             clearController();
                           }
                         },
-                        child: MouseRegion(
-                          onEnter: (_){
-                            setState(() {
-                              hoverClear=true;
-                            });
-                          },
-                          onExit: (_){
-                            setState(() {
-                              hoverClear=false;
-                            });
-                          },
-                          child: Obx(()=>
-                            AnimatedDefaultTextStyle(
-                              style: TextStyle(
-                                color: hoverClear ? colorController.baseColor.value : colorController.baseColor.value
-                              ), 
-                              duration: const Duration(milliseconds: 200),
-                              child: Text('clear'.tr)
-                            ),
-                          ),
-                        ),
+                        child: Text('clear'.tr),
                       )
                     ],
                   )
@@ -693,85 +547,46 @@ class _SettingsViewState extends State<SettingsView> {
                 SettingItem(
                   label: 'serviceUrl'.tr, 
                   gap: 10.0,
-                  item: GestureDetector(
-                    onTap: () async {
-                      try {
-                        final url=Uri.parse(c.userInfo.value.url!);
-                        await launchUrl(url);
-                      } catch (_) {
-                        return;
-                      }
-                    },
-                    child: MouseRegion(
-                      onEnter: (_){
-                        setState(() {
-                          hoverURL=true;
-                        });
+                  item: Obx(()=>
+                    PlayerTextButton(
+                      onPressed: () async {
+                        try {
+                          final url=Uri.parse(c.userInfo.value.url!);
+                          await launchUrl(url);
+                        } catch (_) {
+                          return;
+                        }
                       },
-                      onExit: (_){
-                        setState(() {
-                          hoverURL=false;
-                        });
-                      },
-                      child: Obx(()=>
-                        AnimatedDefaultTextStyle(
-                          style: TextStyle(
-                            color: hoverURL ? colorController.baseColor.value : colorController.darkMode.value ? Colors.white : Colors.black,
-                          ), 
-                          duration: const Duration(milliseconds: 200),
-                          child: Text(
-                            c.userInfo.value.url??'',
-                            softWrap: false,
-                            overflow: TextOverflow.fade,
-                          )
-                        )
+                      color: colorController.darkMode.value ? Colors.white : Colors.black,
+                      child: Text(
+                        c.userInfo.value.url??'',
+                        softWrap: false,
+                        overflow: TextOverflow.fade,
                       ),
-                    ),
+                    )
                   )
                 ),
                 SettingItem(
                   label: 'refreshLibrary'.tr, 
                   gap: 10.0,
-                  item: GestureDetector(
-                    onTap: refreshing ? null : (){
+                  item: PlayerTextButton(
+                    onPressed: refreshing ? null : (){
                       setState(() {
                         refreshing=true;
                       });
                       refreshLibrary(context);
                     },
-                    child: Obx(()=>
-                      MouseRegion(
-                        onEnter: (_) => setState(() => hoverRefresh = true),
-                        onExit: (_) => setState(() => hoverRefresh = false),
-                        child: AnimatedDefaultTextStyle(
-                          style: TextStyle(
-                            color: hoverRefresh ? colorController.baseColor.value : colorController.baseColor.value
-                          ),
-                          duration: const Duration(milliseconds: 200),
-                          child: Text('refresh'.tr)
-                        ),
-                      ),
-                    ),
+                    child: Text('refresh'.tr),
                   )
                 ),
                 SettingItem(
                   label: 'aboutNetp'.tr, 
                   gap: 10.0,
                   showDivider: false,
-                  item: GestureDetector(
-                    onTap: ()=>operations.showAbout(context),
-                    child: Obx(()=>
-                      MouseRegion(
-                        onEnter: (_) => setState(() => hoverAbout = true),
-                        onExit: (_) => setState(() => hoverAbout = false),
-                        child: AnimatedDefaultTextStyle(
-                          style: TextStyle(
-                            color: hoverAbout ? colorController.baseColor.value : colorController.baseColor.value
-                          ),
-                          duration: const Duration(milliseconds: 200),
-                          child: Text(c.version.value)
-                        ),
-                      ),
+                  item: Obx(()=>
+                    PlayerTextButton(
+                      onPressed: ()=>operations.showAbout(context),
+                      child: Text(c.version.value),
                     ),
                   )
                 ),
