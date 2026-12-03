@@ -287,10 +287,10 @@ packages:
     dependency: "direct main"
     description:
       name: flutter_popup
-      sha256: "23d2945cf2254a5b0e33bdcc1558b6a0169f746bebae2996183807858ab52e1d"
+      sha256: "08e554be1173f4e7bb5eda2ae2e5addd565873026a3ac9b64c38ea86dfd4dc9d"
       url: "https://pub.flutter-io.cn"
     source: hosted
-    version: "3.3.8"
+    version: "3.3.9"
   flutter_rust_bridge:
     dependency: "direct main"
     description:
