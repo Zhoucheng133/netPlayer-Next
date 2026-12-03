@@ -27,6 +27,7 @@ class PlayerIconButton extends StatelessWidget {
     this.size = 32,
     this.iconSize = 18,
     this.color,
+    this.waitDuration = const Duration(seconds: 1)
   });
 
   final Widget icon;
@@ -35,13 +36,14 @@ class PlayerIconButton extends StatelessWidget {
   final double size;
   final double iconSize;
   final Color? color;
+  final Duration waitDuration;
 
   @override
   Widget build(BuildContext context) {
     return Tooltip(
       preferBelow: false,
       message: tooltip,
-      waitDuration: const Duration(seconds: 1),
+      waitDuration: waitDuration,
       child: IconButton(
         style: _playerButtonStyle(size),
         icon: icon,

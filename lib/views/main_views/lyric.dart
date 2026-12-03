@@ -580,6 +580,7 @@ class _LyricViewState extends State<LyricView> {
                                 const SizedBox(width: 9),
                                 Obx(()=>
                                   PlayerIconButton(
+                                    waitDuration: Duration.zero,
                                     tooltip: "${'lyricTip'.tr}${c.lyricFrom.value==LyricFrom.netease ? '\n${'lyricNetease'.tr}' : c.lyricFrom.value==LyricFrom.lrclib ? '\n${'lyricLrclib'.tr}' : ''}",
                                     onPressed: (){},
                                     icon: const Icon(
