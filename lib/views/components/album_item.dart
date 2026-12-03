@@ -116,7 +116,6 @@ class AlbumItem extends StatefulWidget {
 
 class _AlbumItemState extends State<AlbumItem> {
   
-  bool hover=false;
   final Controller c = Get.find();
   final ColorController colorController=Get.find();
   final Infos infos=Infos();
@@ -228,31 +227,22 @@ class _AlbumItemState extends State<AlbumItem> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onDoubleTap: (){
-        c.childCount.value=widget.data.songCount;
-        if(c.page.value!=Pages.album){
-          c.page.value=Pages.album;
-        }
-        c.pageId.value=widget.data.id;
-        widget.clearSearch();
-      },
-      onSecondaryTapDown: (val) => showAlbumMenu(context, val),
-      child: MouseRegion(
-        onEnter: (_){
-          setState(() {
-            hover=true;
-          });
-        },
-        onExit: (_){
-          setState(() {
-            hover=false;
-          });
-        },
-        child: Obx(()=>
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            color: hover ? colorController.backgroundColor() : colorController.darkMode.value ? colorController.color2() : Colors.white,
+    return Obx(()=>
+      Material(
+        color: colorController.darkMode.value ? colorController.color2() : Colors.white,
+        child: InkWell(
+          onDoubleTap: (){
+            c.childCount.value=widget.data.songCount;
+            if(c.page.value!=Pages.album){
+              c.page.value=Pages.album;
+            }
+            c.pageId.value=widget.data.id;
+            widget.clearSearch();
+          },
+          onSecondaryTapDown: (val) => showAlbumMenu(context, val),
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: Colors.transparent,
+          child: SizedBox(
             height: 40,
             width: double.infinity,
             child: Row(

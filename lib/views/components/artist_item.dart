@@ -107,8 +107,6 @@ class _ArtistItemState extends State<ArtistItem> {
   final ColorController colorController=Get.find();
   final SongController songController=Get.find();
   final Operations operations=Operations();
-  bool hover=false;
-
   bool isLoved(){
     for (var val in songController.lovedArtists) {
       if(val['id']==widget.id){
@@ -164,30 +162,21 @@ class _ArtistItemState extends State<ArtistItem> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onDoubleTap: (){
-        c.childCount.value=widget.albumCount??0;
-        if(c.page.value!=Pages.artist){
-          c.page.value=Pages.artist;
-        }
-        c.pageId.value=widget.id;
-      },
-      onSecondaryTapDown: (val) => showArtistMenu(context, val),
-      child: MouseRegion(
-        onEnter: (_){
-          setState(() {
-            hover=true;
-          });
-        },
-        onExit: (_){
-          setState(() {
-            hover=false;
-          });
-        },
-        child: Obx(()=>
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            color: hover ? colorController.backgroundColor() : colorController.darkMode.value ? colorController.color2() : Colors.white,
+    return Obx(()=>
+      Material(
+        color: colorController.darkMode.value ? colorController.color2() : Colors.white,
+        child: InkWell(
+          onDoubleTap: (){
+            c.childCount.value=widget.albumCount??0;
+            if(c.page.value!=Pages.artist){
+              c.page.value=Pages.artist;
+            }
+            c.pageId.value=widget.id;
+          },
+          onSecondaryTapDown: (val) => showArtistMenu(context, val),
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: Colors.transparent,
+          child: SizedBox(
             height: 40,
             width: double.infinity,
             child: Row(

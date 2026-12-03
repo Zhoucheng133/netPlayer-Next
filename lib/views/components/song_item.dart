@@ -122,7 +122,6 @@ class SongItem extends StatefulWidget {
 
 class _SongItemState extends State<SongItem> {
   
-  bool hover=false;
   final Controller c = Get.find();
   final ColorController colorController=Get.find();
   final SongController songController=Get.find();
@@ -369,26 +368,17 @@ class _SongItemState extends State<SongItem> {
   
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onDoubleTap: (){
-        operations.playSong(context, widget.song, widget.from, widget.index, widget.list??[]);
-      },
-      onSecondaryTapDown: (val) => showSongMenu(context, val),
-      child: MouseRegion(
-        onEnter: (_){
-          setState(() {
-            hover=true;
-          });
-        },
-        onExit: (_){
-          setState(() {
-            hover=false;
-          });
-        },
-        child: Obx(()=>
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            color: hover ?  colorController.backgroundColor(): colorController.darkMode.value ? colorController.color2() : Colors.white,
+    return Obx(()=>
+      Material(
+        color: colorController.darkMode.value ? colorController.color2() : Colors.white,
+        child: InkWell(
+          onDoubleTap: (){
+            operations.playSong(context, widget.song, widget.from, widget.index, widget.list??[]);
+          },
+          onSecondaryTapDown: (val) => showSongMenu(context, val),
+          splashFactory: NoSplash.splashFactory,
+          highlightColor: Colors.transparent,
+          child: SizedBox(
             height: 40,
             width: double.infinity,
             child: Row(
