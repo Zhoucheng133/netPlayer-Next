@@ -182,6 +182,10 @@ const Map<String, String> jaJP = {
   'copyArtist': 'アーティストをコピー',
   'copied': 'コピーしました',
 
+  'categoryPlayer': 'プレーヤー',
+  'categoryAppearance': '外観',
+  'categoryNetwork': 'ネットワークとアカウント',
+  'categoryAdvanced': '詳細',
   'theme': 'テーマカラー',
   'darkMode': 'ダークモード',
   'accentBlue': '青',

@@ -182,6 +182,10 @@ const Map<String, String> esES = {
   'copyArtist': 'Copiar artista',
   'copied': 'Copiado con éxito',
 
+  'categoryPlayer': 'Reproducción',
+  'categoryAppearance': 'Apariencia',
+  'categoryNetwork': 'Red y cuenta',
+  'categoryAdvanced': 'Avanzado',
   'theme': 'Color de tema',
   'darkMode': 'Modo oscuro',
   'accentBlue': 'Azul',

@@ -64,16 +64,8 @@ class _SettingItemState extends State<SettingItem> {
   }
 }
 
-class SettingDivider extends StatefulWidget {
+class SettingDivider extends StatelessWidget {
   const SettingDivider({super.key});
-
-  @override
-  State<SettingDivider> createState() => _SettingDividerState();
-}
-
-class _SettingDividerState extends State<SettingDivider> {
-
-  final ColorController colorController=Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -81,12 +73,54 @@ class _SettingDividerState extends State<SettingDivider> {
       alignment: Alignment.center,
       child: SizedBox(
         width: 460,
-        child: Obx(()=>
-          Divider(
-            height: 3,
-            color: colorController.selectedColor(),
+        child: Divider(
+          height: 1,
+          thickness: 1,
+          color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: .45),
+        ),
+      ),
+    );
+  }
+}
+
+class SettingCategory extends StatelessWidget {
+  const SettingCategory({super.key, required this.label, required this.icon});
+
+  final String label;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Align(
+      alignment: Alignment.center,
+      child: SizedBox(
+        width: 460,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 18, bottom: 6, left: 5),
+          child: Row(
+            children: [
+              Container(
+                width: 28,
+                height: 28,
+                decoration: BoxDecoration(
+                  color: colors.primary.withValues(alpha: .10),
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                child: Icon(icon, size: 16, color: colors.primary),
+              ),
+              const SizedBox(width: 10),
+              Text(
+                label,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: colors.onSurface,
+                ),
+              ),
+            ],
           ),
-        )
+        ),
       ),
     );
   }

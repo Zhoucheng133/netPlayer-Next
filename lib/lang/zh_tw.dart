@@ -182,6 +182,10 @@ const Map<String, String> zhTW = {
   'copyArtist': '複製藝人',
   'copied': '複製成功',
 
+  'categoryPlayer': '播放器',
+  'categoryAppearance': '外觀',
+  'categoryNetwork': '網路與帳戶',
+  'categoryAdvanced': '進階',
   'theme': '佈景主題色',
   'darkMode': '深色模式',
   'accentBlue': '藍色',

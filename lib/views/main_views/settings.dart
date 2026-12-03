@@ -26,31 +26,30 @@ class SettingsView extends StatefulWidget {
 }
 
 class _SettingsViewState extends State<SettingsView> {
-  
   final Controller c = Get.find();
-  final ColorController colorController=Get.find();
-  bool refreshing=false;
+  final ColorController colorController = Get.find();
+  bool refreshing = false;
 
   late SharedPreferences prefs;
 
-  final operations=Operations();
-  int cacheSize=0;
+  final operations = Operations();
+  int cacheSize = 0;
 
   Future<void> getVersion() async {
     PackageInfo packageInfo = await PackageInfo.fromPlatform();
-    c.version.value='v${packageInfo.version}';
+    c.version.value = 'v${packageInfo.version}';
   }
 
   Future<void> initPref() async {
-    prefs=await SharedPreferences.getInstance();
+    prefs = await SharedPreferences.getInstance();
   }
 
   @override
-  void initState(){
+  void initState() {
     super.initState();
     getVersion();
     initPref();
-    if(Platform.isMacOS){
+    if (Platform.isMacOS) {
       getCacheSize();
     }
   }
@@ -60,25 +59,25 @@ class _SettingsViewState extends State<SettingsView> {
       final Directory tempDir = await getTemporaryDirectory();
       var size = await operations.getDirectorySize(tempDir);
       setState(() {
-        cacheSize=size;
+        cacheSize = size;
       });
     } catch (_) {
       setState(() {
-        cacheSize=0;
+        cacheSize = 0;
       });
     }
   }
 
   Future<void> refreshLibrary(BuildContext context) async {
     await HttpRequests().refreshLibrary();
-    if(context.mounted) showMessage(true, 'refreshSuccess'.tr, context);
-    if(context.mounted) await operations.getAllSongs(context);
-    if(context.mounted) await operations.getAlbums(context);
-    if(context.mounted) await operations.getArtists(context);
-    if(context.mounted) await operations.getLovedSongs(context);
-    if(context.mounted) operations.nowPlayCheck(context);
+    if (context.mounted) showMessage(true, 'refreshSuccess'.tr, context);
+    if (context.mounted) await operations.getAllSongs(context);
+    if (context.mounted) await operations.getAlbums(context);
+    if (context.mounted) await operations.getArtists(context);
+    if (context.mounted) await operations.getLovedSongs(context);
+    if (context.mounted) operations.nowPlayCheck(context);
     setState(() {
-      refreshing=false;
+      refreshing = false;
     });
   }
 
@@ -92,10 +91,10 @@ class _SettingsViewState extends State<SettingsView> {
     getCacheSize();
   }
 
-  void wsSetting(BuildContext context){
-    var portInput=c.wsPort.value;
-    var portController=TextEditingController();
-    portController.text=portInput.toString();
+  void wsSetting(BuildContext context) {
+    var portInput = c.wsPort.value;
+    var portController = TextEditingController();
+    portController.text = portInput.toString();
 
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -105,8 +104,8 @@ class _SettingsViewState extends State<SettingsView> {
     );
 
     showDialog(
-      context: context, 
-      builder: (BuildContext context)=>AlertDialog(
+      context: context,
+      builder: (BuildContext context) => AlertDialog(
         title: Text('wsSettings'.tr),
         content: StatefulBuilder(
           builder: (BuildContext context, StateSetter setState) {
@@ -128,11 +127,13 @@ class _SettingsViewState extends State<SettingsView> {
                         decoration: InputDecoration(
                           enabledBorder: border,
                           focusedBorder: border.copyWith(
-                            borderSide: border.borderSide.copyWith(color: colors.onSurface),
+                            borderSide: border.borderSide.copyWith(
+                              color: colors.onSurface,
+                            ),
                           ),
                           isCollapsed: true,
                           hintStyle: TextStyle(
-                            color: colors.onSurface.withAlpha(100)
+                            color: colors.onSurface.withAlpha(100),
                           ),
                           isDense: true,
                           contentPadding: const EdgeInsets.all(10),
@@ -145,49 +146,50 @@ class _SettingsViewState extends State<SettingsView> {
                       ),
                     ),
                   ],
-                )
+                ),
               ],
             );
           },
         ),
         actions: [
           TextButton(
-            onPressed: (){
+            onPressed: () {
               Navigator.pop(context);
-            }, 
-            child:  Text('cancel'.tr)
+            },
+            child: Text('cancel'.tr),
           ),
           ElevatedButton(
             onPressed: () async {
-              if(portController.text.isEmpty){
+              if (portController.text.isEmpty) {
                 return;
               }
-              c.wsPort.value=int.parse(portController.text);
-              final SharedPreferences prefs = await SharedPreferences.getInstance();
+              c.wsPort.value = int.parse(portController.text);
+              final SharedPreferences prefs =
+                  await SharedPreferences.getInstance();
               prefs.setInt('wsPort', int.parse(portController.text));
-              if(context.mounted){
+              if (context.mounted) {
                 Navigator.pop(context);
                 showDialog(
-                  context: context, 
-                  builder: (BuildContext context)=>AlertDialog(
+                  context: context,
+                  builder: (BuildContext context) => AlertDialog(
                     title: Text('applyWS'.tr),
                     content: Text('restartNetp'.tr),
                     actions: [
                       ElevatedButton(
-                        onPressed: (){
+                        onPressed: () {
                           Navigator.pop(context);
-                        }, 
-                        child: Text('ok'.tr)
-                      )
+                        },
+                        child: Text('ok'.tr),
+                      ),
                     ],
-                  )
+                  ),
                 );
               }
-            }, 
-            child: Text('finish'.tr)
-          )
+            },
+            child: Text('finish'.tr),
+          ),
         ],
-      )
+      ),
     );
   }
 
@@ -197,159 +199,112 @@ class _SettingsViewState extends State<SettingsView> {
       padding: const EdgeInsets.all(15),
       child: Column(
         children: [
-          ViewHeader(title: 'settings'.tr, subTitle: '', page: Pages.settings,),
-          const SizedBox(height: 10,),
+          ViewHeader(title: 'settings'.tr, subTitle: '', page: Pages.settings),
+          const SizedBox(height: 10),
           Expanded(
             child: ListView(
               children: [
+                SettingCategory(
+                  label: 'categoryPlayer'.tr,
+                  icon: Icons.play_circle_outline_rounded,
+                ),
                 SettingItem(
-                  label: 'savePlayed'.tr, 
-                  item: Obx(()=>
-                    Transform.scale(
+                  label: 'savePlayed'.tr,
+                  item: Obx(
+                    () => Transform.scale(
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
                         activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
-                        value: c.savePlay.value, 
-                        onChanged: (value){
+                        value: c.savePlay.value,
+                        onChanged: (value) {
                           operations.savePlay(value);
-                        }
+                        },
                       ),
-                    )
-                  )
+                    ),
+                  ),
                 ),
+                Platform.isWindows
+                    ? SettingItem(
+                        label: 'playBackground'.tr,
+                        item: Obx(
+                          () => Transform.scale(
+                            scale: 0.7,
+                            child: Switch(
+                              mouseCursor: SystemMouseCursors.basic,
+                              activeTrackColor: colorController.accentColor(),
+                              splashRadius: 0,
+                              value: c.closeOnRun.value,
+                              onChanged: (value) {
+                                operations.closeOnRun(value);
+                              },
+                            ),
+                          ),
+                        ),
+                      )
+                    : Container(),
                 SettingItem(
-                  label: 'autoLogin'.tr, 
-                  item: Obx(()=>
-                    Transform.scale(
+                  label: 'enableShortcuts'.tr,
+                  item: Obx(
+                    () => Transform.scale(
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
                         activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
-                        value: c.autoLogin.value, 
-                        onChanged: (value){
-                          operations.autoLogin(value);
-                        }
-                      ),
-                    )
-                  )
-                ),
-                Platform.isWindows ? SettingItem(
-                  label: 'playBackground'.tr, 
-                  item: Obx(()=>
-                    Transform.scale(
-                      scale: 0.7,
-                      child: Switch(
-                        mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.accentColor(),
-                        splashRadius: 0,
-                        value: c.closeOnRun.value, 
-                        onChanged: (value){
-                          operations.closeOnRun(value);
-                        }
-                      ),
-                    )
-                  )
-                ) : Container(),
-                SettingItem(
-                  label: 'enableShortcuts'.tr, 
-                  item: Obx(()=>
-                    Transform.scale(
-                      scale: 0.7,
-                      child: Switch(
-                        mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.accentColor(),
-                        splashRadius: 0,
-                        value: c.useShortcut.value, 
-                        onChanged: (value){
+                        value: c.useShortcut.value,
+                        onChanged: (value) {
                           operations.useShortcut(value);
-                        }
+                        },
                       ),
-                    )
-                  )
+                    ),
+                  ),
                 ),
                 SettingItem(
-                  label: 'enableLyricTranslate'.tr, 
-                  item: Obx(()=>
-                    Transform.scale(
+                  label: 'enableLyricTranslate'.tr,
+                  item: Obx(
+                    () => Transform.scale(
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
                         activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
-                        value: c.lyricTranslate.value, 
-                        onChanged: (value){
+                        value: c.lyricTranslate.value,
+                        onChanged: (value) {
                           operations.lyricTranslate(value);
-                        }
+                        },
                       ),
-                    )
-                  )
+                    ),
+                  ),
                 ),
                 SettingItem(
-                  label: 'useNavidromeAPI'.tr, 
-                  item: Obx(()=>
-                    Transform.scale(
+                  label: 'keepScreenOnInLyric'.tr,
+                  item: Obx(
+                    () => Transform.scale(
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
                         activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
-                        value: c.useNavidromeAPI.value, 
-                        onChanged: (value){
-                          operations.toggleNavidromeAPI(value, context);
-                        }
-                      ),
-                    )
-                  )
-                ),
-                SettingItem(
-                  label: 'removeMissing'.tr, 
-                  item: Obx(()=>
-                    Transform.scale(
-                      scale: 0.7,
-                      child: Switch(
-                        mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.accentColor(),
-                        splashRadius: 0,
-                        value: c.removeMissing.value, 
-                        onChanged: c.useNavidromeAPI.value ?  (value) async {
-                          c.removeMissing.value=value;
-                          final prefs=await SharedPreferences.getInstance();
-                          prefs.setBool("removeMissing", value);
-                          if(context.mounted) operations.nowPlayCheck(context);
-                        } : null,
-                      ),
-                    )
-                  )
-                ),
-                SettingItem(
-                  label: 'keepScreenOnInLyric'.tr, 
-                  item: Obx(()=>
-                    Transform.scale(
-                      scale: 0.7,
-                      child: Switch(
-                        mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.accentColor(),
-                        splashRadius: 0,
-                        value: c.wakeLockLyric.value, 
+                        value: c.wakeLockLyric.value,
                         onChanged: (value) async {
-                          c.wakeLockLyric.value=value;
-                          final prefs=await SharedPreferences.getInstance();
+                          c.wakeLockLyric.value = value;
+                          final prefs = await SharedPreferences.getInstance();
                           prefs.setBool("wakeLockLyric", value);
                         },
                       ),
-                    )
-                  )
+                    ),
+                  ),
                 ),
                 SettingItem(
-                  label: 'playBarLyricButton'.tr, 
-                  item: Obx(()=>
-                    _ChoiceMenu<bool>(
+                  label: 'playBarLyricButton'.tr,
+                  item: Obx(
+                    () => _ChoiceMenu<bool>(
                       value: c.playBarLyricButton.value,
                       choices: const [false, true],
-                      label: (value) => value ? 'showLyric'.tr : 'floatLyric'.tr,
+                      label: (value) =>
+                          value ? 'showLyric'.tr : 'floatLyric'.tr,
                       onSelected: (value) async {
                         c.playBarLyricButton.value = value;
                         final prefs = await SharedPreferences.getInstance();
@@ -359,71 +314,45 @@ class _SettingsViewState extends State<SettingsView> {
                   ),
                 ),
                 SettingItem(
-                  label: 'floatLyric'.tr, 
+                  label: 'floatLyric'.tr,
+                  showDivider: false,
                   item: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
                       PlayerTextButton(
-                        onPressed: ()=>showLyricSettings(context),
+                        onPressed: () => showLyricSettings(context),
                         child: Text('settings'.tr),
                       ),
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: Obx(()=>
-                          Transform.scale(
+                        child: Obx(
+                          () => Transform.scale(
                             scale: 0.7,
                             child: Switch(
                               mouseCursor: SystemMouseCursors.basic,
                               activeTrackColor: colorController.accentColor(),
                               splashRadius: 0,
-                              value: c.showFloatLyric.value, 
-                              onChanged: (value){
-                                c.showFloatLyric.value=value;
-                                if(value){
+                              value: c.showFloatLyric.value,
+                              onChanged: (value) {
+                                c.showFloatLyric.value = value;
+                                if (value) {
                                   FFIBridge.show();
                                   prefs.setBool("showFloatLyric", true);
-                                }else{
+                                } else {
                                   FFIBridge.hideFloatLyric();
                                   prefs.setBool("showFloatLyric", false);
                                 }
-                              }
+                              },
                             ),
-                          )
-                        )
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
-                SettingItem(
-                  label: 'enableWs'.tr, 
-                  item: Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      PlayerTextButton(
-                        onPressed: (){
-                          wsSetting(context);
-                        },
-                        child: Text('settings'.tr),
-                      ),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Obx(()=>
-                          Transform.scale(
-                            scale: 0.7,
-                            child: Switch(
-                              mouseCursor: SystemMouseCursors.basic,
-                              activeTrackColor: colorController.accentColor(),
-                              splashRadius: 0,
-                              value: c.useWs.value, 
-                              onChanged: (value){
-                                operations.useWs(value, context);
-                              }
-                            ),
-                          )
-                        )
-                      ),
-                    ],
-                  ),
+                SettingCategory(
+                  label: 'categoryAppearance'.tr,
+                  icon: Icons.palette_outlined,
                 ),
                 SettingItem(
                   label: 'darkMode'.tr,
@@ -431,53 +360,70 @@ class _SettingsViewState extends State<SettingsView> {
                   item: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      Obx(()=>
-                        PlayerTextButton(
-                          onPressed: ()=>colorController.darkModePanel(context),
-                          child: Text(colorController.autoDark.value ? "auto".tr : colorController.darkMode.value ? "on".tr : "off".tr),
+                      Obx(
+                        () => PlayerTextButton(
+                          onPressed: () =>
+                              colorController.darkModePanel(context),
+                          child: Text(
+                            colorController.autoDark.value
+                                ? "auto".tr
+                                : colorController.darkMode.value
+                                ? "on".tr
+                                : "off".tr,
+                          ),
                         ),
-                      )
+                      ),
                     ],
-                  )
+                  ),
                 ),
                 SettingItem(
-                  label: 'theme'.tr, 
+                  label: 'theme'.tr,
                   gap: 10.0,
-                  item: Obx(()=>
-                    Row(
+                  item: Obx(
+                    () => Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        for(int index=0; index<ColorController.accents.length; index++)
+                        for (
+                          int index = 0;
+                          index < ColorController.accents.length;
+                          index++
+                        )
                           _AccentSwatch(
                             color: ColorController.accents[index],
                             label: ColorController.accentNames[index].tr,
-                            selected: colorController.accentIndex.value==index,
-                            onTap: (){
+                            selected:
+                                colorController.accentIndex.value == index,
+                            onTap: () {
                               colorController.setAccent(index);
-                              final accent=ColorController.accents[index];
+                              final accent = ColorController.accents[index];
                               FFIBridge.updateStrokeColor(
-                                (accent.r*255.0).round().clamp(0, 255),
-                                (accent.g*255.0).round().clamp(0, 255),
-                                (accent.b*255.0).round().clamp(0, 255),
+                                (accent.r * 255.0).round().clamp(0, 255),
+                                (accent.g * 255.0).round().clamp(0, 255),
+                                (accent.b * 255.0).round().clamp(0, 255),
                               );
                             },
                           ),
                       ],
-                    )
-                  )
+                    ),
+                  ),
                 ),
                 SettingItem(
-                  label: 'lang'.tr, 
+                  label: 'lang'.tr,
                   gap: 10.0,
-                  item: Obx(()=>
-                    _ChoiceMenu<String>(
+                  showDivider: false,
+                  item: Obx(
+                    () => _ChoiceMenu<String>(
                       value: c.lang.value.name,
-                      choices: supportedLocales.map((item) => item.name).toList(),
+                      choices: supportedLocales
+                          .map((item) => item.name)
+                          .toList(),
                       label: (name) => name,
                       onSelected: (name) {
                         if (name == c.lang.value.name) return;
-                        final index = supportedLocales.indexWhere((item) => item.name == name);
+                        final index = supportedLocales.indexWhere(
+                          (item) => item.name == name,
+                        );
                         if (index < 0) return;
                         c.changeLanguage(index);
                         showDialog(
@@ -497,93 +443,200 @@ class _SettingsViewState extends State<SettingsView> {
                     ),
                   ),
                 ),
-                Platform.isMacOS ? SettingItem(
-                  label: 'cache'.tr, 
-                  gap: 10.0,
-                  item: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Obx(()=>
-                        Text(
-                          operations.sizeConvert(cacheSize),
-                          style: TextStyle(
-                            color: colorController.darkMode.value ? Colors.white : Colors.black
-                          ),
-                        )
-                      ),
-                      const SizedBox(width: 5,),
-                      Obx(()=>
-                        PlayerIconButton(
-                          icon: const Icon(Icons.refresh_rounded),
-                          tooltip: 'refresh'.tr,
-                          size: 32,
-                          iconSize: 20,
-                          color: colorController.accentColor(),
-                          onPressed: ()=>getCacheSize(),
-                        ),
-                      ),
-                      PlayerTextButton(
-                        onPressed: () async {
-                          if(await operations.clearCache(context)){
-                            clearController();
-                          }
-                        },
-                        child: Text('clear'.tr),
-                      )
-                    ],
-                  )
-                ) : Container(),
+                SettingCategory(
+                  label: 'categoryNetwork'.tr,
+                  icon: Icons.dns_outlined,
+                ),
                 SettingItem(
-                  label: 'serviceUrl'.tr, 
+                  label: 'autoLogin'.tr,
+                  item: Obx(
+                    () => Transform.scale(
+                      scale: 0.7,
+                      child: Switch(
+                        mouseCursor: SystemMouseCursors.basic,
+                        activeTrackColor: colorController.accentColor(),
+                        splashRadius: 0,
+                        value: c.autoLogin.value,
+                        onChanged: (value) {
+                          operations.autoLogin(value);
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+                SettingItem(
+                  label: 'serviceUrl'.tr,
                   gap: 10.0,
-                  item: Obx(()=>
-                    PlayerTextButton(
+                  item: Obx(
+                    () => PlayerTextButton(
                       onPressed: () async {
                         try {
-                          final url=Uri.parse(c.userInfo.value.url!);
+                          final url = Uri.parse(c.userInfo.value.url!);
                           await launchUrl(url);
                         } catch (_) {
                           return;
                         }
                       },
-                      color: colorController.darkMode.value ? Colors.white : Colors.black,
+                      color: colorController.darkMode.value
+                          ? Colors.white
+                          : Colors.black,
                       child: Text(
-                        c.userInfo.value.url??'',
+                        c.userInfo.value.url ?? '',
                         softWrap: false,
                         overflow: TextOverflow.fade,
                       ),
-                    )
-                  )
+                    ),
+                  ),
                 ),
                 SettingItem(
-                  label: 'refreshLibrary'.tr, 
+                  label: 'enableWs'.tr,
+                  item: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      PlayerTextButton(
+                        onPressed: () {
+                          wsSetting(context);
+                        },
+                        child: Text('settings'.tr),
+                      ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Obx(
+                          () => Transform.scale(
+                            scale: 0.7,
+                            child: Switch(
+                              mouseCursor: SystemMouseCursors.basic,
+                              activeTrackColor: colorController.accentColor(),
+                              splashRadius: 0,
+                              value: c.useWs.value,
+                              onChanged: (value) {
+                                operations.useWs(value, context);
+                              },
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SettingItem(
+                  label: 'useNavidromeAPI'.tr,
+                  item: Obx(
+                    () => Transform.scale(
+                      scale: 0.7,
+                      child: Switch(
+                        mouseCursor: SystemMouseCursors.basic,
+                        activeTrackColor: colorController.accentColor(),
+                        splashRadius: 0,
+                        value: c.useNavidromeAPI.value,
+                        onChanged: (value) {
+                          operations.toggleNavidromeAPI(value, context);
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+                SettingItem(
+                  label: 'removeMissing'.tr,
+                  showDivider: false,
+                  item: Obx(
+                    () => Transform.scale(
+                      scale: 0.7,
+                      child: Switch(
+                        mouseCursor: SystemMouseCursors.basic,
+                        activeTrackColor: colorController.accentColor(),
+                        splashRadius: 0,
+                        value: c.removeMissing.value,
+                        onChanged: c.useNavidromeAPI.value
+                            ? (value) async {
+                                c.removeMissing.value = value;
+                                final prefs =
+                                    await SharedPreferences.getInstance();
+                                prefs.setBool("removeMissing", value);
+                                if (context.mounted) {
+                                  operations.nowPlayCheck(context);
+                                }
+                              }
+                            : null,
+                      ),
+                    ),
+                  ),
+                ),
+                SettingCategory(
+                  label: 'categoryAdvanced'.tr,
+                  icon: Icons.tune_rounded,
+                ),
+                Platform.isMacOS
+                    ? SettingItem(
+                        label: 'cache'.tr,
+                        gap: 10.0,
+                        item: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Obx(
+                              () => Text(
+                                operations.sizeConvert(cacheSize),
+                                style: TextStyle(
+                                  color: colorController.darkMode.value
+                                      ? Colors.white
+                                      : Colors.black,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            Obx(
+                              () => PlayerIconButton(
+                                icon: const Icon(Icons.refresh_rounded),
+                                tooltip: 'refresh'.tr,
+                                size: 32,
+                                iconSize: 20,
+                                color: colorController.accentColor(),
+                                onPressed: () => getCacheSize(),
+                              ),
+                            ),
+                            PlayerTextButton(
+                              onPressed: () async {
+                                if (await operations.clearCache(context)) {
+                                  clearController();
+                                }
+                              },
+                              child: Text('clear'.tr),
+                            ),
+                          ],
+                        ),
+                      )
+                    : Container(),
+                SettingItem(
+                  label: 'refreshLibrary'.tr,
                   gap: 10.0,
                   item: PlayerTextButton(
-                    onPressed: refreshing ? null : (){
-                      setState(() {
-                        refreshing=true;
-                      });
-                      refreshLibrary(context);
-                    },
+                    onPressed: refreshing
+                        ? null
+                        : () {
+                            setState(() {
+                              refreshing = true;
+                            });
+                            refreshLibrary(context);
+                          },
                     child: Text('refresh'.tr),
-                  )
+                  ),
                 ),
                 SettingItem(
-                  label: 'aboutNetp'.tr, 
+                  label: 'aboutNetp'.tr,
                   gap: 10.0,
                   showDivider: false,
-                  item: Obx(()=>
-                    PlayerTextButton(
-                      onPressed: ()=>operations.showAbout(context),
+                  item: Obx(
+                    () => PlayerTextButton(
+                      onPressed: () => operations.showAbout(context),
                       child: Text(c.version.value),
                     ),
-                  )
+                  ),
                 ),
               ],
             ),
           ),
         ],
-      )
+      ),
     );
   }
 }
@@ -669,7 +722,11 @@ class _AccentSwatch extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(shape: BoxShape.circle, color: color),
                 child: selected
-                    ? const Icon(Icons.check_rounded, size: 13, color: Colors.white)
+                    ? const Icon(
+                        Icons.check_rounded,
+                        size: 13,
+                        color: Colors.white,
+                      )
                     : null,
               ),
             ),

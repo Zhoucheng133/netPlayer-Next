@@ -182,6 +182,10 @@ const Map<String, String> deDE = {
   'copyArtist': 'Künstler kopieren',
   'copied': 'Erfolgreich kopiert',
 
+  'categoryPlayer': 'Wiedergabe',
+  'categoryAppearance': 'Erscheinungsbild',
+  'categoryNetwork': 'Netzwerk & Konto',
+  'categoryAdvanced': 'Erweitert',
   'theme': 'Themenfarbe',
   'darkMode': 'Dunkler Modus',
   'accentBlue': 'Blau',

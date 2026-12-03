@@ -182,6 +182,10 @@ const Map<String, String> zhCN = {
   'copyArtist': '复制艺人',
   'copied': '复制成功',
 
+  'categoryPlayer': '播放器',
+  'categoryAppearance': '外观',
+  'categoryNetwork': '网络与账户',
+  'categoryAdvanced': '高级',
   'theme': '主题色',
   'darkMode': '深色模式',
   'accentBlue': '蓝色',

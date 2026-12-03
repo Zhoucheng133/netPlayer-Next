@@ -172,7 +172,11 @@ class PlayListLabel extends StatelessWidget {
                 ],
               ),
             ),
-            Divider(height: 6, thickness: 1, color: colors.selectedColor()),
+            Divider(
+              height: 6,
+              thickness: 1,
+              color: Theme.of(context).colorScheme.outlineVariant.withValues(alpha: .45),
+            ),
           ],
         );
       }),

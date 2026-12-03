@@ -182,6 +182,10 @@ const Map<String, String> ptPT = {
   'copyArtist': 'Copiar artista',
   'copied': 'Copiado com sucesso',
 
+  'categoryPlayer': 'Reprodutor',
+  'categoryAppearance': 'Aparência',
+  'categoryNetwork': 'Rede e conta',
+  'categoryAdvanced': 'Avançado',
   'theme': 'Cor do tema',
   'darkMode': 'Modo escuro',
   'accentBlue': 'Azul',

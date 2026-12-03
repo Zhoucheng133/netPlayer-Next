@@ -182,6 +182,10 @@ const Map<String, String> ruRU = {
   'copyArtist': 'Копировать исполнителя',
   'copied': 'Успешно скопировано',
 
+  'categoryPlayer': 'Плеер',
+  'categoryAppearance': 'Внешний вид',
+  'categoryNetwork': 'Сеть и аккаунт',
+  'categoryAdvanced': 'Дополнительно',
   'theme': 'Цветовая тема',
   'darkMode': 'Темный режим',
   'accentBlue': 'Синий',

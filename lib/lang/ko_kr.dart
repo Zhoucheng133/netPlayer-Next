@@ -182,6 +182,10 @@ const Map<String, String> koKR = {
   'copyArtist': '아티스트 복사',
   'copied': '복사 성공',
 
+  'categoryPlayer': '플레이어',
+  'categoryAppearance': '모양',
+  'categoryNetwork': '네트워크 및 계정',
+  'categoryAdvanced': '고급',
   'theme': '테마 색상',
   'darkMode': '다크 모드',
   'accentBlue': '파란색',

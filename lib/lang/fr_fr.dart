@@ -182,6 +182,10 @@ const Map<String, String> frFR = {
   'copyArtist': "Copier l'artiste",
   'copied': 'Copié avec succès',
 
+  'categoryPlayer': 'Lecture',
+  'categoryAppearance': 'Apparence',
+  'categoryNetwork': 'Réseau et compte',
+  'categoryAdvanced': 'Avancé',
   'theme': 'Couleur du thème',
   'darkMode': 'Mode sombre',
   'accentBlue': 'Bleu',

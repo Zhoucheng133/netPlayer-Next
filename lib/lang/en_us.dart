@@ -182,6 +182,10 @@ const Map<String, String> enUS = {
   'copyArtist': 'Copy Artist',
   'copied': 'Copied Successfully',
 
+  'categoryPlayer': 'Player',
+  'categoryAppearance': 'Appearance',
+  'categoryNetwork': 'Network & Account',
+  'categoryAdvanced': 'Advanced',
   'theme': 'Theme Color',
   'darkMode': 'Dark Mode',
   'accentBlue': 'Blue',
