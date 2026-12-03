@@ -75,7 +75,7 @@ class PlayerTextButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Get.find<ColorController>();
     return Obx(() {
-      final buttonColor = colors.baseColor.value;
+      final buttonColor = colors.accentColor();
       return TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
@@ -110,7 +110,7 @@ class PlayerFavoriteButton extends StatelessWidget {
         icon: Icon(
           loved ? Icons.favorite_rounded : Icons.favorite_border_outlined,
         ),
-        color: loved ? Colors.red : colors.baseColor.value,
+        color: loved ? Colors.red : colors.accentColor(),
         size: size,
         onPressed: () {
           if (loved) {
@@ -149,7 +149,7 @@ class PlayerPopupButton extends StatelessWidget {
     final colors = Get.find<ColorController>();
     return Obx(() {
       final background = colors.darkMode.value ? colors.selectedColor() : Colors.white;
-      final foreground = color ?? colors.baseColor.value;
+      final foreground = color ?? colors.accentColor();
       return CustomPopup(
         backgroundColor: background,
         arrowColor: background,
@@ -223,7 +223,7 @@ class PlayerVolumeButton extends StatelessWidget {
                     tooltip: volume == 0 ? 'unmute'.tr : 'mute'.tr,
                     size: 35,
                     iconSize: 14,
-                    color: colors.baseColor.value,
+                    color: colors.accentColor(),
                     onPressed: () {
                       if (volume > 0) {
                         controller.lastVolume = volume;
@@ -247,8 +247,8 @@ class PlayerVolumeButton extends StatelessWidget {
                             elevation: 0,
                             pressedElevation: 2,
                           ),
-                          thumbColor: colors.baseColor.value,
-                          activeTrackColor: colors.baseColor.value,
+                          thumbColor: colors.accentColor(),
+                          activeTrackColor: colors.accentColor(),
                           inactiveTrackColor: colors.selectedColor(),
                         ),
                         child: Slider(
@@ -309,7 +309,7 @@ class PlayerModeButton extends StatelessWidget {
           enabled: !disabled,
           tooltip: '',
           icon: Icon(icon, color: disabled ? Theme.of(context).brightness==Brightness.dark ? Colors.grey[600] : Colors.grey[400] : null),
-          iconColor: colors.baseColor.value,
+          iconColor: colors.accentColor(),
           iconSize: 18,
           style: _playerButtonStyle(size),
           color: colors.darkMode.value ? colors.selectedColor() : Colors.white,

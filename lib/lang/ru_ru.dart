@@ -184,6 +184,12 @@ const Map<String, String> ruRU = {
 
   'theme': 'Цветовая тема',
   'darkMode': 'Темный режим',
+  'accentBlue': 'Синий',
+  'accentOrange': 'Оранжевый',
+  'accentGreen': 'Зелёный',
+  'accentViolet': 'Фиолетовый',
+  'accentRose': 'Розовый',
+  'accentTeal': 'Бирюзовый',
 
   'wheel': 'Цветовой круг',
   'primary': 'Основной',

@@ -87,7 +87,7 @@ class _PlayQueueState extends State<PlayQueue> {
                             });
                           },
                           child: TweenAnimationBuilder(
-                            tween: ColorTween(end:  hoverLocate ? colorController.baseColor.value : colorController.baseColor.value), 
+                            tween: ColorTween(end:  hoverLocate ? colorController.accentColor() : colorController.accentColor()),
                             duration: const Duration(milliseconds: 200), 
                             builder: (_, value, __) => Icon(
                               Icons.my_location_rounded,

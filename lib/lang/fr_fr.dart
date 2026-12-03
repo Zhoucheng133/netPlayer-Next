@@ -184,6 +184,12 @@ const Map<String, String> frFR = {
 
   'theme': 'Couleur du thème',
   'darkMode': 'Mode sombre',
+  'accentBlue': 'Bleu',
+  'accentOrange': 'Orange',
+  'accentGreen': 'Vert',
+  'accentViolet': 'Violet',
+  'accentRose': 'Rose',
+  'accentTeal': 'Turquoise',
 
   'wheel': 'Roue chromatique',
   'primary': 'Principal',

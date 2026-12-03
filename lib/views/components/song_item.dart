@@ -399,7 +399,7 @@ class _SongItemState extends State<SongItem> {
                     child: Center(
                       child: widget.isplay ? Icon(
                         Icons.play_arrow_rounded,
-                        color: colorController.baseColor.value,
+                        color: colorController.accentColor(),
                         size: 15,
                       ) : Text(
                         (widget.index+1).toString(),
@@ -417,7 +417,7 @@ class _SongItemState extends State<SongItem> {
                         widget.song.title,
                         style: TextStyle(
                           fontSize: 13,
-                          color: widget.isplay ? colorController.baseColor.value: colorController.darkMode.value ? Colors.white : Colors.black,
+                          color: widget.isplay ? colorController.accentColor(): colorController.darkMode.value ? Colors.white : Colors.black,
                           fontWeight: widget.isplay ? FontWeight.bold : FontWeight.normal,
                         ),
                         overflow: TextOverflow.fade,
@@ -433,7 +433,7 @@ class _SongItemState extends State<SongItem> {
                         widget.song.artist,
                         style: TextStyle(
                           fontSize: 13,
-                          color: widget.isplay ? colorController.baseColor.value: colorController.darkMode.value ? Colors.white : Colors.black,
+                          color: widget.isplay ? colorController.accentColor(): colorController.darkMode.value ? Colors.white : Colors.black,
                           fontWeight: widget.isplay ? FontWeight.bold : FontWeight.normal
                         ),
                         overflow: TextOverflow.fade,
@@ -448,7 +448,7 @@ class _SongItemState extends State<SongItem> {
                         operations.convertDuration(widget.song.duration),
                         style: TextStyle(
                           fontSize: 13,
-                          color: widget.isplay ? colorController.baseColor.value: colorController.darkMode.value ? Colors.white : Colors.black,
+                          color: widget.isplay ? colorController.accentColor(): colorController.darkMode.value ? Colors.white : Colors.black,
                           fontWeight: widget.isplay ? FontWeight.bold : FontWeight.normal
                         ),
                       )

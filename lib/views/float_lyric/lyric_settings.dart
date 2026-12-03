@@ -85,8 +85,8 @@ void showLyricSettings(BuildContext context){
                       elevation: 0,
                       pressedElevation: 4,
                     ),
-                    thumbColor: colorController.baseColor.value,
-                    activeTrackColor: colorController.baseColor.value,
+                    thumbColor: colorController.accentColor(),
+                    activeTrackColor: colorController.accentColor(),
                     inactiveTrackColor: colorController.selectedColor(),
                   ),
                   child: Slider(

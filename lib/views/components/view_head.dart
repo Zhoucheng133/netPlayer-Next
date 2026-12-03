@@ -65,7 +65,7 @@ class ViewHeader extends StatelessWidget {
                   tooltip: 'shuffleAllSongs'.tr,
                   onPressed: () => Operations().fullRandomPlaySwitcher(context),
                   style: IconButton.styleFrom(
-                    backgroundColor: colorController.baseColor.value,
+                    backgroundColor: colorController.accentColor(),
                     foregroundColor: Theme.of(context).colorScheme.onPrimary,
                   ),
                   icon: const Icon(
@@ -146,7 +146,7 @@ class _HeaderLayout extends StatelessWidget {
                 width: accentWidth,
                 height: 20,
                 decoration: BoxDecoration(
-                  color: colors.baseColor.value,
+                  color: colors.accentColor(),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),

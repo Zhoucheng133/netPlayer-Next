@@ -184,6 +184,12 @@ const Map<String, String> koKR = {
 
   'theme': '테마 색상',
   'darkMode': '다크 모드',
+  'accentBlue': '파란색',
+  'accentOrange': '주황색',
+  'accentGreen': '초록색',
+  'accentViolet': '보라색',
+  'accentRose': '장미색',
+  'accentTeal': '청록색',
 
   'wheel': '컬러 휠',
   'primary': '기본 색상',

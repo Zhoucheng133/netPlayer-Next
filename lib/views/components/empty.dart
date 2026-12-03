@@ -25,12 +25,12 @@ class _EmptyState extends State<Empty> {
         children: [
           FaIcon(
             FontAwesomeIcons.boxOpen,
-            color: colorController.baseColor.value,
+            color: colorController.accentColor(),
           ),
           Text(
             'empty'.tr,
             style: TextStyle(
-              color: colorController.baseColor.value,
+              color: colorController.accentColor(),
             ),
           ),
         ],
@@ -62,13 +62,13 @@ class _NoPlaylistState extends State<NoPlaylist> {
           FaIcon(
             FontAwesomeIcons.boxOpen,
             size: 16,
-            color: colorController.baseColor.value,
+            color: colorController.accentColor(),
           ), 
           Text(
             'noplaylist'.tr,
             style: TextStyle(
               fontSize: 13,
-              color: colorController.baseColor.value,
+              color: colorController.accentColor(),
             ),
           ),
         ],

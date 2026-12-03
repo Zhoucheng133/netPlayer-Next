@@ -184,6 +184,12 @@ const Map<String, String> zhCN = {
 
   'theme': '主题色',
   'darkMode': '深色模式',
+  'accentBlue': '蓝色',
+  'accentOrange': '橙色',
+  'accentGreen': '绿色',
+  'accentViolet': '紫色',
+  'accentRose': '玫红色',
+  'accentTeal': '青色',
 
   'wheel': '色轮',
   'primary': '主色',

@@ -330,7 +330,7 @@ class _LyricViewState extends State<LyricView> {
                               children: [
                                 PlayerIconButton(
                                   icon: const Icon(Icons.skip_previous_rounded),
-                                  color: colorController.baseColor.value,
+                                  color: colorController.accentColor(),
                                   iconSize: 30,
                                   size: 40,
                                   tooltip: 'skipPre'.tr,
@@ -349,7 +349,7 @@ class _LyricViewState extends State<LyricView> {
                                         height: 46,
                                       ),
                                       style: IconButton.styleFrom(
-                                        backgroundColor: colorController.baseColor.value,
+                                        backgroundColor: colorController.accentColor(),
                                         foregroundColor: Theme.of(context).colorScheme.onPrimary,
                                       ),
                                       onPressed: () => operations.toggleSong(), 
@@ -363,7 +363,7 @@ class _LyricViewState extends State<LyricView> {
                                 const SizedBox(width: 10),
                                 PlayerIconButton(
                                   icon: const Icon(Icons.skip_next_rounded),
-                                  color: colorController.baseColor.value,
+                                  color: colorController.accentColor(),
                                   iconSize: 30,
                                   size: 40,
                                   tooltip: 'skipNext'.tr,
@@ -387,8 +387,8 @@ class _LyricViewState extends State<LyricView> {
                                           elevation: 0,
                                           pressedElevation: 2,
                                         ),
-                                        thumbColor: colorController.baseColor.value,
-                                        activeTrackColor: colorController.baseColor.value,
+                                        thumbColor: colorController.accentColor(),
+                                        activeTrackColor: colorController.accentColor(),
                                         inactiveTrackColor: colorController.selectedColor(),
                                       ),
                                       child: Slider(
@@ -413,7 +413,7 @@ class _LyricViewState extends State<LyricView> {
                                               songController.nowPlay.value.duration==0 ? "" : convertDuration(c.playProgress.value~/1000),
                                               style: TextStyle(
                                                 fontSize: 12,
-                                                color: colorController.baseColor.value
+                                                color: colorController.accentColor()
                                               ),
                                             )
                                           ),
@@ -426,7 +426,7 @@ class _LyricViewState extends State<LyricView> {
                                               songController.nowPlay.value.duration==0 ? "" : convertDuration(songController.nowPlay.value.duration),
                                               style: TextStyle(
                                                 fontSize: 12,
-                                                color: colorController.baseColor.value
+                                                color: colorController.accentColor()
                                               ),
                                             )
                                           ),
@@ -454,7 +454,7 @@ class _LyricViewState extends State<LyricView> {
                                       child: PlayerIconButton(
                                         icon: const Icon(Icons.add_rounded),
                                         iconSize: 20,
-                                        color: colorController.baseColor.value,
+                                        color: colorController.accentColor(),
                                         tooltip: 'addToList'.tr,
                                         onPressed: () {
                                           if(playlistController.playLists.isEmpty){
@@ -513,7 +513,7 @@ class _LyricViewState extends State<LyricView> {
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                     fontSize: c.lyricText.value.toDouble(),
-                                                    color: playedLyric(index) ? colorController.baseColor.value : colorController.selectedColor(),
+                                                    color: playedLyric(index) ? colorController.accentColor() : colorController.selectedColor(),
                                                     fontWeight: playedLyric(index) ? FontWeight.bold: FontWeight.normal,
                                                   ),
                                                 ),
@@ -522,7 +522,7 @@ class _LyricViewState extends State<LyricView> {
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                     fontSize: c.lyricText.value.toDouble()*0.85,
-                                                    color: playedLyric(index) ? colorController.baseColor.value : colorController.selectedColor(),
+                                                    color: playedLyric(index) ? colorController.accentColor() : colorController.selectedColor(),
                                                     fontWeight: playedLyric(index) ? FontWeight.bold: FontWeight.normal,
                                                   ),
                                                 )
@@ -547,7 +547,7 @@ class _LyricViewState extends State<LyricView> {
                                 PlayerPopupButton(
                                   icon: const Icon(Icons.text_fields_rounded),
                                   iconSize: 20,
-                                  color: colorController.baseColor.value,
+                                  color: colorController.accentColor(),
                                   tooltip: 'fontSize'.tr,
                                   content: SizedBox(
                                     height: 25,
@@ -586,7 +586,7 @@ class _LyricViewState extends State<LyricView> {
                                       Icons.info_rounded,
                                       size: 20,
                                     ),
-                                    color: colorController.baseColor.value,
+                                    color: colorController.accentColor(),
                                   ),
                                 ),
                               ],
@@ -606,7 +606,7 @@ class _LyricViewState extends State<LyricView> {
                     tooltip: 'hideLyric'.tr,
                     iconSize: 24,
                     size: 40,
-                    color: colorController.baseColor.value,
+                    color: colorController.accentColor(),
                     onPressed: () => operations.toggleLyric(context),
                   ),
                 ),

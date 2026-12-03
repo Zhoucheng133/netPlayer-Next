@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -210,7 +209,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.baseColor.value,
+                        activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
                         value: c.savePlay.value, 
                         onChanged: (value){
@@ -227,7 +226,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.baseColor.value,
+                        activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
                         value: c.autoLogin.value, 
                         onChanged: (value){
@@ -244,7 +243,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.baseColor.value,
+                        activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
                         value: c.closeOnRun.value, 
                         onChanged: (value){
@@ -261,7 +260,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.baseColor.value,
+                        activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
                         value: c.useShortcut.value, 
                         onChanged: (value){
@@ -278,7 +277,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.baseColor.value,
+                        activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
                         value: c.lyricTranslate.value, 
                         onChanged: (value){
@@ -295,7 +294,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.baseColor.value,
+                        activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
                         value: c.useNavidromeAPI.value, 
                         onChanged: (value){
@@ -312,7 +311,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.baseColor.value,
+                        activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
                         value: c.removeMissing.value, 
                         onChanged: c.useNavidromeAPI.value ?  (value) async {
@@ -332,7 +331,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.baseColor.value,
+                        activeTrackColor: colorController.accentColor(),
                         splashRadius: 0,
                         value: c.wakeLockLyric.value, 
                         onChanged: (value) async {
@@ -394,7 +393,7 @@ class _SettingsViewState extends State<SettingsView> {
                             scale: 0.7,
                             child: Switch(
                               mouseCursor: SystemMouseCursors.basic,
-                              activeTrackColor: colorController.baseColor.value,
+                              activeTrackColor: colorController.accentColor(),
                               splashRadius: 0,
                               value: c.showFloatLyric.value, 
                               onChanged: (value){
@@ -432,7 +431,7 @@ class _SettingsViewState extends State<SettingsView> {
                             scale: 0.7,
                             child: Switch(
                               mouseCursor: SystemMouseCursors.basic,
-                              activeTrackColor: colorController.baseColor.value,
+                              activeTrackColor: colorController.accentColor(),
                               splashRadius: 0,
                               value: c.useWs.value, 
                               onChanged: (value){
@@ -463,24 +462,28 @@ class _SettingsViewState extends State<SettingsView> {
                 SettingItem(
                   label: 'theme'.tr, 
                   gap: 10.0,
-                  item: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Obx(()=>
-                        ColorIndicator(
-                          width: 25,
-                          height: 25,
-                          borderRadius: 7,
-                          color: colorController.baseColor.value,
-                        )
-                      ),
-                      const SizedBox(width: 10,),
-                      PlayerTextButton(
-                        onPressed: ()=>colorController.colorPickerPanel(context),
-                        child: Text('change'.tr),
-                      )
-                    ],
+                  item: Obx(()=>
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for(int index=0; index<ColorController.accents.length; index++)
+                          _AccentSwatch(
+                            color: ColorController.accents[index],
+                            label: ColorController.accentNames[index].tr,
+                            selected: colorController.accentIndex.value==index,
+                            onTap: (){
+                              colorController.setAccent(index);
+                              final accent=ColorController.accents[index];
+                              FFIBridge.updateStrokeColor(
+                                (accent.r*255.0).round().clamp(0, 255),
+                                (accent.g*255.0).round().clamp(0, 255),
+                                (accent.b*255.0).round().clamp(0, 255),
+                              );
+                            },
+                          ),
+                      ],
+                    )
                   )
                 ),
                 SettingItem(
@@ -529,7 +532,7 @@ class _SettingsViewState extends State<SettingsView> {
                           tooltip: 'refresh'.tr,
                           size: 32,
                           iconSize: 20,
-                          color: colorController.baseColor.value,
+                          color: colorController.accentColor(),
                           onPressed: ()=>getCacheSize(),
                         ),
                       ),
@@ -595,6 +598,56 @@ class _SettingsViewState extends State<SettingsView> {
           ),
         ],
       )
+    );
+  }
+}
+
+class _AccentSwatch extends StatelessWidget {
+  const _AccentSwatch({
+    required this.color,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final Color color;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: Tooltip(
+        message: label,
+        child: InkResponse(
+          onTap: onTap,
+          radius: 18,
+          child: Padding(
+            padding: const EdgeInsets.all(2),
+            child: Container(
+              width: 26,
+              height: 26,
+              padding: const EdgeInsets.all(2),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: selected ? color : Colors.transparent,
+                  width: 2,
+                ),
+              ),
+              child: DecoratedBox(
+                decoration: BoxDecoration(shape: BoxShape.circle, color: color),
+                child: selected
+                    ? const Icon(Icons.check_rounded, size: 13, color: Colors.white)
+                    : null,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -280,12 +280,12 @@ class _LoginViewState extends State<LoginView> {
                             height: 15,
                             width: 15,
                             child: CircularProgressIndicator(
-                              color: colorController.baseColor.value,
+                              color: colorController.accentColor(),
                               strokeWidth: 2,
                             ),
                           ) : Icon(
                             Icons.arrow_forward_rounded,
-                            color: colorController.baseColor.value,
+                            color: colorController.accentColor(),
                           ),
                         ),
                       ),

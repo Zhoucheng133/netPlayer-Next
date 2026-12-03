@@ -64,7 +64,7 @@ class _PlayBarState extends State<PlayBar> {
     return PlayerIconButton(
       tooltip: tooltip.tr,
       icon: Icon(visible ? Icons.lyrics_rounded : Icons.lyrics_outlined),
-      color: colorController.baseColor.value,
+      color: colorController.accentColor(),
       onPressed: () async {
         if (useLyricPage) {
           operations.toggleLyric(context);
@@ -234,7 +234,7 @@ class _PlayBarState extends State<PlayBar> {
                                   tooltip: 'skipPre'.tr,
                                   icon: const Icon(Icons.skip_previous_rounded),
                                   iconSize: 24,
-                                  color: colorController.baseColor.value,
+                                  color: colorController.accentColor(),
                                   onPressed: operations.skipPre,
                                 ),
                                 const SizedBox(width: 11),
@@ -250,7 +250,7 @@ class _PlayBarState extends State<PlayBar> {
                                         height: 34,
                                       ),
                                       style: IconButton.styleFrom(
-                                        backgroundColor: colorController.baseColor.value,
+                                        backgroundColor: colorController.accentColor(),
                                         foregroundColor: Theme.of(context).colorScheme.onPrimary,
                                       ),
                                       onPressed: () => operations.toggleSong(), 
@@ -263,7 +263,7 @@ class _PlayBarState extends State<PlayBar> {
                                   tooltip: 'skipNext'.tr,
                                   icon: const Icon(Icons.skip_next_rounded),
                                   iconSize: 24,
-                                  color: colorController.baseColor.value,
+                                  color: colorController.accentColor(),
                                   onPressed: operations.skipNext,
                                 ),
                               ],
@@ -282,9 +282,9 @@ class _PlayBarState extends State<PlayBar> {
                             elevation: 0,
                             pressedElevation: 2,
                           ),
-                          // thumbColor: colorController.baseColor.value,
-                          thumbColor: colorController.baseColor.value,
-                          activeTrackColor: colorController.baseColor.value,
+                          // thumbColor: colorController.accentColor(),
+                          thumbColor: colorController.accentColor(),
+                          activeTrackColor: colorController.accentColor(),
                           inactiveTrackColor: colorController.color4(),
                         ),
                         child: Slider(
@@ -310,7 +310,7 @@ class _PlayBarState extends State<PlayBar> {
                             songController.nowPlay.value.duration==0 ? "" : convertDuration(c.playProgress.value~/1000),
                             style: TextStyle(
                               fontSize: 12,
-                              color: colorController.baseColor.value
+                              color: colorController.accentColor()
                             ),
                           )
                         ),
@@ -321,7 +321,7 @@ class _PlayBarState extends State<PlayBar> {
                             songController.nowPlay.value.duration==0 ? "" : convertDuration(songController.nowPlay.value.duration),
                             style: TextStyle(
                               fontSize: 12,
-                              color: colorController.baseColor.value
+                              color: colorController.accentColor()
                             ),
                           ),
                         )

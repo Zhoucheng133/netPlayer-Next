@@ -391,7 +391,7 @@ class _MainWindowState extends State<MainWindow> with WindowListener, TrayListen
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 30),
                     child: LoadingAnimationWidget.beat(
-                      color: colorController.baseColor.value, 
+                      color: colorController.accentColor(),
                       size: 30
                     ),
                   ),

@@ -184,6 +184,12 @@ const Map<String, String> deDE = {
 
   'theme': 'Themenfarbe',
   'darkMode': 'Dunkler Modus',
+  'accentBlue': 'Blau',
+  'accentOrange': 'Orange',
+  'accentGreen': 'Grün',
+  'accentViolet': 'Violett',
+  'accentRose': 'Rosa',
+  'accentTeal': 'Türkis',
 
   'wheel': 'Farbkreis',
   'primary': 'Primär',

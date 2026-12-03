@@ -184,6 +184,12 @@ const Map<String, String> esES = {
 
   'theme': 'Color de tema',
   'darkMode': 'Modo oscuro',
+  'accentBlue': 'Azul',
+  'accentOrange': 'Naranja',
+  'accentGreen': 'Verde',
+  'accentViolet': 'Violeta',
+  'accentRose': 'Rosa',
+  'accentTeal': 'Turquesa',
 
   'wheel': 'Rueda de color',
   'primary': 'Primario',

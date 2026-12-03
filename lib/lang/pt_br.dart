@@ -184,6 +184,12 @@ const Map<String, String> ptBR = {
 
   'theme': 'Cor do Tema',
   'darkMode': 'Modo Escuro',
+  'accentBlue': 'Azul',
+  'accentOrange': 'Laranja',
+  'accentGreen': 'Verde',
+  'accentViolet': 'Violeta',
+  'accentRose': 'Rosa',
+  'accentTeal': 'Turquesa',
 
   'wheel': 'Roda de Cores',
   'primary': 'Primária',

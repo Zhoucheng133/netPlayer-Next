@@ -184,6 +184,12 @@ const Map<String, String> enUS = {
 
   'theme': 'Theme Color',
   'darkMode': 'Dark Mode',
+  'accentBlue': 'Blue',
+  'accentOrange': 'Orange',
+  'accentGreen': 'Green',
+  'accentViolet': 'Violet',
+  'accentRose': 'Rose',
+  'accentTeal': 'Teal',
 
   'wheel': 'Color Wheel',
   'primary': 'Primary',

@@ -45,14 +45,19 @@ Future<void> main(List<String> args) async {
   );
   final Controller c = Get.put(Controller());
   SharedPreferences prefs = await SharedPreferences.getInstance();
-  final themeColor=prefs.getInt("theme");
+  final savedAccent=prefs.getInt("accentIndex");
+  final legacyTheme=prefs.getInt("theme");
+  final accentIndex=savedAccent??(legacyTheme==null ? 0 : ColorController.closestAccentIndex(Color(legacyTheme)));
   final darkMode=prefs.getBool("darkMode");
   final autoDark=prefs.getBool("autoDark");
   c.wakeLockLyric.value=prefs.getBool("wakeLockLyric")??true;
   c.playBarLyricButton.value=prefs.getBool("playBarLyricButton")??false;
   Get.put(SongController());
   Get.put(PlaylistController());
-  Get.put(ColorController(themeColor==null ? null : Color(themeColor), darkMode, autoDark));
+  Get.put(ColorController(accentIndex, darkMode, autoDark));
+  if(savedAccent==null){
+    prefs.setInt("accentIndex", accentIndex);
+  }
   Get.put(LyricController());
 
   c.handler=await AudioService.init(
@@ -124,23 +129,8 @@ class _MainAppState extends State<MainApp> {
         locale: c.lang.value.locale, 
         supportedLocales: supportedLocales.map((item)=>item.locale).toList(),
         fallbackLocale: supportedLocales[0].locale,
-        theme: ThemeData(
-          brightness: colorController.darkMode.value ? Brightness.dark : Brightness.light,
-          fontFamily: 'PuHui', 
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: colorController.baseColor.value,
-            brightness: colorController.darkMode.value ? Brightness.dark : Brightness.light,
-          ),
-          textTheme: colorController.darkMode.value ? ThemeData.dark().textTheme.apply(
-            fontFamily: 'PuHui',
-            bodyColor: Colors.white,
-            displayColor: Colors.white,
-          ) : ThemeData.light().textTheme.apply(
-            fontFamily: 'PuHui',
-          ),
-          dialogTheme: DialogThemeData(
-            backgroundColor: colorController.backgroundColor(),
-          )
+        theme: colorController.buildAppTheme(
+          colorController.darkMode.value ? Brightness.dark : Brightness.light,
         ),
         home: const Scaffold(
           body: MainWindow(),

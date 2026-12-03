@@ -184,6 +184,12 @@ const Map<String, String> jaJP = {
 
   'theme': 'テーマカラー',
   'darkMode': 'ダークモード',
+  'accentBlue': '青',
+  'accentOrange': 'オレンジ',
+  'accentGreen': '緑',
+  'accentViolet': '紫',
+  'accentRose': 'ローズ',
+  'accentTeal': 'ティール',
 
   'wheel': 'カラーホイール',
   'primary': 'プライマリ',

@@ -184,6 +184,12 @@ const Map<String, String> zhTW = {
 
   'theme': '佈景主題色',
   'darkMode': '深色模式',
+  'accentBlue': '藍色',
+  'accentOrange': '橘色',
+  'accentGreen': '綠色',
+  'accentViolet': '紫色',
+  'accentRose': '玫紅色',
+  'accentTeal': '青色',
 
   'wheel': '色輪',
   'primary': '主色',
