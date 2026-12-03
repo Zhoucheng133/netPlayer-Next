@@ -247,6 +247,7 @@ class PlayerVolumeButton extends StatelessWidget {
                             elevation: 0,
                             pressedElevation: 2,
                           ),
+                          mouseCursor: WidgetStateProperty.all(SystemMouseCursors.basic),
                           thumbColor: colors.accentColor(),
                           activeTrackColor: colors.accentColor(),
                           inactiveTrackColor: colors.selectedColor(),
