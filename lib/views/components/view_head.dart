@@ -29,6 +29,7 @@ class ViewHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Get.find<Controller>();
     final songs = Get.find<SongController>();
+    final ColorController colorController=Get.find<ColorController>();
 
     return Obx(() {
       final isDetail =
@@ -63,6 +64,10 @@ class ViewHeader extends StatelessWidget {
                 child: c.fullRandom.value ? IconButton.filled(
                   tooltip: 'shuffleAllSongs'.tr,
                   onPressed: () => Operations().fullRandomPlaySwitcher(context),
+                  style: IconButton.styleFrom(
+                    backgroundColor: colorController.baseColor.value,
+                    foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                  ),
                   icon: const Icon(
                     Icons.shuffle_rounded,
                   ),

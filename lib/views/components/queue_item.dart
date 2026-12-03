@@ -31,7 +31,7 @@ class _QueueItemState extends State<QueueItem> {
         height: 35,
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: hover ?  colorController.color2(): colorController.darkMode.value ? colorController.color3() : Colors.white,
+          color: hover ?  colorController.backgroundColor() : colorController.darkMode.value ? colorController.selectedColor() : Colors.white,
         ),
         child: MouseRegion(
           onEnter: (_){
@@ -53,7 +53,7 @@ class _QueueItemState extends State<QueueItem> {
                   child: Center(
                     child: songController.nowPlay.value.list[widget.index].id==songController.nowPlay.value.id ? Icon(
                       Icons.play_arrow_rounded,
-                      color: colorController.color6(),
+                      color: colorController.baseColor.value,
                       size: 15,
                     ) : Text(
                       (widget.index+1).toString(),
@@ -70,7 +70,7 @@ class _QueueItemState extends State<QueueItem> {
                     songController.nowPlay.value.list[widget.index].title,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      color: songController.nowPlay.value.list[widget.index].id==songController.nowPlay.value.id ? colorController.color6(): colorController.darkMode.value ? Colors.white : Colors.black,
+                      color: songController.nowPlay.value.list[widget.index].id==songController.nowPlay.value.id ? colorController.baseColor.value: colorController.darkMode.value ? Colors.white : Colors.black,
                       fontWeight: songController.nowPlay.value.list[widget.index].id==songController.nowPlay.value.id ? FontWeight.bold : FontWeight.normal
                     ),
                   ),

@@ -39,6 +39,7 @@ class PlayerIconButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
+      preferBelow: false,
       message: tooltip,
       waitDuration: const Duration(seconds: 1),
       child: IconButton(
@@ -69,7 +70,7 @@ class PlayerFavoriteButton extends StatelessWidget {
         icon: Icon(
           loved ? Icons.favorite_rounded : Icons.favorite_border_outlined,
         ),
-        color: loved ? Colors.red : colors.color5(),
+        color: loved ? Colors.red : colors.baseColor.value,
         size: size,
         onPressed: () {
           if (loved) {
@@ -107,8 +108,8 @@ class PlayerPopupButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Get.find<ColorController>();
     return Obx(() {
-      final background = colors.darkMode.value ? colors.color3() : Colors.white;
-      final foreground = color ?? colors.color5();
+      final background = colors.darkMode.value ? colors.selectedColor() : Colors.white;
+      final foreground = color ?? colors.baseColor.value;
       return CustomPopup(
         backgroundColor: background,
         arrowColor: background,
@@ -182,7 +183,7 @@ class PlayerVolumeButton extends StatelessWidget {
                     tooltip: volume == 0 ? 'unmute'.tr : 'mute'.tr,
                     size: 25,
                     iconSize: 14,
-                    color: colors.color5(),
+                    color: colors.baseColor.value,
                     onPressed: () {
                       if (volume > 0) {
                         controller.lastVolume = volume;
@@ -198,7 +199,7 @@ class PlayerVolumeButton extends StatelessWidget {
                     width: 80,
                     child: SliderTheme(
                       data: SliderThemeData(
-                        thumbColor: colors.color6(),
+                        thumbColor: colors.baseColor.value,
                         overlayColor: Colors.transparent,
                         overlayShape: const RoundSliderOverlayShape(
                           overlayRadius: 0,
@@ -209,7 +210,7 @@ class PlayerVolumeButton extends StatelessWidget {
                           elevation: 0,
                           pressedElevation: 0,
                         ),
-                        activeTrackColor: colors.color5(),
+                        activeTrackColor: colors.baseColor.value,
                         inactiveTrackColor: colors.color4(),
                       ),
                       child: Slider(
@@ -269,11 +270,11 @@ class PlayerModeButton extends StatelessWidget {
         child: PopupMenuButton<String>(
           enabled: !disabled,
           tooltip: '',
-          icon: Icon(icon, color: disabled ? Colors.grey[300] : null),
-          iconColor: colors.color5(),
+          icon: Icon(icon, color: disabled ? Theme.of(context).brightness==Brightness.dark ? Colors.grey[600] : Colors.grey[400] : null),
+          iconColor: colors.baseColor.value,
           iconSize: 18,
           style: _playerButtonStyle(size),
-          color: colors.darkMode.value ? colors.color3() : Colors.white,
+          color: colors.darkMode.value ? colors.selectedColor() : Colors.white,
           onSelected: (value) async {
             controller.playMode.value = value;
             final prefs = await SharedPreferences.getInstance();

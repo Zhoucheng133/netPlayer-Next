@@ -51,7 +51,7 @@ class ColorController extends GetxController {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: color6(),
+                        activeTrackColor: baseColor.value,
                         splashRadius: 0,
                         value: autoDark.value, 
                         onChanged: (val) async {
@@ -81,7 +81,7 @@ class ColorController extends GetxController {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: color6(),
+                        activeTrackColor: baseColor.value,
                         splashRadius: 0,
                         value: darkMode.value, 
                         onChanged: autoDark.value ? null : (val) async {
@@ -178,7 +178,7 @@ class ColorController extends GetxController {
     );
   }
 
-  Color color1(){
+  Color backgroundColor(){
     if(darkMode.value){
       return const Color.fromARGB(255, 50, 50, 50);
     }
@@ -196,7 +196,7 @@ class ColorController extends GetxController {
     return baseHSL.withLightness(0.955).toColor();
   }
 
-  Color color3(){
+  Color selectedColor(){
     if(darkMode.value){
       return const Color.fromARGB(255, 80, 80, 80);
     }
@@ -210,10 +210,4 @@ class ColorController extends GetxController {
     return baseHSL.withLightness(0.85).toColor();
   }
 
-  Color color5(){
-    HSLColor baseHSL = HSLColor.fromColor(baseColor.value);
-    return baseHSL.withLightness(0.7).toColor();
-  }
-
-  Color color6()=>baseColor.value;
 }

@@ -45,8 +45,6 @@ class _PlayBarState extends State<PlayBar> {
     super.dispose();
   }
 
-  bool hoverPause=false;
-
   String convertDuration(int time){
     int min = time ~/ 60;
     int sec = time % 60;
@@ -55,7 +53,6 @@ class _PlayBarState extends State<PlayBar> {
   }
 
   bool hoverCover=false;
-  bool hoverSlider=false;
 
   Widget _buildLyricButton(BuildContext context) {
     final useLyricPage = c.playBarLyricButton.value;
@@ -67,7 +64,7 @@ class _PlayBarState extends State<PlayBar> {
     return PlayerIconButton(
       tooltip: tooltip.tr,
       icon: Icon(visible ? Icons.lyrics_rounded : Icons.lyrics_outlined),
-      color: colorController.color5(),
+      color: colorController.baseColor.value,
       onPressed: () async {
         if (useLyricPage) {
           operations.toggleLyric(context);
@@ -237,54 +234,27 @@ class _PlayBarState extends State<PlayBar> {
                                   tooltip: 'skipPre'.tr,
                                   icon: const Icon(Icons.skip_previous_rounded),
                                   iconSize: 24,
-                                  color: colorController.color5(),
+                                  color: colorController.baseColor.value,
                                   onPressed: operations.skipPre,
                                 ),
                                 const SizedBox(width: 11),
-                                GestureDetector(
-                                  onTap: () async {
-                                    operations.toggleSong();
-                                  },
-                                  child: Tooltip(
-                                    waitDuration: const Duration(seconds: 1),
-                                    message: 'play/pause'.tr,
-                                    child: MouseRegion(
-                                      onEnter: (_){
-                                        setState(() {
-                                          hoverPause=true;
-                                        });
-                                      },
-                                      onExit: (_){
-                                        setState(() {
-                                          hoverPause=false;
-                                        });
-                                      },
-                                      child: AnimatedContainer(
-                                        height: 34,
+                                Tooltip(
+                                  waitDuration: const Duration(seconds: 1),
+                                  message: 'play/pause'.tr,
+                                  child: Center(
+                                    child: IconButton.filled(
+                                      padding: EdgeInsets.zero,
+                                      alignment: Alignment.center,
+                                      constraints: const BoxConstraints.tightFor(
                                         width: 34,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(17),
-                                          color: hoverPause ? colorController.color6() : colorController.color5()
-                                        ),
-                                        duration: const Duration(milliseconds: 200),
-                                        child: Center(
-                                          child: c.isPlay.value ? TweenAnimationBuilder(
-                                              duration: const Duration(milliseconds: 200), 
-                                              tween: ColorTween(end: c.buffer.value ? colorController.color4() : Colors.white,),
-                                              builder: (context, value, child) => Icon(
-                                                Icons.pause_rounded,
-                                                color: value,
-                                              ),
-                                            ) : TweenAnimationBuilder(
-                                              duration: const Duration(milliseconds: 200), 
-                                              tween: ColorTween(end: c.buffer.value ? colorController.color4() : Colors.white,),
-                                              builder: (context, value, child) => Icon(
-                                                Icons.play_arrow_rounded,
-                                                color: value,
-                                              ),
-                                            )
-                                        ),
+                                        height: 34,
                                       ),
+                                      style: IconButton.styleFrom(
+                                        backgroundColor: colorController.baseColor.value,
+                                        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                                      ),
+                                      onPressed: () => operations.toggleSong(), 
+                                      icon: c.isPlay.value ? const Icon(Icons.pause_rounded) : const Icon(Icons.play_arrow_rounded)
                                     ),
                                   ),
                                 ),
@@ -293,7 +263,7 @@ class _PlayBarState extends State<PlayBar> {
                                   tooltip: 'skipNext'.tr,
                                   icon: const Icon(Icons.skip_next_rounded),
                                   iconSize: 24,
-                                  color: colorController.color5(),
+                                  color: colorController.baseColor.value,
                                   onPressed: operations.skipNext,
                                 ),
                               ],
@@ -301,43 +271,30 @@ class _PlayBarState extends State<PlayBar> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 10,),
-                      MouseRegion(
-                        onEnter: (_){
-                          setState(() {
-                            hoverSlider=true;
-                          });
-                        },
-                        onExit: (_){
-                          setState(() {
-                            hoverSlider=false;
-                          });
-                        },
-                        child: SliderTheme(
-                          data: SliderThemeData(
-                            mouseCursor: WidgetStateProperty.all(SystemMouseCursors.basic),
-                            overlayColor: Colors.transparent,
-                            overlayShape: const RoundSliderOverlayShape(overlayRadius: 0.0),
-                            trackHeight: 1,
-                            thumbShape: const RoundSliderThumbShape(
-                              enabledThumbRadius: 5,
-                              elevation: 0,
-                              pressedElevation: 0,
-                            ),
-                            // thumbColor: colorController.color6(),
-                            thumbColor: hoverSlider ? colorController.color6() : colorController.color5(),
-                            activeTrackColor: colorController.color5(),
-                            inactiveTrackColor: colorController.color4(),
+                      // const SizedBox(height: 10,),
+                      SliderTheme(
+                        data: SliderThemeData(
+                          mouseCursor: WidgetStateProperty.all(SystemMouseCursors.basic),
+                          overlayShape: const RoundSliderOverlayShape(overlayRadius: 15),
+                          trackHeight: 1,
+                          thumbShape: const RoundSliderThumbShape(
+                            enabledThumbRadius: 6,
+                            elevation: 0,
+                            pressedElevation: 2,
                           ),
-                          child: Slider(
-                            value: songController.nowPlay.value.duration==0 ? 0.0 : c.playProgress.value/1000/songController.nowPlay.value.duration>1 ? 1.0 : c.playProgress.value/1000/songController.nowPlay.value.duration<0 ? 0 : c.playProgress.value/1000/songController.nowPlay.value.duration,
-                            onChanged: songController.nowPlay.value.duration==0 ? null : (value){
-                              operations.seekChange(value);
-                            },
-                            onChangeEnd: (value){
-                              operations.seekSong(value);
-                            },
-                          ),
+                          // thumbColor: colorController.baseColor.value,
+                          thumbColor: colorController.baseColor.value,
+                          activeTrackColor: colorController.baseColor.value,
+                          inactiveTrackColor: colorController.color4(),
+                        ),
+                        child: Slider(
+                          value: songController.nowPlay.value.duration==0 ? 0.0 : c.playProgress.value/1000/songController.nowPlay.value.duration>1 ? 1.0 : c.playProgress.value/1000/songController.nowPlay.value.duration<0 ? 0 : c.playProgress.value/1000/songController.nowPlay.value.duration,
+                          onChanged: songController.nowPlay.value.duration==0 ? null : (value){
+                            operations.seekChange(value);
+                          },
+                          onChangeEnd: (value){
+                            operations.seekSong(value);
+                          },
                         ),
                       )
                     ],
@@ -348,23 +305,23 @@ class _PlayBarState extends State<PlayBar> {
                       // mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(top: 5),
+                          padding: const EdgeInsets.only(top: 10, left: 8),
                           child: Text(
                             songController.nowPlay.value.duration==0 ? "" : convertDuration(c.playProgress.value~/1000),
                             style: TextStyle(
                               fontSize: 12,
-                              color: colorController.color5()
+                              color: colorController.baseColor.value
                             ),
                           )
                         ),
                         Expanded(child: Container()),
                         Padding(
-                          padding: const EdgeInsets.only(top: 5),
+                          padding: const EdgeInsets.only(top: 10, right: 8),
                           child: Text(
                             songController.nowPlay.value.duration==0 ? "" : convertDuration(songController.nowPlay.value.duration),
                             style: TextStyle(
                               fontSize: 12,
-                              color: colorController.color5()
+                              color: colorController.baseColor.value
                             ),
                           ),
                         )

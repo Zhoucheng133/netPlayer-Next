@@ -143,7 +143,7 @@ class _SongItemState extends State<SongItem> {
     final tapPosition = details.globalPosition;
     var val=await showMenu(
       context: context, 
-      color: colorController.darkMode.value ? colorController.color3() : Colors.white,
+      color: colorController.darkMode.value ? colorController.selectedColor() : Colors.white,
       position: RelativeRect.fromLTRB(
         tapPosition.dx,
         tapPosition.dy,
@@ -388,7 +388,7 @@ class _SongItemState extends State<SongItem> {
         child: Obx(()=>
           AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            color: hover ?  colorController.color1(): colorController.darkMode.value ? colorController.color2() : Colors.white,
+            color: hover ?  colorController.backgroundColor(): colorController.darkMode.value ? colorController.color2() : Colors.white,
             height: 40,
             width: double.infinity,
             child: Row(
@@ -399,7 +399,7 @@ class _SongItemState extends State<SongItem> {
                     child: Center(
                       child: widget.isplay ? Icon(
                         Icons.play_arrow_rounded,
-                        color: colorController.color6(),
+                        color: colorController.baseColor.value,
                         size: 15,
                       ) : Text(
                         (widget.index+1).toString(),
@@ -417,7 +417,7 @@ class _SongItemState extends State<SongItem> {
                         widget.song.title,
                         style: TextStyle(
                           fontSize: 13,
-                          color: widget.isplay ? colorController.color6(): colorController.darkMode.value ? Colors.white : Colors.black,
+                          color: widget.isplay ? colorController.baseColor.value: colorController.darkMode.value ? Colors.white : Colors.black,
                           fontWeight: widget.isplay ? FontWeight.bold : FontWeight.normal,
                         ),
                         overflow: TextOverflow.fade,
@@ -433,7 +433,7 @@ class _SongItemState extends State<SongItem> {
                         widget.song.artist,
                         style: TextStyle(
                           fontSize: 13,
-                          color: widget.isplay ? colorController.color6(): colorController.darkMode.value ? Colors.white : Colors.black,
+                          color: widget.isplay ? colorController.baseColor.value: colorController.darkMode.value ? Colors.white : Colors.black,
                           fontWeight: widget.isplay ? FontWeight.bold : FontWeight.normal
                         ),
                         overflow: TextOverflow.fade,
@@ -448,7 +448,7 @@ class _SongItemState extends State<SongItem> {
                         operations.convertDuration(widget.song.duration),
                         style: TextStyle(
                           fontSize: 13,
-                          color: widget.isplay ? colorController.color6(): colorController.darkMode.value ? Colors.white : Colors.black,
+                          color: widget.isplay ? colorController.baseColor.value: colorController.darkMode.value ? Colors.white : Colors.black,
                           fontWeight: widget.isplay ? FontWeight.bold : FontWeight.normal
                         ),
                       )

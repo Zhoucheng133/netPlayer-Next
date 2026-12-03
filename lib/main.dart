@@ -139,7 +139,7 @@ class _MainAppState extends State<MainApp> {
             fontFamily: 'PuHui',
           ),
           dialogTheme: DialogThemeData(
-            backgroundColor: colorController.color1(),
+            backgroundColor: colorController.backgroundColor(),
           )
         ),
         home: const Scaffold(

@@ -27,9 +27,6 @@ class LyricView extends StatefulWidget {
 class _LyricViewState extends State<LyricView> {
 
   bool hoverTitleBar=false;
-  bool hoverPause=false;
-  bool hoverTip=false;
-  bool hoverSlider=false;
   final LyricController lyricController=Get.find();
   final Controller c = Get.find();
   final ColorController colorController=Get.find();
@@ -204,7 +201,7 @@ class _LyricViewState extends State<LyricView> {
     return Scaffold(
       body: Obx(()=>
         Container(
-          color: colorController.darkMode.value ? colorController.color1() : Colors.white,
+          color: colorController.darkMode.value ? colorController.backgroundColor() : Colors.white,
           child: Column(
             children: [
               MouseRegion(
@@ -333,68 +330,40 @@ class _LyricViewState extends State<LyricView> {
                               children: [
                                 PlayerIconButton(
                                   icon: const Icon(Icons.skip_previous_rounded),
-                                  color: colorController.color5(),
+                                  color: colorController.baseColor.value,
                                   iconSize: 30,
                                   size: 40,
                                   tooltip: 'skipPre'.tr,
                                   onPressed: operations.skipPre,
                                 ),
                                 const SizedBox(width: 10),
-                                GestureDetector(
-                                  onTap: (){
-                                    operations.toggleSong();
-                                  },
-                                  child: Tooltip(
-                                    waitDuration: const Duration(seconds: 1),
-                                    message: 'play/pause'.tr,
-                                    child: MouseRegion(
-                                      onEnter: (_){
-                                        setState(() {
-                                          hoverPause=true;
-                                        });
-                                      },
-                                      onExit: (_){
-                                        setState(() {
-                                          hoverPause=false;
-                                        });
-                                      },
-                                      child: Obx(()=>
-                                        AnimatedContainer(
-                                          height: 46,
-                                          width: 46,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(23),
-                                            color: hoverPause ? colorController.color6() : colorController.color5()
-                                          ),
-                                          duration: const Duration(milliseconds: 200),
-                                          child: Center(
-                                            child: c.isPlay.value ? TweenAnimationBuilder(
-                                              duration: const Duration(milliseconds: 200), 
-                                              tween: ColorTween(end: c.buffer.value ? colorController.color4() : Colors.white,),
-                                              builder: (context, value, child) => Icon(
-                                                Icons.pause_rounded,
-                                                color: value,
-                                                size: 35,
-                                              ),
-                                            ) : TweenAnimationBuilder(
-                                              duration: const Duration(milliseconds: 200), 
-                                              tween: ColorTween(end: c.buffer.value ? colorController.color4() : Colors.white,),
-                                              builder: (context, value, child) => Icon(
-                                                Icons.play_arrow_rounded,
-                                                color: value,
-                                                size: 35,
-                                              ),
-                                            )
-                                          ),
-                                        ),
+                                Tooltip(
+                                  waitDuration: const Duration(seconds: 1),
+                                  message: 'play/pause'.tr,
+                                  child: Center(
+                                    child: IconButton.filled(
+                                      padding: EdgeInsets.zero,
+                                      alignment: Alignment.center,
+                                      constraints: const BoxConstraints.tightFor(
+                                        width: 46,
+                                        height: 46,
                                       ),
+                                      style: IconButton.styleFrom(
+                                        backgroundColor: colorController.baseColor.value,
+                                        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+                                      ),
+                                      onPressed: () => operations.toggleSong(), 
+                                      icon: Icon(
+                                        c.isPlay.value? Icons.pause_rounded : Icons.play_arrow_rounded,
+                                        size: 33,
+                                      )
                                     ),
                                   ),
                                 ),
                                 const SizedBox(width: 10),
                                 PlayerIconButton(
                                   icon: const Icon(Icons.skip_next_rounded),
-                                  color: colorController.color5(),
+                                  color: colorController.baseColor.value,
                                   iconSize: 30,
                                   size: 40,
                                   tooltip: 'skipNext'.tr,
@@ -408,70 +377,56 @@ class _LyricViewState extends State<LyricView> {
                               child: Stack(
                                 children: [
                                   Obx(()=>
-                                    MouseRegion(
-                                      onEnter: (_){
-                                        setState(() {
-                                          hoverSlider=true;
-                                        });
-                                      },
-                                      onExit: (_){
-                                        setState(() {
-                                          hoverSlider=false;
-                                        });
-                                      },
-                                      child: SliderTheme(
-                                        data: SliderThemeData(
-                                          mouseCursor: WidgetStateProperty.all(SystemMouseCursors.basic),
-                                          overlayColor: Colors.transparent,
-                                          overlayShape: const RoundSliderOverlayShape(overlayRadius: 0.0),
-                                          trackHeight: 1,
-                                          thumbShape: const RoundSliderThumbShape(
-                                            enabledThumbRadius: 5,
-                                            elevation: 0,
-                                            pressedElevation: 0,
-                                          ),
-                                          thumbColor: hoverSlider ? colorController.color6() : colorController.color5(),
-                                          activeTrackColor: colorController.color5(),
-                                          inactiveTrackColor: colorController.color3(),
+                                    SliderTheme(
+                                      data: SliderThemeData(
+                                        mouseCursor: WidgetStateProperty.all(SystemMouseCursors.basic),
+                                        overlayShape: const RoundSliderOverlayShape(overlayRadius: 15),
+                                        trackHeight: 1,
+                                        thumbShape: const RoundSliderThumbShape(
+                                          enabledThumbRadius: 6,
+                                          elevation: 0,
+                                          pressedElevation: 2,
                                         ),
-                                        child: Slider(
-                                          value: songController.nowPlay.value.duration==0 ? 0.0 : c.playProgress.value/1000/songController.nowPlay.value.duration>1 ? 1.0 : c.playProgress.value/1000/songController.nowPlay.value.duration<0 ? 0 : c.playProgress.value/1000/songController.nowPlay.value.duration, 
-                                          onChanged: (value){
-                                            operations.seekChange(value);
-                                          },
-                                          onChangeEnd: (value){
-                                            operations.seekSong(value);
-                                          },
-                                        ),
+                                        thumbColor: colorController.baseColor.value,
+                                        activeTrackColor: colorController.baseColor.value,
+                                        inactiveTrackColor: colorController.selectedColor(),
+                                      ),
+                                      child: Slider(
+                                        value: songController.nowPlay.value.duration==0 ? 0.0 : c.playProgress.value/1000/songController.nowPlay.value.duration>1 ? 1.0 : c.playProgress.value/1000/songController.nowPlay.value.duration<0 ? 0 : c.playProgress.value/1000/songController.nowPlay.value.duration, 
+                                        onChanged: (value){
+                                          operations.seekChange(value);
+                                        },
+                                        onChangeEnd: (value){
+                                          operations.seekSong(value);
+                                        },
                                       ),
                                     )
                                   ),
                                   Positioned(
                                     child: Row(
                                       crossAxisAlignment: CrossAxisAlignment.center,
-                                      // mainAxisAlignment: MainAxisAlignment.center,
                                       children: [
                                         Padding(
-                                          padding: const EdgeInsets.only(top: 10),
+                                          padding: const EdgeInsets.only(top: 20),
                                           child: Obx(()=>
                                             Text(
                                               songController.nowPlay.value.duration==0 ? "" : convertDuration(c.playProgress.value~/1000),
                                               style: TextStyle(
                                                 fontSize: 12,
-                                                color: colorController.color5()
+                                                color: colorController.baseColor.value
                                               ),
                                             )
                                           ),
                                         ),
                                         Expanded(child: Container()),
                                         Padding(
-                                          padding: const EdgeInsets.only(top: 5),
+                                          padding: const EdgeInsets.only(top: 20),
                                           child: Obx(()=>
                                             Text(
                                               songController.nowPlay.value.duration==0 ? "" : convertDuration(songController.nowPlay.value.duration),
                                               style: TextStyle(
                                                 fontSize: 12,
-                                                color: colorController.color5()
+                                                color: colorController.baseColor.value
                                               ),
                                             )
                                           ),
@@ -499,7 +454,7 @@ class _LyricViewState extends State<LyricView> {
                                       child: PlayerIconButton(
                                         icon: const Icon(Icons.add_rounded),
                                         iconSize: 20,
-                                        color: colorController.color5(),
+                                        color: colorController.baseColor.value,
                                         tooltip: 'addToList'.tr,
                                         onPressed: () {
                                           if(playlistController.playLists.isEmpty){
@@ -558,7 +513,7 @@ class _LyricViewState extends State<LyricView> {
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                     fontSize: c.lyricText.value.toDouble(),
-                                                    color: playedLyric(index) ? colorController.color5() : colorController.color3(),
+                                                    color: playedLyric(index) ? colorController.baseColor.value : colorController.selectedColor(),
                                                     fontWeight: playedLyric(index) ? FontWeight.bold: FontWeight.normal,
                                                   ),
                                                 ),
@@ -567,7 +522,7 @@ class _LyricViewState extends State<LyricView> {
                                                   textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                     fontSize: c.lyricText.value.toDouble()*0.85,
-                                                    color: playedLyric(index) ? colorController.color5() : colorController.color3(),
+                                                    color: playedLyric(index) ? colorController.baseColor.value : colorController.selectedColor(),
                                                     fontWeight: playedLyric(index) ? FontWeight.bold: FontWeight.normal,
                                                   ),
                                                 )
@@ -592,7 +547,7 @@ class _LyricViewState extends State<LyricView> {
                                 PlayerPopupButton(
                                   icon: const Icon(Icons.text_fields_rounded),
                                   iconSize: 20,
-                                  color: colorController.color4(),
+                                  color: colorController.baseColor.value,
                                   tooltip: 'fontSize'.tr,
                                   content: SizedBox(
                                     height: 25,
@@ -624,32 +579,14 @@ class _LyricViewState extends State<LyricView> {
                                 ),
                                 const SizedBox(width: 9),
                                 Obx(()=>
-                                  Tooltip(
-                                    preferBelow: false,
-                                    message: "${'lyricTip'.tr}${c.lyricFrom.value==LyricFrom.netease ? '\n${'lyricNetease'.tr}' : c.lyricFrom.value==LyricFrom.lrclib ? '\n${'lyricLrclib'.tr}' : ''}",
-                                    child: MouseRegion(
-                                      onEnter: (_){
-                                        setState(() {
-                                          hoverTip=true;
-                                        });
-                                      },
-                                      onExit: (_){
-                                        setState(() {
-                                          hoverTip=false;
-                                        });
-                                      },
-                                      child: Obx(()=>
-                                        TweenAnimationBuilder(
-                                          tween: ColorTween(end: hoverTip ? colorController.color6() : colorController.color4()), 
-                                          duration: const Duration(milliseconds: 200), 
-                                          builder: (_, value, __)=>Icon(
-                                            Icons.info_rounded,
-                                            size: 20,
-                                            color: value,
-                                          )
-                                        ),
-                                      ),
+                                  PlayerIconButton(
+                                    tooltip: "${'lyricTip'.tr}${c.lyricFrom.value==LyricFrom.netease ? '\n${'lyricNetease'.tr}' : c.lyricFrom.value==LyricFrom.lrclib ? '\n${'lyricLrclib'.tr}' : ''}",
+                                    onPressed: (){},
+                                    icon: const Icon(
+                                      Icons.info_rounded,
+                                      size: 20,
                                     ),
+                                    color: colorController.baseColor.value,
                                   ),
                                 ),
                               ],
@@ -669,7 +606,7 @@ class _LyricViewState extends State<LyricView> {
                     tooltip: 'hideLyric'.tr,
                     iconSize: 24,
                     size: 40,
-                    color: colorController.color4(),
+                    color: colorController.baseColor.value,
                     onPressed: () => operations.toggleLyric(context),
                   ),
                 ),

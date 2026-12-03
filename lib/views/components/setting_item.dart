@@ -84,7 +84,7 @@ class _SettingDividerState extends State<SettingDivider> {
         child: Obx(()=>
           Divider(
             height: 3,
-            color: colorController.color3(),
+            color: colorController.selectedColor(),
           ),
         )
       ),

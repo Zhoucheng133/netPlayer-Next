@@ -121,7 +121,7 @@ class _ArtistItemState extends State<ArtistItem> {
   Future<void> showArtistMenu(BuildContext context, TapDownDetails details) async {
     final tapPosition = details.globalPosition;
     var val=await showMenu(
-      color: colorController.darkMode.value ? colorController.color3() : Colors.white,
+      color: colorController.darkMode.value ? colorController.selectedColor() : Colors.white,
       context: context, 
       position: RelativeRect.fromLTRB(
         tapPosition.dx,
@@ -187,7 +187,7 @@ class _ArtistItemState extends State<ArtistItem> {
         child: Obx(()=>
           AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            color: hover ? colorController.color1() : colorController.darkMode.value ? colorController.color2() : Colors.white,
+            color: hover ? colorController.backgroundColor() : colorController.darkMode.value ? colorController.color2() : Colors.white,
             height: 40,
             width: double.infinity,
             child: Row(

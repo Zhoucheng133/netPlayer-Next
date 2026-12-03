@@ -40,7 +40,7 @@ class _SideBarState extends State<SideBar> {
               borderRadius: BorderRadius.circular(10),
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: colorController.color5(), width: 2.0),
+              borderSide: BorderSide(color: colorController.baseColor.value, width: 2.0),
               borderRadius: BorderRadius.circular(10),
             ),
             contentPadding: const EdgeInsets.all(10)

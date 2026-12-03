@@ -269,7 +269,7 @@ class _LoginViewState extends State<LoginView> {
                         width: 60,
                         height: 60,
                         decoration: BoxDecoration(
-                          color: mouseInButton ? colorController.color3() : colorController.color2(),
+                          color: mouseInButton ? colorController.selectedColor() : colorController.color2(),
                           borderRadius: const BorderRadius.only(
                             bottomRight: Radius.circular(10)
                           )
@@ -280,12 +280,12 @@ class _LoginViewState extends State<LoginView> {
                             height: 15,
                             width: 15,
                             child: CircularProgressIndicator(
-                              color: colorController.color5(),
+                              color: colorController.baseColor.value,
                               strokeWidth: 2,
                             ),
                           ) : Icon(
                             Icons.arrow_forward_rounded,
-                            color: colorController.color5(),
+                            color: colorController.baseColor.value,
                           ),
                         ),
                       ),

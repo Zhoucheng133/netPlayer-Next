@@ -42,7 +42,7 @@ class _UserNameInputState extends State<UserNameInput> {
         width: 280,
         decoration: BoxDecoration(
           border: Border.all(
-            color: isFocus ? colorController.color5() : colorController.color4().withAlpha(100),
+            color: isFocus ? colorController.baseColor.value : colorController.color4().withAlpha(100),
             width: 2
           ),
           color: colorController.darkMode.value ? Colors.black : Colors.white,
@@ -143,7 +143,7 @@ class _URLInputState extends State<URLInput> {
         width: 280,
         decoration: BoxDecoration(
           border: Border.all(
-            color: isFocus ? colorController.color5() : colorController.color4().withAlpha(100),
+            color: isFocus ? colorController.baseColor.value : colorController.color4().withAlpha(100),
             width: 2
           ),
           color: colorController.darkMode.value ? Colors.black : Colors.white,
@@ -247,7 +247,7 @@ class _PasswordInputState extends State<PasswordInput> {
         width: 280,
         decoration: BoxDecoration(
           border: Border.all(
-            color: isFocus ? colorController.color5() : colorController.color4().withAlpha(100),
+            color: isFocus ? colorController.baseColor.value : colorController.color4().withAlpha(100),
             width: 2
           ),
           color: colorController.darkMode.value ? Colors.black : Colors.white,

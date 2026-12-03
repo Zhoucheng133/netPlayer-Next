@@ -354,7 +354,7 @@ class _MainWindowState extends State<MainWindow> with WindowListener, TrayListen
   Widget build(BuildContext context) {
     return Obx(
       ()=> Container(
-        color: colorController.color1(),
+        color: colorController.backgroundColor(),
         child: Column(
           children: [
             Container(
@@ -391,7 +391,7 @@ class _MainWindowState extends State<MainWindow> with WindowListener, TrayListen
                   child: Padding(
                     padding: const EdgeInsets.only(bottom: 30),
                     child: LoadingAnimationWidget.beat(
-                      color: colorController.color6(), 
+                      color: colorController.baseColor.value, 
                       size: 30
                     ),
                   ),

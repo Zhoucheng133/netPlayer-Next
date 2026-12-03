@@ -134,7 +134,7 @@ class _SettingsViewState extends State<SettingsView> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(color: colorController.color5(), width: 2.0),
+                              borderSide: BorderSide(color: colorController.baseColor.value, width: 2.0),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             isCollapsed: true,
@@ -213,7 +213,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.color6(),
+                        activeTrackColor: colorController.baseColor.value,
                         splashRadius: 0,
                         value: c.savePlay.value, 
                         onChanged: (value){
@@ -230,7 +230,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.color6(),
+                        activeTrackColor: colorController.baseColor.value,
                         splashRadius: 0,
                         value: c.autoLogin.value, 
                         onChanged: (value){
@@ -247,7 +247,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.color6(),
+                        activeTrackColor: colorController.baseColor.value,
                         splashRadius: 0,
                         value: c.closeOnRun.value, 
                         onChanged: (value){
@@ -264,7 +264,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.color6(),
+                        activeTrackColor: colorController.baseColor.value,
                         splashRadius: 0,
                         value: c.useShortcut.value, 
                         onChanged: (value){
@@ -281,7 +281,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.color6(),
+                        activeTrackColor: colorController.baseColor.value,
                         splashRadius: 0,
                         value: c.lyricTranslate.value, 
                         onChanged: (value){
@@ -298,7 +298,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.color6(),
+                        activeTrackColor: colorController.baseColor.value,
                         splashRadius: 0,
                         value: c.useNavidromeAPI.value, 
                         onChanged: (value){
@@ -315,7 +315,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.color6(),
+                        activeTrackColor: colorController.baseColor.value,
                         splashRadius: 0,
                         value: c.removeMissing.value, 
                         onChanged: c.useNavidromeAPI.value ?  (value) async {
@@ -335,7 +335,7 @@ class _SettingsViewState extends State<SettingsView> {
                       scale: 0.7,
                       child: Switch(
                         mouseCursor: SystemMouseCursors.basic,
-                        activeTrackColor: colorController.color6(),
+                        activeTrackColor: colorController.baseColor.value,
                         splashRadius: 0,
                         value: c.wakeLockLyric.value, 
                         onChanged: (value) async {
@@ -356,7 +356,7 @@ class _SettingsViewState extends State<SettingsView> {
                         borderRadius: BorderRadius.circular(10),
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         value: c.playBarLyricButton.value,
-                        dropdownColor: colorController.darkMode.value ? colorController.color3() : Colors.white,
+                        dropdownColor: colorController.darkMode.value ? colorController.selectedColor() : Colors.white,
                         style: TextStyle(
                           color: colorController.darkMode.value ? Colors.white : Colors.black,
                           fontSize: 14,
@@ -402,7 +402,7 @@ class _SettingsViewState extends State<SettingsView> {
                           child: Obx(()=>
                             AnimatedDefaultTextStyle(
                               style: TextStyle(
-                                color: hoverFloatLyric ? colorController.color6() : colorController.color5()
+                                color: hoverFloatLyric ? colorController.baseColor.value : colorController.baseColor.value
                               ), 
                               duration: const Duration(milliseconds: 200),
                               child: Text('settings'.tr)
@@ -418,7 +418,7 @@ class _SettingsViewState extends State<SettingsView> {
                             scale: 0.7,
                             child: Switch(
                               mouseCursor: SystemMouseCursors.basic,
-                              activeTrackColor: colorController.color6(),
+                              activeTrackColor: colorController.baseColor.value,
                               splashRadius: 0,
                               value: c.showFloatLyric.value, 
                               onChanged: (value){
@@ -461,7 +461,7 @@ class _SettingsViewState extends State<SettingsView> {
                           child: Obx(()=>
                             AnimatedDefaultTextStyle(
                               style: TextStyle(
-                                color: hoverWs ? colorController.color6() : colorController.color5()
+                                color: hoverWs ? colorController.baseColor.value : colorController.baseColor.value
                               ), 
                               duration: const Duration(milliseconds: 200),
                               child: Text('settings'.tr)
@@ -477,7 +477,7 @@ class _SettingsViewState extends State<SettingsView> {
                             scale: 0.7,
                             child: Switch(
                               mouseCursor: SystemMouseCursors.basic,
-                              activeTrackColor: colorController.color6(),
+                              activeTrackColor: colorController.baseColor.value,
                               splashRadius: 0,
                               value: c.useWs.value, 
                               onChanged: (value){
@@ -512,7 +512,7 @@ class _SettingsViewState extends State<SettingsView> {
                           child: Obx(()=>
                             AnimatedDefaultTextStyle(
                               style: TextStyle(
-                                color: hoverDark ? colorController.color6() : colorController.color5()
+                                color: hoverDark ? colorController.baseColor.value : colorController.baseColor.value
                               ), 
                               duration: const Duration(milliseconds: 200),
                               child: Text(colorController.autoDark.value ? "auto".tr : colorController.darkMode.value ? "on".tr : "off".tr,)
@@ -555,7 +555,7 @@ class _SettingsViewState extends State<SettingsView> {
                           child: Obx(()=>
                             AnimatedDefaultTextStyle(
                               style: TextStyle(
-                                color: hoverTheme ? colorController.color6() : colorController.color5()
+                                color: hoverTheme ? colorController.baseColor.value : colorController.baseColor.value
                               ), 
                               duration: const Duration(milliseconds: 200),
                               child: Text('change'.tr)
@@ -600,7 +600,7 @@ class _SettingsViewState extends State<SettingsView> {
                           child: Obx(()=>
                             AnimatedDefaultTextStyle(
                               style: TextStyle(
-                                color: hoverLang ? colorController.color6() : colorController.color5()
+                                color: hoverLang ? colorController.baseColor.value : colorController.baseColor.value
                               ), 
                               duration: const Duration(milliseconds: 200),
                               child: Text('change'.tr)
@@ -628,7 +628,7 @@ class _SettingsViewState extends State<SettingsView> {
                       const SizedBox(width: 5,),
                       Obx(()=>
                         TweenAnimationBuilder(
-                          tween: ColorTween(end: hoverReloadCache ? colorController.color6() : colorController.color5()),
+                          tween: ColorTween(end: hoverReloadCache ? colorController.baseColor.value : colorController.baseColor.value),
                           duration: const Duration(milliseconds: 200), 
                           builder: (_, value, __) => GestureDetector(
                             onTap: ()=>getCacheSize(),
@@ -673,7 +673,7 @@ class _SettingsViewState extends State<SettingsView> {
                           child: Obx(()=>
                             AnimatedDefaultTextStyle(
                               style: TextStyle(
-                                color: hoverClear ? colorController.color6() : colorController.color5()
+                                color: hoverClear ? colorController.baseColor.value : colorController.baseColor.value
                               ), 
                               duration: const Duration(milliseconds: 200),
                               child: Text('clear'.tr)
@@ -710,7 +710,7 @@ class _SettingsViewState extends State<SettingsView> {
                       child: Obx(()=>
                         AnimatedDefaultTextStyle(
                           style: TextStyle(
-                            color: hoverURL ? colorController.color6() : colorController.darkMode.value ? Colors.white : Colors.black,
+                            color: hoverURL ? colorController.baseColor.value : colorController.darkMode.value ? Colors.white : Colors.black,
                           ), 
                           duration: const Duration(milliseconds: 200),
                           child: Text(
@@ -739,7 +739,7 @@ class _SettingsViewState extends State<SettingsView> {
                         onExit: (_) => setState(() => hoverRefresh = false),
                         child: AnimatedDefaultTextStyle(
                           style: TextStyle(
-                            color: hoverRefresh ? colorController.color6() : colorController.color5()
+                            color: hoverRefresh ? colorController.baseColor.value : colorController.baseColor.value
                           ),
                           duration: const Duration(milliseconds: 200),
                           child: Text('refresh'.tr)
@@ -760,7 +760,7 @@ class _SettingsViewState extends State<SettingsView> {
                         onExit: (_) => setState(() => hoverAbout = false),
                         child: AnimatedDefaultTextStyle(
                           style: TextStyle(
-                            color: hoverAbout ? colorController.color6() : colorController.color5()
+                            color: hoverAbout ? colorController.baseColor.value : colorController.baseColor.value
                           ),
                           duration: const Duration(milliseconds: 200),
                           child: Text(c.version.value)
