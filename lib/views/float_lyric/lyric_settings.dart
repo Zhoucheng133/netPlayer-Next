@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:net_player_next/variables/color_controller.dart';
 import 'package:net_player_next/variables/lyric_controller.dart';
 import 'package:net_player_next/views/float_lyric/bridge.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,9 +9,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 void showLyricSettings(BuildContext context){
   final LyricController lyricController=Get.find();
   TextEditingController fontSizeController=TextEditingController(text: lyricController.fontSize.value.toString());
+  final ColorController colorController=Get.find();
 
   int fontSizeTemp=lyricController.fontSize.value;
   int opacityTemp=lyricController.opacity.value;
+  final theme = Theme.of(context);
+  final colors = theme.colorScheme;
+  final border = OutlineInputBorder(
+    borderRadius: const BorderRadius.all(Radius.circular(10)),
+    borderSide: BorderSide(color: colors.onSurface.withAlpha(50), width: 1.5),
+  );
 
   showDialog(
     context: context, 
@@ -35,10 +43,17 @@ void showLyricSettings(BuildContext context){
                       width: 80,
                       child: TextField(
                         controller: fontSizeController,
-                        decoration: const InputDecoration(
-                          border: OutlineInputBorder(),
+                        decoration: InputDecoration(
+                          focusedBorder: border.copyWith(
+                            borderSide: border.borderSide.copyWith(color: colors.onSurface),
+                          ),
+                          enabledBorder: border,
                           isCollapsed: true,
-                          contentPadding: .all(10)
+                          hintStyle: TextStyle(
+                            color: colors.onSurface.withAlpha(100)
+                          ),
+                          isDense: true,
+                          contentPadding: const .all(10)
                         ),
                         inputFormatters: [
                           FilteringTextInputFormatter.digitsOnly,
@@ -63,6 +78,16 @@ void showLyricSettings(BuildContext context){
                 SliderTheme(
                   data: SliderThemeData(
                     mouseCursor: WidgetStateProperty.all(SystemMouseCursors.basic),
+                    overlayShape: const RoundSliderOverlayShape(overlayRadius: 15),
+                    trackHeight: 2,
+                    thumbShape: const RoundSliderThumbShape(
+                      enabledThumbRadius: 8,
+                      elevation: 0,
+                      pressedElevation: 4,
+                    ),
+                    thumbColor: colorController.baseColor.value,
+                    activeTrackColor: colorController.baseColor.value,
+                    inactiveTrackColor: colorController.selectedColor(),
                   ),
                   child: Slider(
                     min: 0.0,

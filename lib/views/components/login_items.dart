@@ -37,13 +37,17 @@ class _UserNameInputState extends State<UserNameInput> {
 
   @override
   Widget build(BuildContext context) {
+
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Obx(()=>
       AnimatedContainer(
         width: 280,
         decoration: BoxDecoration(
           border: Border.all(
-            color: isFocus ? colorController.baseColor.value : colorController.color4().withAlpha(100),
-            width: 2
+            color: isFocus ? colors.onSurface : colors.onSurface.withAlpha(50),
+            width: 1.5
           ),
           color: colorController.darkMode.value ? Colors.black : Colors.white,
           borderRadius: BorderRadius.circular(10),
@@ -55,7 +59,7 @@ class _UserNameInputState extends State<UserNameInput> {
             ),
           ]
         ),
-        duration: const Duration(milliseconds: 200),
+        duration: const Duration(milliseconds: 100),
         child: Padding(
           padding: const EdgeInsets.only(left: 10, right: 10, top: 5),
           child: Column(
@@ -138,13 +142,17 @@ class _URLInputState extends State<URLInput> {
 
   @override
   Widget build(BuildContext context) {
+
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Obx(()=>
       AnimatedContainer(
         width: 280,
         decoration: BoxDecoration(
           border: Border.all(
-            color: isFocus ? colorController.baseColor.value : colorController.color4().withAlpha(100),
-            width: 2
+            color: isFocus ? colors.onSurface : colors.onSurface.withAlpha(50),
+            width: 1.5
           ),
           color: colorController.darkMode.value ? Colors.black : Colors.white,
           borderRadius: BorderRadius.circular(10),
@@ -156,7 +164,7 @@ class _URLInputState extends State<URLInput> {
             ),
           ]
         ),
-        duration: const Duration(milliseconds: 200),
+        duration: const Duration(milliseconds: 100),
         child: Padding(
           padding: const EdgeInsets.only(left: 10, right: 10, top: 5),
           child: Column(
@@ -242,13 +250,17 @@ class _PasswordInputState extends State<PasswordInput> {
 
   @override
   Widget build(BuildContext context) {
+
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
     return Obx(()=>
       AnimatedContainer(
         width: 280,
         decoration: BoxDecoration(
           border: Border.all(
-            color: isFocus ? colorController.baseColor.value : colorController.color4().withAlpha(100),
-            width: 2
+            color: isFocus ? colors.onSurface : colors.onSurface.withAlpha(50),
+            width: 1.5
           ),
           color: colorController.darkMode.value ? Colors.black : Colors.white,
           borderRadius: BorderRadius.circular(10),
@@ -260,7 +272,7 @@ class _PasswordInputState extends State<PasswordInput> {
             ),
           ]
         ),
-        duration: const Duration(milliseconds: 200),
+        duration: const Duration(milliseconds: 100),
         child: Padding(
           padding: const EdgeInsets.only(left: 10, right: 10, top: 5),
           child: Column(

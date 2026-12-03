@@ -172,7 +172,7 @@ class PlayerVolumeButton extends StatelessWidget {
             }
           },
           child: SizedBox(
-            height: 25,
+            height: 35,
             child: Obx(() {
               final volume = controller.volume.value;
               return Row(
@@ -181,7 +181,7 @@ class PlayerVolumeButton extends StatelessWidget {
                   PlayerIconButton(
                     icon: FaIcon(_volumeIcon(volume)),
                     tooltip: volume == 0 ? 'unmute'.tr : 'mute'.tr,
-                    size: 25,
+                    size: 35,
                     iconSize: 14,
                     color: colors.baseColor.value,
                     onPressed: () {
@@ -194,33 +194,31 @@ class PlayerVolumeButton extends StatelessWidget {
                       operations.saveVolume();
                     },
                   ),
-                  const SizedBox(width: 3),
-                  SizedBox(
-                    width: 80,
-                    child: SliderTheme(
-                      data: SliderThemeData(
-                        thumbColor: colors.baseColor.value,
-                        overlayColor: Colors.transparent,
-                        overlayShape: const RoundSliderOverlayShape(
-                          overlayRadius: 0,
+                  Transform.translate(
+                    offset: const Offset(-10, 0),
+                    child: SizedBox(
+                      width: 100,
+                      child: SliderTheme(
+                        data: SliderThemeData(
+                          overlayShape: const RoundSliderOverlayShape(overlayRadius: 15),
+                          trackHeight: 2,
+                          thumbShape: const RoundSliderThumbShape(
+                            enabledThumbRadius: 6,
+                            elevation: 0,
+                            pressedElevation: 2,
+                          ),
+                          thumbColor: colors.baseColor.value,
+                          activeTrackColor: colors.baseColor.value,
+                          inactiveTrackColor: colors.selectedColor(),
                         ),
-                        trackHeight: 2,
-                        thumbShape: const RoundSliderThumbShape(
-                          enabledThumbRadius: 5,
-                          elevation: 0,
-                          pressedElevation: 0,
+                        child: Slider(
+                          value: volume / 100,
+                          onChanged: (value) => setVolume((value * 100).toInt()),
+                          onChangeEnd: (_) => operations.saveVolume(),
                         ),
-                        activeTrackColor: colors.baseColor.value,
-                        inactiveTrackColor: colors.color4(),
-                      ),
-                      child: Slider(
-                        value: volume / 100,
-                        onChanged: (value) => setVolume((value * 100).toInt()),
-                        onChangeEnd: (_) => operations.saveVolume(),
                       ),
                     ),
                   ),
-                  const SizedBox(width: 5),
                   SizedBox(
                     width: 35,
                     child: Text(

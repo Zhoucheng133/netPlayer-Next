@@ -106,6 +106,14 @@ class _SettingsViewState extends State<SettingsView> {
     var portInput=c.wsPort.value;
     var portController=TextEditingController();
     portController.text=portInput.toString();
+
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final border = OutlineInputBorder(
+      borderRadius: const BorderRadius.all(Radius.circular(10)),
+      borderSide: BorderSide(color: colors.onSurface.withAlpha(50), width: 1.5),
+    );
+
     showDialog(
       context: context, 
       builder: (BuildContext context)=>AlertDialog(
@@ -124,29 +132,27 @@ class _SettingsViewState extends State<SettingsView> {
                     ),
                     const SizedBox(width: 15),
                     Expanded(
-                      child: Obx(()=>
-                        TextField(
-                          controller: portController,
-                          decoration: InputDecoration(
-                            border: const OutlineInputBorder(),
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide(color: colorController.color4().withAlpha(100), width: 2.0),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderSide: BorderSide(color: colorController.baseColor.value, width: 2.0),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            isCollapsed: true,
-                            contentPadding: const EdgeInsets.all(10),
+                      child: TextField(
+                        autofocus: true,
+                        controller: portController,
+                        decoration: InputDecoration(
+                          enabledBorder: border,
+                          focusedBorder: border.copyWith(
+                            borderSide: border.borderSide.copyWith(color: colors.onSurface),
                           ),
-                          autocorrect: false,
-                          enableSuggestions: false,
-                          inputFormatters: [
-                            FilteringTextInputFormatter.digitsOnly,
-                          ],
+                          isCollapsed: true,
+                          hintStyle: TextStyle(
+                            color: colors.onSurface.withAlpha(100)
+                          ),
+                          isDense: true,
+                          contentPadding: const EdgeInsets.all(10),
                         ),
-                      )
+                        autocorrect: false,
+                        enableSuggestions: false,
+                        inputFormatters: [
+                          FilteringTextInputFormatter.digitsOnly,
+                        ],
+                      ),
                     ),
                   ],
                 )

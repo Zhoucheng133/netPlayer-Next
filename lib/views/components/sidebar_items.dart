@@ -419,6 +419,12 @@ class _PlayListItemState extends State<PlayListItem> {
         )
       );
     }else if(val=='rename' && context.mounted){
+      final theme = Theme.of(context);
+      final colors = theme.colorScheme;
+      final border = OutlineInputBorder(
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+        borderSide: BorderSide(color: colors.onSurface.withAlpha(50), width: 1.5),
+      );
       var newName=TextEditingController();
       showDialog(
         context: context, 
@@ -428,19 +434,16 @@ class _PlayListItemState extends State<PlayListItem> {
             autofocus: true,
             controller: newName,
             decoration: InputDecoration(
+              enabledBorder: border,
+              focusedBorder: border.copyWith(
+                borderSide: border.borderSide.copyWith(color: colors.onSurface),
+              ),
               hintText: widget.name,
-              hintStyle: TextStyle(
-                color: colorController.color4()
-              ),
               border: const OutlineInputBorder(),
-              enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: colorController.color4().withAlpha(100), width: 2.0),
-                borderRadius: BorderRadius.circular(10),
+              hintStyle: TextStyle(
+                color: colors.onSurface.withAlpha(100)
               ),
-              focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: colorController.baseColor.value, width: 2.0),
-                borderRadius: BorderRadius.circular(10),
-              ),
+              isDense: true,
               isCollapsed: true,
               contentPadding: const EdgeInsets.all(10),
             ),
@@ -675,32 +678,38 @@ class _PlayListItemState extends State<PlayListItem> {
               c.page.value=Pages.playList;
               c.pageId.value=widget.id;
             },
-            child: SizedBox(
-              height: 35,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 10),
-                child: Row(
-                  children: [
-                    _PlaybackSourceIcon(
-                      page: Pages.playList,
-                      playlistId: widget.id,
-                      icon: Icons.playlist_play_rounded,
-                    ),
-                    const SizedBox(width: 5,),
-                    Expanded(
-                      child: AutoSizeText(
-                        widget.name,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: colorController.darkMode.value ? Colors.white : Colors.black,
-                        ),
-                        maxLines: 1,
-                        minFontSize: 12,
-                        maxFontSize: 14,
-                        overflow: TextOverflow.ellipsis,
+            child: GestureDetector(
+              onSecondaryTapDown: (detail){
+                showPlaylistMenu(context, detail);
+              },
+              child: Container(
+                color: Colors.transparent,
+                height: 35,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 10),
+                  child: Row(
+                    children: [
+                      _PlaybackSourceIcon(
+                        page: Pages.playList,
+                        playlistId: widget.id,
+                        icon: Icons.playlist_play_rounded,
                       ),
-                    )
-                  ],
+                      const SizedBox(width: 5,),
+                      Expanded(
+                        child: AutoSizeText(
+                          widget.name,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: colorController.darkMode.value ? Colors.white : Colors.black,
+                          ),
+                          maxLines: 1,
+                          minFontSize: 12,
+                          maxFontSize: 14,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),

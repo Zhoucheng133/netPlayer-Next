@@ -424,7 +424,7 @@ class _HeaderSearchFieldState extends State<_HeaderSearchField> {
     final controller = widget.controller;
     final border = OutlineInputBorder(
       borderRadius: const BorderRadius.all(Radius.circular(20)),
-      borderSide: BorderSide(color: colors.primary.withAlpha(0), width: 1.5),
+      borderSide: BorderSide(color: colors.onSurface.withAlpha(0), width: 1.5),
     );
 
     return SizedBox(
@@ -444,7 +444,7 @@ class _HeaderSearchFieldState extends State<_HeaderSearchField> {
           fillColor: colors.surfaceContainerHigh,
           enabledBorder: border,
           focusedBorder: border.copyWith(
-            borderSide: border.borderSide.copyWith(color: colors.primary),
+            borderSide: border.borderSide.copyWith(color: colors.onSurface),
           ),
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 12,

@@ -21,6 +21,14 @@ class _SideBarState extends State<SideBar> {
   final operations=Operations();
 
   Future<void> addPlayListHandler(BuildContext context) async {
+
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final border = OutlineInputBorder(
+      borderRadius: const BorderRadius.all(Radius.circular(10)),
+      borderSide: BorderSide(color: colors.onSurface.withAlpha(50), width: 1.5),
+    );
+
     var newListName=TextEditingController();
     await showDialog(
       context: context, 
@@ -30,19 +38,16 @@ class _SideBarState extends State<SideBar> {
           autofocus: true,
           controller: newListName,
           decoration: InputDecoration(
+            enabledBorder: border,
+            focusedBorder: border.copyWith(
+              borderSide: border.borderSide.copyWith(color: colors.onSurface),
+            ),
             isCollapsed: true,
             hintText: "newListPlaceholder".tr,
             hintStyle: TextStyle(
-              color: colorController.color4()
+              color: colors.onSurface.withAlpha(100)
             ),
-            enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: colorController.color4().withAlpha(100), width: 2.0),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: colorController.baseColor.value, width: 2.0),
-              borderRadius: BorderRadius.circular(10),
-            ),
+            isDense: true,
             contentPadding: const EdgeInsets.all(10)
           ),
           onEditingComplete: (){

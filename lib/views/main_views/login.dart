@@ -269,7 +269,7 @@ class _LoginViewState extends State<LoginView> {
                         width: 60,
                         height: 60,
                         decoration: BoxDecoration(
-                          color: mouseInButton ? colorController.selectedColor() : colorController.color2(),
+                          color: mouseInButton ? colorController.selectedColor() : colorController.selectedColor().withAlpha(100),
                           borderRadius: const BorderRadius.only(
                             bottomRight: Radius.circular(10)
                           )
