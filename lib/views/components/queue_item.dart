@@ -21,29 +21,15 @@ class _QueueItemState extends State<QueueItem> {
   final Controller c=Get.find();
   final Operations operations=Operations();
 
-  bool hover=false;
-
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onDoubleTap: ()=>operations.playSong(context, songController.nowPlay.value.list[widget.index], songController.nowPlay.value.playFrom, widget.index, songController.nowPlay.value.list),
-      child: AnimatedContainer(
-        height: 35,
-        duration: const Duration(milliseconds: 200),
-        decoration: BoxDecoration(
-          color: hover ?  colorController.backgroundColor() : colorController.darkMode.value ? colorController.selectedColor() : Colors.white,
-        ),
-        child: MouseRegion(
-          onEnter: (_){
-            setState(() {
-              hover=true;
-            });
-          },
-          onExit: (_){
-            setState(() {
-              hover=false;
-            });
-          },
+    return Material(
+      child: InkWell(
+        splashFactory: NoSplash.splashFactory,
+        highlightColor: Colors.transparent,
+        onDoubleTap: ()=>operations.playSong(context, songController.nowPlay.value.list[widget.index], songController.nowPlay.value.playFrom, widget.index, songController.nowPlay.value.list),
+        child: SizedBox(
+          height: 40,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Row(

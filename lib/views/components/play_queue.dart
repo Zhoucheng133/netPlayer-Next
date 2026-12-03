@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:net_player_next/variables/color_controller.dart';
 import 'package:net_player_next/variables/song_controller.dart';
 import 'package:net_player_next/variables/variables.dart';
+import 'package:net_player_next/views/components/player_buttons.dart';
 import 'package:net_player_next/views/components/queue_item.dart';
 import 'package:scroll_to_index/scroll_to_index.dart';
 
@@ -69,35 +70,11 @@ class _PlayQueueState extends State<PlayQueue> {
                       ),
                     )
                   ),
-                  GestureDetector(
-                    onTap: ()=>locateSong(),
-                    child: Tooltip(
-                      waitDuration: const Duration(seconds: 1),
-                      message: 'locate'.tr,
-                      child: Obx(()=>
-                        MouseRegion(
-                          onEnter: (_){
-                            setState(() {
-                              hoverLocate=true;
-                            });
-                          },
-                          onExit: (_){
-                            setState(() {
-                              hoverLocate=false;
-                            });
-                          },
-                          child: TweenAnimationBuilder(
-                            tween: ColorTween(end:  hoverLocate ? colorController.accentColor() : colorController.accentColor()),
-                            duration: const Duration(milliseconds: 200), 
-                            builder: (_, value, __) => Icon(
-                              Icons.my_location_rounded,
-                              size: 17,
-                              color: value,
-                            )
-                          ),
-                        ),
-                      ),
-                    ),
+                  PlayerIconButton(
+                    icon: const Icon(Icons.my_location_rounded), 
+                    tooltip: 'locate'.tr, 
+                    onPressed: ()=>locateSong(),
+                    size: 34,
                   )
                 ],
               )
