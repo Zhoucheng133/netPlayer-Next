@@ -153,7 +153,7 @@ class _SongItemState extends State<SongItem> {
         PopupMenuItem(
           value: "add",
           enabled: playlistController.playLists.isNotEmpty,
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -175,7 +175,7 @@ class _SongItemState extends State<SongItem> {
         ),
         isLoved() ? PopupMenuItem(
           value: "delove",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -196,7 +196,7 @@ class _SongItemState extends State<SongItem> {
           ),
         ) : PopupMenuItem(
           value: "love",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -218,7 +218,7 @@ class _SongItemState extends State<SongItem> {
         ),
         PopupMenuItem(
           value: "album",
-          height: 35,
+          height: 40,
           enabled: widget.song.albumId.isNotEmpty,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -241,7 +241,7 @@ class _SongItemState extends State<SongItem> {
         ),
         PopupMenuItem(
           value: "artist",
-          height: 35,
+          height: 40,
           enabled: widget.song.artistId.isNotEmpty,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -264,7 +264,7 @@ class _SongItemState extends State<SongItem> {
         ),
         PopupMenuItem(
           value: "del",
-          height: 35,
+          height: 40,
           enabled: widget.song.fromId.isNotEmpty,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
@@ -287,7 +287,7 @@ class _SongItemState extends State<SongItem> {
         ),
         PopupMenuItem(
           value: "download",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -309,7 +309,7 @@ class _SongItemState extends State<SongItem> {
         ),
         PopupMenuItem(
           value: "info",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,

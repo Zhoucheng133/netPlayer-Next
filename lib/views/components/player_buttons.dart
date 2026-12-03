@@ -322,7 +322,7 @@ class PlayerModeButton extends StatelessWidget {
             for (final item in _modes)
               PopupMenuItem(
                 value: item.value,
-                height: 35,
+                height: 40,
                 child: Row(
                   children: [
                     Icon(item.icon, size: 18),

@@ -130,7 +130,7 @@ class _ArtistItemState extends State<ArtistItem> {
       items: [
         PopupMenuItem(
           value: isLoved() ? "delove" : "love",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,

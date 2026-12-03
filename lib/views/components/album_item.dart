@@ -146,7 +146,7 @@ class _AlbumItemState extends State<AlbumItem> {
         PopupMenuItem(
           value: "artist",
           enabled: widget.data.artistId.isNotEmpty,
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -168,7 +168,7 @@ class _AlbumItemState extends State<AlbumItem> {
         ),
         PopupMenuItem(
           value: isLoved() ? "delove" : "love",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -190,7 +190,7 @@ class _AlbumItemState extends State<AlbumItem> {
         ),
         PopupMenuItem(
           value: "info",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,

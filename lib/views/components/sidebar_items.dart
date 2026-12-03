@@ -337,7 +337,7 @@ class _PlayListItemState extends State<PlayListItem> {
       items: [
         PopupMenuItem(
           value: "rename",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -359,7 +359,7 @@ class _PlayListItemState extends State<PlayListItem> {
         ),
         PopupMenuItem(
           value: "del",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -381,7 +381,7 @@ class _PlayListItemState extends State<PlayListItem> {
         ),
         PopupMenuItem(
           value: "info",
-          height: 35,
+          height: 40,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.center,
