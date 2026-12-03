@@ -26,6 +26,7 @@ class _PlaybackSourceIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.find<Controller>();
     final songs = Get.find<SongController>();
+    final colorController = Get.find<ColorController>();
 
     return Obx(() {
       final nowPlay = songs.nowPlay.value;
@@ -34,10 +35,13 @@ class _PlaybackSourceIcon extends StatelessWidget {
           nowPlay.id.isNotEmpty &&
           source == page &&
           (page != Pages.playList || nowPlay.fromId == playlistId);
+      final selected = controller.page.value == page &&
+          (page != Pages.playList || controller.pageId.value == playlistId);
 
       return Icon(
         playingHere ? Icons.equalizer_rounded : icon,
         size: 16,
+        color: selected ? colorController.baseColor.value : null,
         semanticLabel: playingHere ? 'nowPlaying'.tr : null,
       );
     });
@@ -90,7 +94,9 @@ class _SideBarItemState extends State<SideBarItem> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: colorController.darkMode.value ? Colors.white : Colors.black,
+                          color: c.page.value==widget.page
+                              ? colorController.baseColor.value
+                              : (colorController.darkMode.value ? Colors.white : Colors.black),
                         ),
                       ),
                     )
@@ -215,7 +221,9 @@ class _AccountPartState extends State<AccountPart> {
                         child: Icon(
                           Icons.settings_rounded,
                           size: 16,
-                          color: colorController.darkMode.value ? Colors.white : Colors.black,
+                          color: c.page.value==Pages.settings
+                              ? colorController.baseColor.value
+                              : (colorController.darkMode.value ? Colors.white : Colors.black),
                         ),
                       ),
                     ),
@@ -700,7 +708,9 @@ class _PlayListItemState extends State<PlayListItem> {
                           widget.name,
                           style: TextStyle(
                             fontSize: 14,
-                            color: colorController.darkMode.value ? Colors.white : Colors.black,
+                            color: c.page.value==Pages.playList && c.pageId.value==widget.id
+                                ? colorController.baseColor.value
+                                : (colorController.darkMode.value ? Colors.white : Colors.black),
                           ),
                           maxLines: 1,
                           minFontSize: 12,

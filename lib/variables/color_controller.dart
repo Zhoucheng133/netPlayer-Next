@@ -34,7 +34,7 @@ class ColorController extends GetxController {
   static const Color _lightInkMuted = Color(0xff686369);
 
   static const int _selectedAlphaDark = 75;
-  static const int _selectedAlphaLight = 40;
+  static const int _selectedAlphaLight = 35;
 
   RxInt accentIndex = 0.obs;
   Rx<Color> baseColor = accents[0].obs;
