@@ -246,6 +246,12 @@ const Map<String, String> ptPT = {
 
   'empty': 'Sem conteúdo',
   'noplaylist': 'Sem listas de reprodução',
+  'emptyTitle': 'Ainda não há nada aqui',
+  'emptyTip': 'Ainda não há nada para mostrar aqui',
+  'searchIdleTitle': 'Pesquise na sua biblioteca',
+  'searchIdleTip': 'Escreva uma palavra-chave e prima Enter para pesquisar músicas, álbuns ou artistas',
+  'searchNoResultTitle': 'Nenhum resultado encontrado',
+  'searchNoResultTip': 'Tente outra palavra-chave ou altere o tipo de pesquisa acima',
 
   'floatLyric': 'Letra flutuante',
   'opacity': 'Opacidade',

@@ -246,6 +246,12 @@ const Map<String, String> esES = {
 
   'empty': 'Sin contenido',
   'noplaylist': 'Sin listas',
+  'emptyTitle': 'Aquí todavía no hay nada',
+  'emptyTip': 'Por ahora no hay nada que mostrar aquí',
+  'searchIdleTitle': 'Busca en tu biblioteca',
+  'searchIdleTip': 'Escribe una palabra clave y pulsa Intro para buscar canciones, álbumes o artistas',
+  'searchNoResultTitle': 'No se encontraron resultados',
+  'searchNoResultTip': 'Prueba con otra palabra clave o cambia el tipo de búsqueda arriba',
 
   'floatLyric': 'Letra flotante',
   'opacity': 'Opacidad',

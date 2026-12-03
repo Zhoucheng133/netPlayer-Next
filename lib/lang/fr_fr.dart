@@ -246,6 +246,12 @@ const Map<String, String> frFR = {
 
   'empty': 'Aucun contenu',
   'noplaylist': 'Aucune liste',
+  'emptyTitle': 'Rien pour le moment',
+  'emptyTip': 'Il n’y a rien à afficher ici pour l’instant',
+  'searchIdleTitle': 'Recherchez dans votre bibliothèque',
+  'searchIdleTip': 'Saisissez un mot-clé puis appuyez sur Entrée pour rechercher des chansons, des albums ou des artistes',
+  'searchNoResultTitle': 'Aucun résultat trouvé',
+  'searchNoResultTip': 'Essayez un autre mot-clé ou changez le type de recherche ci-dessus',
 
   'floatLyric': 'Paroles flottantes',
   'opacity': 'Opacité',

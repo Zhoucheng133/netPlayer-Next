@@ -246,6 +246,12 @@ const Map<String, String> koKR = {
 
   'empty': '내용 없음',
   'noplaylist': '재생목록 없음',
+  'emptyTitle': '아직 아무것도 없습니다',
+  'emptyTip': '아직 표시할 내용이 없습니다',
+  'searchIdleTitle': '음악 라이브러리 검색',
+  'searchIdleTip': '키워드를 입력하고 Enter를 누르면 곡, 앨범, 아티스트를 검색할 수 있습니다',
+  'searchNoResultTitle': '검색 결과가 없습니다',
+  'searchNoResultTip': '다른 키워드를 입력하거나 위에서 검색 유형을 변경해 보세요',
 
   'floatLyric': '플로팅 가사',
   'opacity': '불투명도',

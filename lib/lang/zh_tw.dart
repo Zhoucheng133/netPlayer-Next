@@ -246,6 +246,12 @@ const Map<String, String> zhTW = {
 
   'empty': '沒有內容',
   'noplaylist': '沒有歌單',
+  'emptyTitle': '暫無內容',
+  'emptyTip': '這裡還沒有可以顯示的內容',
+  'searchIdleTitle': '搜尋你的音樂庫',
+  'searchIdleTip': '輸入關鍵字並按 Enter，搜尋歌曲、專輯或藝人',
+  'searchNoResultTitle': '找不到搜尋結果',
+  'searchNoResultTip': '換個關鍵字試試，或切換上方的搜尋類型',
 
   'floatLyric': '懸浮歌詞',
   'opacity': '透明度',

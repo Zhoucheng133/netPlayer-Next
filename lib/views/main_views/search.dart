@@ -31,6 +31,7 @@ class _SearchViewState extends State<SearchView> {
 
   String nowSearch='';
   int searchRequest = 0;
+  bool hasSearched=false;
 
   void changeType(String val){
     setState(() {
@@ -46,7 +47,7 @@ class _SearchViewState extends State<SearchView> {
   }
 
   Future<void> search(BuildContext context) async {
-    final query = controller.text;
+    final query = controller.text.trim();
     if (query.isEmpty) return;
     final request = ++searchRequest;
     final data = await operations.getSearch(context, query);
@@ -62,6 +63,7 @@ class _SearchViewState extends State<SearchView> {
       final artists = data['artists'] as List? ?? [];
       setState(() {
         nowSearch = query;
+        hasSearched = true;
         songList = songs;
         albumList = albums;
         artistList = artists;
@@ -79,6 +81,7 @@ class _SearchViewState extends State<SearchView> {
         setState(() {
           searchRequest++;
           nowSearch='';
+          hasSearched=false;
           songList=[];
           albumList=[];
           artistList=[];
@@ -116,7 +119,12 @@ class _SearchViewState extends State<SearchView> {
           const ArtistHeader(),
 
           Expanded(
-            child: count == 0 ? const Empty() : ListView.builder(
+            child: count == 0
+                ? SearchPlaceholder(
+                    hasSearched: hasSearched,
+                    keyword: nowSearch,
+                  )
+                : ListView.builder(
               itemCount: count,
               itemBuilder: (context, index) => switch (type) {
                 'song' => Obx(() => SongItem(

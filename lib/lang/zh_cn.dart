@@ -246,6 +246,12 @@ const Map<String, String> zhCN = {
 
   'empty': '没有内容',
   'noplaylist': '没有歌单',
+  'emptyTitle': '暂无内容',
+  'emptyTip': '这里还没有可以显示的内容',
+  'searchIdleTitle': '搜索你的音乐库',
+  'searchIdleTip': '输入关键词并按回车，搜索歌曲、专辑或艺人',
+  'searchNoResultTitle': '没有找到搜索结果',
+  'searchNoResultTip': '换个关键词试试，或者切换上方的搜索类型',
 
   'floatLyric': '悬浮歌词',
   'opacity': '透明度',

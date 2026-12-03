@@ -246,6 +246,12 @@ const Map<String, String> ruRU = {
 
   'empty': 'Нет содержимого',
   'noplaylist': 'Нет плейлистов',
+  'emptyTitle': 'Здесь пока пусто',
+  'emptyTip': 'Пока нечего показать',
+  'searchIdleTitle': 'Поиск по медиатеке',
+  'searchIdleTip': 'Введите ключевое слово и нажмите Enter, чтобы найти треки, альбомы или исполнителей',
+  'searchNoResultTitle': 'Ничего не найдено',
+  'searchNoResultTip': 'Попробуйте другое ключевое слово или переключите тип поиска выше',
 
   'floatLyric': 'Плавающий текст',
   'opacity': 'Прозрачность',

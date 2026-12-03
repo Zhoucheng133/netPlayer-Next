@@ -246,6 +246,12 @@ const Map<String, String> jaJP = {
 
   'empty': '内容がありません',
   'noplaylist': 'プレイリストがありません',
+  'emptyTitle': 'まだ何もありません',
+  'emptyTip': '表示できる内容がまだありません',
+  'searchIdleTitle': 'ライブラリを検索',
+  'searchIdleTip': 'キーワードを入力して Enter を押すと、曲・アルバム・アーティストを検索できます',
+  'searchNoResultTitle': '検索結果が見つかりません',
+  'searchNoResultTip': '別のキーワードを試すか、上の検索タイプを切り替えてください',
 
   'floatLyric': 'フローティング歌詞',
   'opacity': '不透明度',

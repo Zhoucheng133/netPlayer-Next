@@ -246,6 +246,12 @@ const Map<String, String> enUS = {
 
   'empty': 'Empty',
   'noplaylist': 'No Playlist',
+  'emptyTitle': 'Nothing here yet',
+  'emptyTip': 'There is nothing to show here for now',
+  'searchIdleTitle': 'Search your library',
+  'searchIdleTip': 'Type a keyword and press Enter to search for songs, albums or artists',
+  'searchNoResultTitle': 'No results found',
+  'searchNoResultTip': 'Try a different keyword, or switch the search type above',
 
   'floatLyric': 'Floating Lyric',
   'opacity': 'Opacity',

@@ -246,6 +246,12 @@ const Map<String, String> deDE = {
 
   'empty': 'Kein Inhalt',
   'noplaylist': 'Keine Wiedergabeliste',
+  'emptyTitle': 'Noch nichts vorhanden',
+  'emptyTip': 'Hier gibt es im Moment nichts anzuzeigen',
+  'searchIdleTitle': 'Musikbibliothek durchsuchen',
+  'searchIdleTip': 'Gib einen Suchbegriff ein und drücke die Eingabetaste, um nach Liedern, Alben oder Künstlern zu suchen',
+  'searchNoResultTitle': 'Keine Ergebnisse gefunden',
+  'searchNoResultTip': 'Versuche einen anderen Suchbegriff oder wechsle oben den Suchtyp',
 
   'floatLyric': 'Schwebender Liedtext',
   'opacity': 'Deckkraft',
