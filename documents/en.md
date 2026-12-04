@@ -41,7 +41,7 @@ If you are looking for the mobile version, please visit the [**netPlayer Mobile*
 
 <img src="../screenshot/en/en1.png" width="600px" alt="Screenshot EN 1">
 
-<img src="../screenshot/en/en2.png" width="600px" alt="Screenshot EN 2">
+<img src="../screenshot/cn/cn2.png" width="600px" alt="Screenshot EN 2">
 
 ## Features & Usage
 
