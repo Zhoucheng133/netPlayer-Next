@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:net_player_next/variables/album_controller.dart';
 import 'package:net_player_next/variables/playlist_controller.dart';
 import 'package:net_player_next/variables/song_controller.dart';
+import 'package:net_player_next/views/components/dropdown.dart';
 import 'package:net_player_next/views/components/message.dart';
 import 'package:net_player_next/views/functions/hotkeys.dart';
 import 'package:net_player_next/views/functions/lyric_get.dart';
@@ -957,59 +958,6 @@ class Operations{
     }
   }
 
-  // 修改语言
-  void selectLanguage(BuildContext context){
-    showDialog(
-      context: context, 
-      builder: (context)=>AlertDialog(
-        title: Text('selectLang'.tr),
-        content: StatefulBuilder(
-          builder: (BuildContext context, StateSetter setState)=> DropdownButtonHideUnderline(
-            child: DropdownButton(
-              focusColor: Colors.transparent,
-              borderRadius: BorderRadius.circular(10),
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              value: c.lang.value.name,
-              items: supportedLocales.map((item)=>DropdownMenuItem<String>(
-                value: item.name,
-                child: Text(
-                  item.name
-                ),
-              )).toList(),
-              onChanged: (val){
-                final index=supportedLocales.indexWhere((element) => element.name==val);
-                c.changeLanguage(index);
-              },
-            ),
-          ),
-        ),
-        actions: [
-          ElevatedButton(
-            onPressed: () async {
-              Navigator.pop(context);
-              showDialog(
-                context: context, 
-                builder: (context)=>AlertDialog(
-                  title: Text('restartTitle'.tr),
-                  content: Text('restartToApply'.tr),
-                  actions: [
-                    ElevatedButton(
-                      onPressed: (){
-                        Navigator.pop(context);
-                      }, 
-                      child: Text("ok".tr)
-                    )
-                  ],
-                )
-              );
-            }, 
-            child: Text('finish'.tr)
-          )
-        ],
-      ),
-    );
-  }
-
   Future<Map> getSongInfo(String id) async {
     final rlt=await requests.getSong(id);
     if(rlt.isEmpty || rlt['subsonic-response']['status']!='ok'){
@@ -1207,6 +1155,7 @@ class Operations{
 
   Future<void> addSongToList(BuildContext context, String songId, String title) async {
     String selectedItem=playlistController.playLists[0].id;
+    final colors = Theme.of(context).colorScheme;
     await showDialog(
       context: context, 
       builder: (BuildContext context)=>AlertDialog(
@@ -1226,23 +1175,31 @@ class Operations{
                   )
                 ),
                 const SizedBox(height: 10,),
-                DropdownButton(
-                  isExpanded: true,
-                  borderRadius: BorderRadius.circular(10),
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  focusColor: Colors.transparent,
-                  value: selectedItem,
-                  items: List.generate(playlistController.playLists.length, (index){
-                    return DropdownMenuItem(
-                      value: playlistController.playLists[index].id,
-                      child: Text(playlistController.playLists[index].name),
-                    );
-                  }),
-                  onChanged: (val){
-                    setState((){
-                      selectedItem=val as String;
-                    });
-                  },
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: colors.outlineVariant.withValues(alpha: .65)),
+                  ),
+                  child: CustomDropdownButton(
+                    customHeight: 40,
+                    isExpanded: true,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    isDense: true,
+                    borderRadius: BorderRadius.circular(12),
+                    style: Theme.of(context).textTheme.bodyMedium,
+                    value: selectedItem,
+                    items: List.generate(playlistController.playLists.length, (index){
+                      return DropdownMenuItem(
+                        value: playlistController.playLists[index].id,
+                        child: Text(playlistController.playLists[index].name),
+                      );
+                    }),
+                    onChanged: (val){
+                      setState((){
+                        selectedItem=val as String;
+                      });
+                    },
+                  ),
                 ),
               ],
             ),
