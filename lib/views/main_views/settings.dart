@@ -787,6 +787,7 @@ class _ChoiceMenu<T> extends StatelessWidget {
         ),
         child: DropdownButtonHideUnderline(
           child: CustomDropdownButton<T>(
+            focusColor: Colors.transparent,
             customHeight: 40,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             isDense: true,
