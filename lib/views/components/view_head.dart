@@ -412,6 +412,8 @@ class _HeaderSearchFieldState extends State<_HeaderSearchField> {
   final appController = Get.find<Controller>();
   final focusNode = FocusNode();
 
+  bool _hovered = false;
+
   @override
   void initState() {
     super.initState();
@@ -420,6 +422,7 @@ class _HeaderSearchFieldState extends State<_HeaderSearchField> {
 
   void _updateInputFocus() {
     appController.onInput.value = focusNode.hasFocus;
+    setState(() {});
   }
 
   @override
@@ -439,48 +442,62 @@ class _HeaderSearchFieldState extends State<_HeaderSearchField> {
       borderSide: BorderSide(color: colors.onSurface.withAlpha(0), width: 1.5),
     );
 
-    return SizedBox(
-      width: 180,
-      child: TextField(
-        controller: controller,
-        focusNode: focusNode,
-        textInputAction: widget.onEditingComplete == null
-            ? TextInputAction.done
-            : TextInputAction.search,
-        onEditingComplete: widget.onEditingComplete,
-        style: theme.textTheme.bodyMedium,
-        decoration: InputDecoration(
-          hintText: 'search'.tr,
-          isDense: true,
-          filled: true,
-          fillColor: colors.surfaceContainerHigh,
-          enabledBorder: border,
-          focusedBorder: border.copyWith(
-            borderSide: border.borderSide.copyWith(color: colors.onSurface),
-          ),
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 9,
-          ),
-          prefixIcon: const Icon(Icons.search_rounded, size: 18),
-          prefixIconConstraints: const BoxConstraints(minWidth: 32),
-          suffixIconConstraints: const BoxConstraints(
-            maxHeight: 34,
-            maxWidth: 34,
-          ),
-          suffixIcon: ValueListenableBuilder<TextEditingValue>(
-            valueListenable: controller,
-            builder: (context, value, _) {
-              if (value.text.isEmpty) return const SizedBox.shrink();
-              return IconButton(
-                tooltip: MaterialLocalizations.of(context).clearButtonTooltip,
-                icon: const Icon(Icons.close_rounded, size: 17),
-                onPressed: () {
-                  controller.clear();
-                  focusNode.requestFocus();
-                },
-              );
-            },
+    final background = colors.surfaceContainerHigh;
+    final hoverColor = theme.inputDecorationTheme.hoverColor ?? theme.hoverColor;
+
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: AnimatedContainer(
+        width: 180,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+        decoration: BoxDecoration(
+          borderRadius: border.borderRadius,
+          color: _hovered && !focusNode.hasFocus
+              ? Color.alphaBlend(hoverColor, background)
+              : background,
+        ),
+        child: TextField(
+          controller: controller,
+          focusNode: focusNode,
+          textInputAction: widget.onEditingComplete == null
+              ? TextInputAction.done
+              : TextInputAction.search,
+          onEditingComplete: widget.onEditingComplete,
+          style: theme.textTheme.bodyMedium,
+          decoration: InputDecoration(
+            hintText: 'search'.tr,
+            isDense: true,
+            filled: false,
+            enabledBorder: border,
+            focusedBorder: border.copyWith(
+              borderSide: border.borderSide.copyWith(color: colors.onSurface),
+            ),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: 9,
+            ),
+            prefixIcon: const Icon(Icons.search_rounded, size: 18),
+            prefixIconConstraints: const BoxConstraints(minWidth: 32),
+            suffixIconConstraints: const BoxConstraints(
+              maxHeight: 34,
+              maxWidth: 34,
+            ),
+            suffixIcon: ValueListenableBuilder<TextEditingValue>(
+              valueListenable: controller,
+              builder: (context, value, _) {
+                if (value.text.isEmpty) return const SizedBox.shrink();
+                return IconButton(
+                  tooltip: MaterialLocalizations.of(context).clearButtonTooltip,
+                  icon: const Icon(Icons.close_rounded, size: 17),
+                  onPressed: () {
+                    controller.clear();
+                    focusNode.requestFocus();
+                  },
+                );
+              },
+            ),
           ),
         ),
       ),
