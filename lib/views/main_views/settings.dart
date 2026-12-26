@@ -205,10 +205,10 @@ class _SettingsViewState extends State<SettingsView> {
       Icons.info_outline_rounded,
     ];
 
-    return Align(
-      alignment: Alignment.center,
-      child: SizedBox(
-        width: 460,
+    return SizedBox(
+      width: 460,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: colors.surfaceContainerLow,
