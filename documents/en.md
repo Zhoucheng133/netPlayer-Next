@@ -8,10 +8,6 @@
 
 [![License](https://img.shields.io/badge/License-MIT-dark_green)](../DISCLAIMER.md)
 
-<a href="https://apps.microsoft.com/detail/9nfmtfpz1zct?referrer=appbadge&mode=direct">
-	<img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft Store"/>
-</a>
-
 **netPlayer Next** is a modern desktop music player client based on the Subsonic (Navidrome) API. You can [**click here**](https://www.navidrome.org/docs/installation/) to learn how to set up a Navidrome music server (Recommended).
 
 If you are looking for the mobile version, please visit the [**netPlayer Mobile**](https://github.com/Zhoucheng133/netPlayer-Mobile) repository.

@@ -8,10 +8,6 @@
 
 [![License](https://img.shields.io/badge/License-MIT-dark_green)](/DISCLAIMER.md)
 
-<a href="https://apps.microsoft.com/detail/9nfmtfpz1zct?referrer=appbadge&mode=direct">
-	<img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft Store"/>
-</a>
-
 **netPlayer Next** 是一款基于 Subsonic (Navidrome) API 开发的现代桌面端音乐播放器客户端。你可以[**点击这里**](https://www.navidrome.org/docs/installation/)查看如何搭建 Navidrome 音乐服务器（推荐）。
 
 如果你正在寻找移动端版本，请访问 [**netPlayer Mobile**](https://github.com/Zhoucheng133/netPlayer-Mobile) 仓库。
