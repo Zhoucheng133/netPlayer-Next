@@ -12,9 +12,9 @@ jobs:
       matrix:
         include:
           - runner: windows-2022
-            platform: windows-x64
+            platform: Windows_x64
           - runner: macos-15
-            platform: macos-arm64
+            platform: macOS_ARM64
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Move-Item build/windows/x64/runner/Release netPlayer
           Get-Item netPlayer/net_player_next.exe, netPlayer/libFloatLyric.dll
-          7z a -tzip netPlayer-windows-x64.zip netPlayer
+          7z a -tzip Windows_x64.zip netPlayer
 
       - name: Build and package macOS ARM64
         if: runner.os == 'macOS'
@@ -59,12 +59,12 @@ jobs:
           flutter build macos --release
           app=build/macos/Build/Products/Release/netPlayer.app
           test "$(lipo -archs "$app/Contents/MacOS/netPlayer")" = arm64
-          ditto -c -k --keepParent "$app" netPlayer-macos-arm64.zip
+          ditto -c -k --keepParent "$app" macOS_ARM64.zip
 
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.platform }}
-          path: netPlayer-${{ matrix.platform }}.zip
+          path: ${{ matrix.platform }}.zip
           if-no-files-found: error
 
   release:
@@ -74,18 +74,29 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
 
-      - name: Create tag and publish release
+      - name: Check release and create or reuse tag
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag=$(ruby -ryaml -e 'puts "v#{YAML.load_file("pubspec.yaml").fetch("version")}"')
-          git tag "$tag" "$GITHUB_SHA"
-          git push origin "refs/tags/$tag"
+          ref="refs/tags/$tag"
+          if git show-ref --verify --quiet "$ref"; then
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "::error::Tag and release $tag already exist."
+              exit 1
+            fi
+            echo "Reusing existing tag $tag."
+          else
+            git tag "$tag" "$GITHUB_SHA"
+            git push origin "$ref"
+          fi
           gh release create "$tag" --verify-tag --title "$tag" \
             --notes-file documents/changelog.md \
-            dist/netPlayer-windows-x64.zip dist/netPlayer-macos-arm64.zip
+            dist/Windows_x64.zip dist/macOS_ARM64.zip
