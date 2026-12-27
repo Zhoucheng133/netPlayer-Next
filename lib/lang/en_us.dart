@@ -256,5 +256,5 @@ const Map<String, String> enUS = {
   'floatLyric': 'Floating Lyric',
   'opacity': 'Opacity',
   'fontSize': 'Font Size',
-  'floatLyricSettings': 'Floating Lyric Settings',
+  'floatLyricHint': 'Hover over the floating lyrics to adjust font size and background opacity',
 };

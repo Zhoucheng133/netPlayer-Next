@@ -254,7 +254,7 @@ const Map<String, String> zhCN = {
   'searchNoResultTip': '换个关键词试试，或者切换上方的搜索类型',
 
   'floatLyric': '悬浮歌词',
-  'opacity': '透明度',
+  'opacity': '不透明度',
   'fontSize': '字体大小',
-  'floatLyricSettings': '悬浮歌词设置'
+  'floatLyricHint': '将鼠标移到悬浮歌词上，可调整字号和背景不透明度'
 };

@@ -256,5 +256,5 @@ const Map<String, String> koKR = {
   'floatLyric': '플로팅 가사',
   'opacity': '불투명도',
   'fontSize': '글꼴 크기',
-  'floatLyricSettings': '플로팅 가사 설정',
+  'floatLyricHint': '플로팅 가사에 마우스를 올려 글자 크기와 배경 불투명도를 조절하세요',
 };

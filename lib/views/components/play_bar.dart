@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:net_player_next/variables/color_controller.dart';
@@ -10,7 +8,6 @@ import 'package:net_player_next/views/components/player_buttons.dart';
 import 'package:net_player_next/views/float_lyric/bridge.dart';
 import 'package:net_player_next/views/functions/operations.dart';
 import 'package:net_player_next/variables/variables.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:skeletons_forked/skeletons_forked.dart';
 
 class PlayBar extends StatefulWidget {
@@ -26,24 +23,6 @@ class _PlayBarState extends State<PlayBar> {
   Operations operations=Operations();
   final ColorController colorController=Get.find();
   final SongController songController=Get.find();
-  NativeCallable<CloseCallbackFFI>? _closeCallable;
-
-  @override
-  void initState() {
-    super.initState();
-    _closeCallable = NativeCallable<CloseCallbackFFI>.listener(() async {
-      c.showFloatLyric.value=false;
-      final prefs=await SharedPreferences.getInstance();
-      prefs.setBool("showFloatLyric", false);
-    });
-    FFIBridge.registerCloseCallback(_closeCallable!.nativeFunction);
-  }
-
-  @override
-  void dispose() {
-    _closeCallable?.close();
-    super.dispose();
-  }
 
   String convertDuration(int time){
     int min = time ~/ 60;
@@ -65,21 +44,12 @@ class _PlayBarState extends State<PlayBar> {
       tooltip: tooltip.tr,
       icon: Icon(visible ? Icons.lyrics_rounded : Icons.lyrics_outlined),
       color: colorController.accentColor(),
-      onPressed: () async {
+      onPressed: () {
         if (useLyricPage) {
           operations.toggleLyric(context);
           return;
         }
-        final prefs = await SharedPreferences.getInstance();
-        if (!mounted) return;
-        final show = !c.showFloatLyric.value;
-        prefs.setBool('showFloatLyric', show);
-        if (show) {
-          FFIBridge.show();
-        } else {
-          FFIBridge.hideFloatLyric();
-          c.showFloatLyric.value = false;
-        }
+        FFIBridge.setVisible(!c.showFloatLyric.value);
       },
     );
   }

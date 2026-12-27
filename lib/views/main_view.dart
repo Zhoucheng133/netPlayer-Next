@@ -1,11 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:ffi/ffi.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:net_player_next/variables/color_controller.dart';
-import 'package:net_player_next/variables/lyric_controller.dart';
 import 'package:net_player_next/variables/song_controller.dart';
 import 'package:net_player_next/views/components/side_bar.dart';
 import 'package:net_player_next/views/components/play_bar.dart';
@@ -40,16 +38,18 @@ class _MainViewState extends State<MainView> {
   final SongController songController=Get.find();
   String? preId;
   late SharedPreferences prefs;
-  final LyricController lyricController=Get.find();
+  Locale? _lyricLocale;
 
-  void sendFloatLyric(String content) {
-    if(c.showFloatLyric.value){
-      final ptr=content.toNativeUtf8();
-      FFIBridge.updateLyric(ptr);
-      calloc.free(ptr);
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final locale = Localizations.localeOf(context);
+    if (_lyricLocale != locale) {
+      _lyricLocale = locale;
+      if (c.showFloatLyric.value) FFIBridge.updateLanguage();
     }
   }
-  
+
   // 是否保存->(是)加载播放信息->是否后台播放->是否所有歌曲随机播放->是否启用全局快捷键->是否自定义播放模式
   Future<void> initPrefs(BuildContext context) async {
     prefs = await SharedPreferences.getInstance();
@@ -113,19 +113,14 @@ class _MainViewState extends State<MainView> {
       }
       c.ws=WsService(wsPort??9098);
     }
-    lyricController.fontSize.value=prefs.getInt("fontSize")??30;
-    lyricController.opacity.value=prefs.getInt("opacity")?.clamp(0, 100)??50;
-    c.showFloatLyric.value=prefs.getBool("showFloatLyric")??false;
-    if(c.showFloatLyric.value){
-      FFIBridge.show();
-    }
+    FFIBridge.restore(prefs);
     if(context.mounted) operations.initHotkey(context);
   }
 
   void lyricChange(){
     try {
       var content=c.lyric[c.lyricLine.value-1].lyric;
-      sendFloatLyric(content);
+      FFIBridge.updateLyric(content);
       if(c.useWs.value){
         c.ws.sendMsg(content);
       }
@@ -148,11 +143,10 @@ class _MainViewState extends State<MainView> {
     c.lyricLine.value=0;
     // 如果id不为空，获取歌词
     c.lyricFrom.value=LyricFrom.none;
-    c.lyric.value=[
-      LyricItem('searchingLyric'.tr, "", 0)
-    ];
-    var content='searchingLyric'.tr;
-    sendFloatLyric(content);
+    final status = LyricItem.status('searchingLyric');
+    c.lyric.value = [status];
+    final content = status.lyric;
+    FFIBridge.updateLyric(content);
     if(c.useWs.value){
       c.ws.sendMsg(content);
     }
@@ -164,7 +158,7 @@ class _MainViewState extends State<MainView> {
   void statusChange(){
     try {
       var content=c.lyric[c.lyricLine.value-1].lyric;
-      sendFloatLyric(content);
+      FFIBridge.updateLyric(content);
       if(c.useWs.value){
         c.ws.sendMsg(content);
       }

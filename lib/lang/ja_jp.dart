@@ -256,5 +256,5 @@ const Map<String, String> jaJP = {
   'floatLyric': 'フローティング歌詞',
   'opacity': '不透明度',
   'fontSize': 'フォントサイズ',
-  'floatLyricSettings': 'フローティング歌詞設定',
+  'floatLyricHint': 'フローティング歌詞にマウスを合わせると、文字サイズと背景の不透明度を調整できます',
 };

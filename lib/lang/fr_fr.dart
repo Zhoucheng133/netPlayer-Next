@@ -256,5 +256,5 @@ const Map<String, String> frFR = {
   'floatLyric': 'Paroles flottantes',
   'opacity': 'Opacité',
   'fontSize': 'Taille de police',
-  'floatLyricSettings': 'Paramètres des paroles flottantes',
+  'floatLyricHint': 'Survolez les paroles flottantes pour régler la taille du texte et l’opacité du fond',
 };

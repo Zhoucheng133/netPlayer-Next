@@ -46,10 +46,13 @@ enum Pages{
 }
 
 class LyricItem{
-  String lyric;
+  final String _text;
+  final bool isStatus;
+  String get lyric => isStatus ? _text.tr : _text;
   String translate;
   int time;
-  LyricItem(this.lyric, this.translate, this.time);
+  LyricItem(this._text, this.translate, this.time) : isStatus = false;
+  LyricItem.status(this._text) : isStatus = true, translate = '', time = 0;
 
   Map toJson()=>{
     "lyric": lyric,

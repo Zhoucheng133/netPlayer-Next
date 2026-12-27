@@ -256,5 +256,5 @@ const Map<String, String> esES = {
   'floatLyric': 'Letra flotante',
   'opacity': 'Opacidad',
   'fontSize': 'Tamaño de fuente',
-  'floatLyricSettings': 'Ajustes de letra flotante',
+  'floatLyricHint': 'Pasa el cursor sobre la letra flotante para ajustar el tamaño del texto y la opacidad del fondo',
 };

@@ -256,5 +256,5 @@ const Map<String, String> deDE = {
   'floatLyric': 'Schwebender Liedtext',
   'opacity': 'Deckkraft',
   'fontSize': 'Schriftgröße',
-  'floatLyricSettings': 'Einstellungen für schwebenden Text',
+  'floatLyricHint': 'Bewege die Maus über den schwebenden Liedtext, um Schriftgröße und Hintergrunddeckkraft anzupassen',
 };

@@ -254,7 +254,7 @@ const Map<String, String> zhTW = {
   'searchNoResultTip': '換個關鍵字試試，或切換上方的搜尋類型',
 
   'floatLyric': '懸浮歌詞',
-  'opacity': '透明度',
+  'opacity': '不透明度',
   'fontSize': '字體大小',
-  'floatLyricSettings': '懸浮歌詞設定',
+  'floatLyricHint': '將滑鼠移到懸浮歌詞上，即可調整字級和背景不透明度',
 };

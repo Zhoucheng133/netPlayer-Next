@@ -5,13 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:net_player_next/variables/color_controller.dart';
+import 'package:net_player_next/variables/lyric_controller.dart';
 import 'package:net_player_next/views/components/dropdown.dart';
 import 'package:net_player_next/views/components/message.dart';
 import 'package:net_player_next/views/components/player_buttons.dart';
 import 'package:net_player_next/views/components/setting_item.dart';
 import 'package:net_player_next/views/components/view_head.dart';
 import 'package:net_player_next/views/float_lyric/bridge.dart';
-import 'package:net_player_next/views/float_lyric/lyric_settings.dart';
 import 'package:net_player_next/views/functions/operations.dart';
 import 'package:net_player_next/variables/variables.dart';
 import 'package:net_player_next/views/functions/requests.dart';
@@ -29,6 +29,7 @@ class SettingsView extends StatefulWidget {
 
 class _SettingsViewState extends State<SettingsView> {
   final Controller c = Get.find();
+  final LyricController lyric = Get.find();
   final ColorController colorController = Get.find();
   bool refreshing = false;
 
@@ -496,9 +497,14 @@ class _SettingsViewState extends State<SettingsView> {
                     item: Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        PlayerTextButton(
-                          onPressed: () => showLyricSettings(context),
-                          child: Text('settings'.tr),
+                        Tooltip(
+                          message: 'floatLyricHint'.tr,
+                          child: Obx(
+                            () => Text(
+                              'A ${lyric.fontSize.value}    ◐ ${lyric.opacity.value}%',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ),
                         ),
                         Align(
                           alignment: Alignment.centerLeft,
@@ -510,16 +516,7 @@ class _SettingsViewState extends State<SettingsView> {
                                 activeTrackColor: colorController.accentColor(),
                                 splashRadius: 0,
                                 value: c.showFloatLyric.value,
-                                onChanged: (value) {
-                                  c.showFloatLyric.value = value;
-                                  if (value) {
-                                    FFIBridge.show();
-                                    prefs.setBool("showFloatLyric", true);
-                                  } else {
-                                    FFIBridge.hideFloatLyric();
-                                    prefs.setBool("showFloatLyric", false);
-                                  }
-                                },
+                                onChanged: FFIBridge.setVisible,
                               ),
                             ),
                           ),

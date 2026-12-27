@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:ffi/ffi.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:net_player_next/variables/song_controller.dart';
@@ -30,26 +29,17 @@ class LyricGet{
     if(!(await netease())){
       if(!(await lrclib())){
         c.lyricFrom.value=LyricFrom.none;
-        c.lyric.value=[
-          LyricItem('noLyric'.tr, "", 0)
-        ];
-        var content='noLyric'.tr;
+        final status = LyricItem.status('noLyric');
+        c.lyric.value = [status];
+        final content = status.lyric;
         if(c.useWs.value){
           c.ws.sendMsg(content);
         }
-        if(c.showFloatLyric.value){
-          final ptr=content.toNativeUtf8();
-          FFIBridge.updateLyric(ptr);
-          malloc.free(ptr);
-        }
+        FFIBridge.updateLyric(content);
         return;
       }
     }
-    if(c.showFloatLyric.value){
-      final ptr="".toNativeUtf8();
-      FFIBridge.updateLyric(ptr);
-      malloc.free(ptr);
-    }
+    FFIBridge.updateLyric('');
   }
 
   Future<bool> lrclib() async {

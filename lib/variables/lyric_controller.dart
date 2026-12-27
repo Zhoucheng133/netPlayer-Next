@@ -9,7 +9,7 @@ class LyricController extends GetxController {
   var controller=AutoScrollController().obs;
 
   RxInt fontSize = 30.obs;
-  RxInt opacity = 70.obs;
+  RxInt opacity = 50.obs;
 
   void scrollLyric(){
     if(!c.windowFocus.value){

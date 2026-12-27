@@ -256,5 +256,5 @@ const Map<String, String> ptPT = {
   'floatLyric': 'Letra flutuante',
   'opacity': 'Opacidade',
   'fontSize': 'Tamanho da letra',
-  'floatLyricSettings': 'Configurações da letra flutuante',
+  'floatLyricHint': 'Passe o rato sobre a letra flutuante para ajustar o tamanho da letra e a opacidade do fundo',
 };
