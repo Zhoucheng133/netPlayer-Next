@@ -65,7 +65,10 @@
 ### 桌面悬浮歌词
 - 你可以在主界面播放栏进度条右侧的歌词按钮打开/关闭悬浮歌词。
 - 也可以在主界面的**设置**页面中，自定义该按钮的行为（控制显示浮动歌词或显示主页面歌词）。
-- 在设置页面中，还可以调整浮动歌词的字体大小和透明度，歌词颜色将自动跟随当前主题色。
+- 将鼠标移到悬浮歌词上，工具栏会在歌词上方渐显。可以在这里调整字体大小和背景不透明度。歌词描边跟随主题色，工具栏语言跟随主程序。
+- 点击向内的双箭头，可将歌词在当前屏幕的可用区域内水平居中，保持纵向位置不变。点击锁形图标可禁止拖动和调整。锁定后，悬停时只显示解锁按钮，点击即可恢复工具栏。
+- 拖动窗口的任意非按钮区域即可移动歌词，即使背景不透明度为 0% 也可以拖动。窗口随字号缩放，长句会在末尾显示省略号。
+- 下次启动后首次显示悬浮歌词时，播放器会恢复上次的字号、不透明度、锁定状态和窗口位置。显示器布局变化时，窗口会调整到可见区域。
 
 ## 多语言支持
 
@@ -139,9 +142,9 @@ WebSocket 服务默认地址为：`localhost:9098`
 
 ### 桌面悬浮歌词依赖 (Float-Lyric)
 - 悬浮歌词底层仓库：[Float-Lyric](https://github.com/Zhoucheng133/Float-Lyric)
-- 编译生成的动态链接库文件需放置于对应目录中：
-  - macOS: `macos/libFloatLyric.dylib`
-  - Windows: `windows/libFloatLyric.dll`
+- 首次构建前，在项目根目录运行 `git submodule update --init float_lyric`。更新子模块后，先使用以下脚本重新构建动态库，再构建 Flutter 应用。
+  - macOS 安装 Xcode 后运行 `./build-lib.sh`，脚本将 Apple Silicon 和 Intel 通用库放在 `macos/libFloatLyric.dylib`。
+  - Windows 安装 Go 和支持 cgo 的 C 编译器后运行 `.\build-lib.cmd`，脚本将动态库放在 `windows/libFloatLyric.dll`。替换前请先退出正在运行的播放器。
 
 ### netPlayer Next 本体开发
 本项目基于 **Flutter 3.41+** 开发。推荐使用 Visual Studio Code 进行开发，并安装 Flutter 与 Dart 扩展。项目中已预置 `.vscode/launch.json` 调试配置。

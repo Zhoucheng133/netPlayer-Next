@@ -65,7 +65,10 @@ If you are looking for the mobile version, please visit the [**netPlayer Mobile*
 ### Desktop Floating Lyrics
 - You can toggle floating lyrics using the lyric button next to the playback progress bar in the main interface.
 - You can also configure this button in the **Settings** page to either show floating lyrics or main page lyrics.
-- In the **Settings** page, you can adjust the font size and transparency of the floating lyrics. The lyric color automatically follows the active theme color.
+- Hover over the lyrics to fade in the toolbar above them. The toolbar follows the app language and the text outline follows the theme color.
+- Click the inward arrows to center the lyrics horizontally in the current display's work area without moving them vertically. Click the padlock to disable dragging and adjustments. While locked, hover to reveal the unlock button.
+- Drag anywhere outside the buttons, even at 0% background opacity. The window scales with the font size and truncates long lines with an ellipsis.
+- On the first show after launch, the app restores the font size, background opacity, lock state and window position. The window stays within a visible work area if the display layout changes.
 
 ## Multi-language Support
 
@@ -139,9 +142,9 @@ This can happen due to two possible reasons:
 
 ### Desktop Floating Lyric Dependency (Float-Lyric)
 - Repository: [Float-Lyric](https://github.com/Zhoucheng133/Float-Lyric)
-- The compiled dynamic library binaries must be placed in their respective directories:
-  - macOS: `macos/libFloatLyric.dylib`
-  - Windows: `windows/libFloatLyric.dll`
+- Run `git submodule update --init float_lyric` from the project root before the first build. After updating the submodule, rebuild the library before building the Flutter app.
+  - On macOS, install Xcode and run `./build-lib.sh` to install a universal Apple Silicon and Intel library at `macos/libFloatLyric.dylib`.
+  - On Windows, install Go and a C compiler compatible with cgo. Close the player and run `.\build-lib.cmd` to install `windows/libFloatLyric.dll`.
 
 ### netPlayer Next App Development
 This project is built with **Flutter 3.41+**. It is recommended to use Visual Studio Code with the Flutter and Dart extensions installed. A preset `.vscode/launch.json` is included.
