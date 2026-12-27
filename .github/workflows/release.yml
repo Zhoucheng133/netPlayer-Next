@@ -1,0 +1,91 @@
+name: Release netPlayer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - runner: windows-2022
+            platform: windows-x64
+          - runner: macos-15
+            platform: macos-arm64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: actions/setup-go@v5
+        if: runner.os == 'Windows'
+        with:
+          go-version-file: float_lyric/windows/go.mod
+          cache-dependency-path: float_lyric/windows/go.sum
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+
+      - name: Build float_lyric on Windows
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: call build-lib.cmd
+
+      - name: Build float_lyric on macOS
+        if: runner.os == 'macOS'
+        run: sh build-lib.sh
+
+      - run: flutter pub get
+
+      - name: Build and package Windows x64
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          flutter build windows --release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Move-Item build/windows/x64/runner/Release netPlayer
+          Get-Item netPlayer/net_player_next.exe, netPlayer/libFloatLyric.dll
+          7z a -tzip netPlayer-windows-x64.zip netPlayer
+
+      - name: Build and package macOS ARM64
+        if: runner.os == 'macOS'
+        run: |
+          flutter build macos --release
+          app=build/macos/Build/Products/Release/netPlayer.app
+          test "$(lipo -archs "$app/Contents/MacOS/netPlayer")" = arm64
+          ditto -c -k --keepParent "$app" netPlayer-macos-arm64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: netPlayer-${{ matrix.platform }}.zip
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create tag and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(ruby -ryaml -e 'puts "v#{YAML.load_file("pubspec.yaml").fetch("version")}"')
+          git tag "$tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$tag"
+          gh release create "$tag" --verify-tag --title "$tag" \
+            --notes-file documents/changelog.md \
+            dist/netPlayer-windows-x64.zip dist/netPlayer-macos-arm64.zip
