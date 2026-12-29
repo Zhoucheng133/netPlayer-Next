@@ -1,7 +1,7 @@
 name: net_player_next
 description: netPlayer Flutter version
 publish_to: 'none'
-version: 3.9.1
+version: 3.9.2
 
 environment:
   sdk: '>=3.10.0'
