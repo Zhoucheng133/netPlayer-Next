@@ -164,35 +164,8 @@ class MainAudioHanlderWin extends BaseAudioHandler with QueueHandler, SeekHandle
     return index-1;
   }
 
-  // 上一首
   @override
-  Future<void> skipToPrevious() async {
-
-    if (isSettingUrl) return;
-    isSettingUrl = true;
-
-    if(c.fullRandom.value){
-      await operations.fullRandomPlay();
-      isSettingUrl = false;
-      return;
-    }
-    var tmpList=songController.nowPlay.value;
-    tmpList.index=preHandler(songController.nowPlay.value.index, songController.nowPlay.value.list.length);
-    tmpList.id=tmpList.list[tmpList.index].id;
-    tmpList.title=tmpList.list[tmpList.index].title;
-    tmpList.artist=tmpList.list[tmpList.index].artist;
-    tmpList.duration=tmpList.list[tmpList.index].duration;
-    tmpList.album=tmpList.list[tmpList.index].album;
-    // c.nowPlay.value=tmpList;
-    // c.updateNowPlay(tmpList);
-    songController.nowPlay.value=tmpList;
-    songController.nowPlay.refresh();
-    skipHandler=true;
-    await play();
-    setMedia(true);
-
-    isSettingUrl = false;
-  }
+  Future<void> skipToPrevious() => _skip(preHandler);
 
   int nextHandler(int index, int length){
     if(c.playMode.value=='list'){
@@ -211,33 +184,41 @@ class MainAudioHanlderWin extends BaseAudioHandler with QueueHandler, SeekHandle
     }
   }
 
-  // 下一首
   @override
-  Future<void> skipToNext() async {
+  Future<void> skipToNext() => _skip(nextHandler);
 
+  Future<void> _skip(int Function(int, int) selectIndex) async {
     if (isSettingUrl) return;
-    isSettingUrl = true;
-
-    if(c.fullRandom.value){
-      await operations.fullRandomPlay();
-      isSettingUrl = false;
+    final current = songController.nowPlay.value;
+    final fullRandom = c.fullRandom.value;
+    final length = current.list.length;
+    if (!fullRandom &&
+        (length == 0 || current.index < 0 || current.index >= length)) {
       return;
     }
-    NowPlay tmpList=songController.nowPlay.value;
-    tmpList.index=nextHandler(songController.nowPlay.value.index, songController.nowPlay.value.list.length);
-    tmpList.id=tmpList.list[tmpList.index].id;
-    tmpList.title=tmpList.list[tmpList.index].title;
-    tmpList.artist=tmpList.list[tmpList.index].artist;
-    tmpList.duration=tmpList.list[tmpList.index].duration;
-    tmpList.album=tmpList.list[tmpList.index].album;
-    // c.updateNowPlay(tmpList);
-    songController.nowPlay.value=tmpList;
-    songController.nowPlay.refresh();
-    skipHandler=true;
-    await play();
-    setMedia(true);
 
-    isSettingUrl = false;
+    isSettingUrl = true;
+    try {
+      if (fullRandom) {
+        await operations.fullRandomPlay();
+        return;
+      }
+
+      final index = selectIndex(current.index, length);
+      final song = current.list[index];
+      current.index = index;
+      current.id = song.id;
+      current.title = song.title;
+      current.artist = song.artist;
+      current.duration = song.duration;
+      current.album = song.album;
+      songController.nowPlay.refresh();
+      skipHandler = true;
+      await play();
+      setMedia(true);
+    } finally {
+      isSettingUrl = false;
+    }
   }
 
   @override
