@@ -131,7 +131,7 @@ class PlayerPopupButton extends StatefulWidget {
     required this.icon,
     required this.tooltip,
     required this.content,
-    this.contentPadding = const EdgeInsets.all(4),
+    this.contentPadding = const EdgeInsets.all(6),
     this.size = 32,
     this.iconSize = 18,
     this.color,
