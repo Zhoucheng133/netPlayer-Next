@@ -25,6 +25,7 @@ import 'package:net_player_next/variables/song_controller.dart';
 import 'package:net_player_next/main_window.dart';
 import 'package:net_player_next/variables/variables.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:skeletons_forked/skeletons_forked.dart' show SkeletonTheme;
 import 'package:window_manager/window_manager.dart';
 
 Future<void> main(List<String> args) async {
@@ -124,6 +125,17 @@ class _MainAppState extends State<MainApp> {
         fallbackLocale: supportedLocales[0].locale,
         theme: colorController.buildAppTheme(
           colorController.darkMode.value ? Brightness.dark : Brightness.light,
+        ),
+        builder: (_, child) => SkeletonTheme(
+          darkShimmerGradient: const LinearGradient(
+            colors: [
+              Color(0xFF393A3E),
+              Color(0xFF55575D),
+              Color(0xFF393A3E),
+            ],
+            stops: [0.2, 0.5, 0.8],
+          ),
+          child: child!,
         ),
         home: const Scaffold(
           body: MainWindow(),
