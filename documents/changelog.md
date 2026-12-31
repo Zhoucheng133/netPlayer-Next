@@ -1,7 +1,9 @@
 更新内容：
-- 改进悬浮歌词窗口尺寸
-- 修复刚打开播放下一首/上一首导致卡住的问题
+- 改进深色模式下一些样式问题
+- 修复popup卡住的问题
+- 修复最近播放队列定位偏移的问题
 
 Changelog:
-- Improved the sizing of the floating lyrics window
-- Fixed an issue where skipping to the next or previous track immediately after launching the app could cause it to freeze
+- Improved some styling issues in dark mode
+- Fixed the issue where the popup gets stuck
+- Fixed the positioning offset issue in the recently played queue
