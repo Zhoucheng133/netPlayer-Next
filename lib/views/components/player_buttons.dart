@@ -1,6 +1,5 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_popup/flutter_popup.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:net_player_next/variables/color_controller.dart';
@@ -126,13 +125,13 @@ class PlayerFavoriteButton extends StatelessWidget {
   }
 }
 
-class PlayerPopupButton extends StatelessWidget {
+class PlayerPopupButton extends StatefulWidget {
   const PlayerPopupButton({
     super.key,
     required this.icon,
     required this.tooltip,
     required this.content,
-    this.contentPadding = const EdgeInsets.all(8),
+    this.contentPadding = const EdgeInsets.all(4),
     this.size = 32,
     this.iconSize = 18,
     this.color,
@@ -147,30 +146,135 @@ class PlayerPopupButton extends StatelessWidget {
   final Color? color;
 
   @override
+  State<PlayerPopupButton> createState() => _PlayerPopupButtonState();
+}
+
+class _PlayerPopupButtonState extends State<PlayerPopupButton>
+    with SingleTickerProviderStateMixin {
+  final _menu = MenuController();
+  late final AnimationController _animation;
+  late final Animation<double> _scale;
+
+  @override
+  void initState() {
+    super.initState();
+    _animation = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 200),
+      reverseDuration: const Duration(milliseconds: 160),
+    );
+    _scale = _animation.drive(CurveTween(curve: Curves.easeOutCubic));
+  }
+
+  @override
+  void dispose() {
+    _animation.dispose();
+    super.dispose();
+  }
+
+  void _toggle() {
+    if (!_menu.isOpen) {
+      _menu.open();
+    } else if (_animation.status == AnimationStatus.reverse) {
+      _animation.forward();
+    } else {
+      _menu.close();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colors = Get.find<ColorController>();
-    return Obx(() {
-      final background = colors.darkMode.value ? colors.selectedColor() : Colors.white;
-      final foreground = color ?? colors.accentColor();
-      return CustomPopup(
-        backgroundColor: background,
-        arrowColor: background,
-        contentPadding: contentPadding,
-        content: content,
-        child: Builder(
-          builder: (context) => PlayerIconButton(
-            icon: icon,
-            tooltip: tooltip,
-            size: size,
-            iconSize: iconSize,
-            color: foreground,
-            onPressed: () =>
-                context.findAncestorStateOfType<CustomPopupState>()!.show(),
-          ),
-        ),
-      );
-    });
+    return RawMenuAnchor(
+      controller: _menu,
+      consumeOutsideTaps: true,
+      onOpen: () => _animation.forward(),
+      onCloseRequested: (hideOverlay) {
+        if (_animation.status == AnimationStatus.reverse) return;
+        _animation.reverse().then((_) => hideOverlay());
+      },
+      overlayBuilder: (context, info) {
+        final anchor = info.anchorRect;
+        final above = anchor.center.dy >= info.overlaySize.height / 2;
+        const margin = 8.0;
+        const gap = 4.0;
+        final insets = EdgeInsets.fromLTRB(
+          margin,
+          above ? margin : anchor.bottom + gap,
+          margin,
+          above ? info.overlaySize.height - anchor.top + gap : margin,
+        );
+        return Obx(() {
+          final background = colors.darkMode.value
+              ? colors.selectedColor()
+              : Colors.white;
+          return Padding(
+            padding: insets,
+            child: CustomSingleChildLayout(
+              delegate: _PopupLayout(anchor.center - insets.topLeft, above, _scale),
+              child: ScaleTransition(
+                scale: _scale,
+                alignment: Alignment.topLeft,
+                child: TapRegion(
+                  groupId: info.tapRegionGroupId,
+                  onTapOutside: (_) => _menu.close(),
+                  child: Material(
+                    elevation: 8,
+                    color: background,
+                    borderRadius: BorderRadius.circular(10),
+                    clipBehavior: Clip.antiAlias,
+                    child: Padding(
+                      padding: widget.contentPadding,
+                      child: widget.content,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        });
+      },
+      child: Obx(() {
+        final accent = colors.accentColor();
+        return PlayerIconButton(
+          icon: widget.icon,
+          tooltip: widget.tooltip,
+          size: widget.size,
+          iconSize: widget.iconSize,
+          color: widget.color ?? accent,
+          onPressed: _toggle,
+        );
+      }),
+    );
   }
+}
+
+class _PopupLayout extends SingleChildLayoutDelegate {
+  _PopupLayout(this.origin, this.above, this.scale) : super(relayout: scale);
+
+  final Offset origin;
+  final bool above;
+  final Animation<double> scale;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      constraints.loosen();
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    final left = (origin.dx - childSize.width / 2)
+        .clamp(0.0, size.width - childSize.width)
+        .toDouble();
+    final target = Offset(left, above ? size.height - childSize.height : 0);
+    // Move the scaled top-left corner from the button to the clamped position.
+    return Offset.lerp(origin, target, scale.value)!;
+  }
+
+  @override
+  bool shouldRelayout(_PopupLayout oldDelegate) =>
+      origin != oldDelegate.origin ||
+      above != oldDelegate.above ||
+      scale != oldDelegate.scale;
 }
 
 class PlayerVolumeButton extends StatelessWidget {

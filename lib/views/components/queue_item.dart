@@ -6,6 +6,7 @@ import 'package:net_player_next/variables/variables.dart';
 import 'package:net_player_next/views/functions/operations.dart';
 
 class QueueItem extends StatefulWidget {
+  static const double height = 40;
   final int index;
 
   const QueueItem({super.key, required this.index});
@@ -29,7 +30,7 @@ class _QueueItemState extends State<QueueItem> {
         highlightColor: Colors.transparent,
         onDoubleTap: ()=>operations.playSong(context, songController.nowPlay.value.list[widget.index], songController.nowPlay.value.playFrom, widget.index, songController.nowPlay.value.list),
         child: SizedBox(
-          height: 40,
+          height: QueueItem.height,
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
             child: Row(
